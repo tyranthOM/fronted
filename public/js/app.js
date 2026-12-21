@@ -1,6 +1,13 @@
 (() => {
   "use strict";
 
+  const THEME_PARCHMENT = "parchment";
+  const THEME_ROAR = "roar";
+  const THEME_META_COLORS = {
+    [THEME_PARCHMENT]: "#ffe2a6",
+    [THEME_ROAR]: "#051311"
+  };
+
   const REVEAL_COPY = {
     sakec: {
       eyebrow: "SAKEC",
@@ -75,6 +82,8 @@
   };
 
   const ROUTE_TRIGGER_MAP = {
+    "/sakec": "sakec",
+    "/student-council": "council",
     "/events": "events",
     "/events/yuva": "yuva",
     "/events/aurum": "aurum",
@@ -103,10 +112,13 @@
   const mobileOpenBtn = document.getElementById("mobile-menu-open");
   const mobileCloseBtn = document.getElementById("mobile-menu-close");
 
+  const themeToggle = document.getElementById("theme-toggle");
+  const metaThemeColor = document.getElementById("meta-theme-color");
+
   function openRevealModal(key, triggerEl) {
     if (!modal) return;
     const entry = REVEAL_COPY[key] || REVEAL_COPY.pratishtha;
-    lastTriggerEl = triggerEl || document.activeElement;
+    lastTriggerEl = triggerEl || null;
 
     modalEyebrow.textContent = entry.eyebrow;
     modalTitle.textContent = entry.title;
@@ -123,18 +135,67 @@
     }
   }
 
+  function applyTheme(theme, updateUrl) {
+    const next = theme === THEME_ROAR ? THEME_ROAR : THEME_PARCHMENT;
+    const isRoar = next === THEME_ROAR;
+
+    document.body.dataset.theme = next;
+
+    if (themeToggle) {
+      themeToggle.textContent = isRoar ? "Classic" : "Roar";
+      themeToggle.setAttribute("aria-pressed", isRoar ? "true" : "false");
+      themeToggle.setAttribute(
+        "aria-label",
+        isRoar ? "Switch to Classic theme" : "Switch to Roar theme"
+      );
+    }
+
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", THEME_META_COLORS[next]);
+    }
+
+    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+      const url = new URL(window.location.href);
+      if (isRoar) {
+        url.searchParams.set("theme", THEME_ROAR);
+      } else {
+        url.searchParams.delete("theme");
+      }
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
+    document.dispatchEvent(new CustomEvent("festival-theme-change", { detail: { theme: next } }));
+  }
+
+  if (themeToggle) {
+    const params = new URLSearchParams(window.location.search);
+    const initialTheme = params.get("theme") === THEME_ROAR ? THEME_ROAR : THEME_PARCHMENT;
+    applyTheme(initialTheme, false);
+
+    window.requestAnimationFrame(() => {
+      document.body.classList.add("theme-ready");
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.body.dataset.theme === THEME_ROAR ? THEME_PARCHMENT : THEME_ROAR;
+      applyTheme(next, true);
+    });
+  }
+
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-reveal-trigger]");
     if (!trigger) return;
 
     event.preventDefault();
     const key = trigger.getAttribute("data-reveal-trigger") || "pratishtha";
+    let returnFocusEl = trigger;
 
     if (trigger.hasAttribute("data-drawer-close") && mobileDrawer && mobileDrawer.open) {
       mobileDrawer.close();
+      returnFocusEl = mobileOpenBtn || null;
     }
 
-    openRevealModal(key, trigger);
+    openRevealModal(key, returnFocusEl);
   });
 
   if (modalCloseBtn) {
@@ -150,8 +211,10 @@
       }
     });
     modal.addEventListener("close", () => {
-      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-        lastTriggerEl.focus();
+      const target = lastTriggerEl;
+      lastTriggerEl = null;
+      if (target && target !== document.body && typeof target.focus === "function") {
+        target.focus();
       }
     });
   }
@@ -180,7 +243,14 @@
   if (currentPath !== "/" && currentPath !== "/privacy" && currentPath !== "/terms") {
     const mappedKey =
       ROUTE_TRIGGER_MAP[currentPath] ||
-      (currentPath.startsWith("/events/") ? "events" : null);
+      (currentPath.startsWith("/events/") ? "events" :
+       currentPath.startsWith("/team/") ? "team" :
+       currentPath.startsWith("/gallery/") ? "gallery" :
+       currentPath.startsWith("/leaderboard/") ? "leaderboard" :
+       currentPath.startsWith("/department-leaderboard/") ? "dept-leaderboard" :
+       currentPath.startsWith("/sakec/") ? "sakec" :
+       currentPath.startsWith("/student-council/") ? "council" :
+       null);
     if (mappedKey) {
       openRevealModal(mappedKey, null);
     }

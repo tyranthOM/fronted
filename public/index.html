@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pratishtha 2026 | Theme Reveal Soon</title>
   <meta name="description" content="Pratishtha 2026, the annual festival of Shah and Anchor Kutchhi Engineering College (SAKEC), Mumbai. Theme reveal soon.">
-  <meta name="theme-color" content="#ffe2a6">
+  <meta name="theme-color" id="meta-theme-color" content="#ffe2a6">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/app.js" defer></script>
+  <script src="/js/roar.js" defer></script>
 </head>
-<body class="page-home" id="top">
+<body class="page-home" id="top" data-theme="parchment">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
 
   <nav class="bar" aria-label="Festival navigation">
@@ -26,13 +27,15 @@
     </div>
 
     <div class="actions">
+      <button type="button" class="theme-switch" id="theme-toggle" aria-pressed="false" aria-label="Switch to Roar theme">Roar</button>
+
       <a href="/leaderboard" class="icon-action" data-reveal-trigger="leaderboard" aria-label="Leaderboard" title="Leaderboard">
         <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
           <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
           <path d="M4 22h16"/>
           <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-          <path d="M14 14.66V17c0 .55.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/>
           <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
         </svg>
       </a>
@@ -95,6 +98,15 @@
   </dialog>
 
   <main id="main-stage" class="hero">
+    <div class="roar-stage" aria-hidden="true">
+      <picture class="roar-artwork">
+        <source media="(max-aspect-ratio: 4/5)" srcset="/assets/roar/roar-mobile.jpg">
+        <img class="roar-bg-img" src="/assets/roar/roar-desktop.jpg" alt="" decoding="async">
+      </picture>
+      <div class="roar-vignette"></div>
+      <canvas id="roar-canvas" class="roar-canvas"></canvas>
+    </div>
+
     <div class="hero-inner">
       <p class="hero-kicker">SAKEC <b>&#10022;</b> 2026</p>
 
@@ -115,6 +127,27 @@
       </div>
     </div>
   </main>
+
+  <section class="pillars-strip" aria-label="Festival sections">
+    <div class="pillars-grid">
+      <button type="button" class="pillar-item" data-reveal-trigger="yuva">
+        <span class="pillar-name">Yuva</span>
+        <span class="pillar-arrow" aria-hidden="true">&#8594;</span>
+      </button>
+      <button type="button" class="pillar-item" data-reveal-trigger="aurum">
+        <span class="pillar-name">Aurum</span>
+        <span class="pillar-arrow" aria-hidden="true">&#8594;</span>
+      </button>
+      <button type="button" class="pillar-item" data-reveal-trigger="olympus">
+        <span class="pillar-name">Olympus</span>
+        <span class="pillar-arrow" aria-hidden="true">&#8594;</span>
+      </button>
+      <button type="button" class="pillar-item" data-reveal-trigger="verve">
+        <span class="pillar-name">Verve</span>
+        <span class="pillar-arrow" aria-hidden="true">&#8594;</span>
+      </button>
+    </div>
+  </section>
 
   <nav class="quick" aria-label="Quick links">
     <button type="button" data-reveal-trigger="home" aria-current="page">Home</button>
