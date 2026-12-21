@@ -31,18 +31,18 @@
   ],
   "rewrites": [
     { "source": "/favicon.ico", "destination": "/assets/favicon.svg" },
-    { "source": "/events", "destination": "/index.html" },
-    { "source": "/events/:path*", "destination": "/index.html" },
-    { "source": "/team", "destination": "/index.html" },
-    { "source": "/gallery", "destination": "/index.html" },
-    { "source": "/leaderboard", "destination": "/index.html" },
-    { "source": "/department-leaderboard", "destination": "/index.html" },
-    { "source": "/sign-up", "destination": "/index.html" },
-    { "source": "/signup", "destination": "/index.html" },
-    { "source": "/login", "destination": "/index.html" },
-    { "source": "/dashboard", "destination": "/index.html" },
-    { "source": "/announcements", "destination": "/index.html" },
-    { "source": "/partners", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" }
+    { "source": "/events", "destination": "/" },
+    { "source": "/events/:path*", "destination": "/" },
+    { "source": "/team", "destination": "/" },
+    { "source": "/gallery", "destination": "/" },
+    { "source": "/leaderboard", "destination": "/" },
+    { "source": "/department-leaderboard", "destination": "/" },
+    { "source": "/sign-up", "destination": "/" },
+    { "source": "/signup", "destination": "/" },
+    { "source": "/login", "destination": "/" },
+    { "source": "/dashboard", "destination": "/" },
+    { "source": "/announcements", "destination": "/" },
+    { "source": "/partners", "destination": "/" },
+    { "source": "/contact", "destination": "/" }
   ]
 }
