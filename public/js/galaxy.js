@@ -53,7 +53,6 @@
   const dustSprites = DUST_PALETTE.map((c) => createGlowSprite(c, c.replace(/[\d.]+\)$/, "0.03)")));
   const coreSprite = createGlowSprite("rgba(238, 248, 255, 0.44)", "rgba(116, 184, 234, 0.15)");
   const haloSprite = createGlowSprite("rgba(92, 154, 208, 0.11)", "rgba(28, 56, 86, 0.03)");
-  const companionCoreSprite = createGlowSprite("rgba(240, 248, 255, 0.52)", "rgba(102, 188, 212, 0.18)");
   const sunCoronaSprite = createGlowSprite("rgba(255, 244, 210, 0.52)", "rgba(222, 182, 114, 0.13)");
   const sunHaloSprite = createGlowSprite("rgba(196, 224, 244, 0.18)", "rgba(112, 168, 208, 0.035)");
   function createStarGlintSprite(innerRgba, midRgba) {
@@ -162,9 +161,6 @@
   let bgStars3D = [];
   let galaxyStars = [];
   let dustClouds = [];
-  let companionStars = [];
-  let companionDust = [];
-  let companionCenter = { x: 0, y: 0, z: 0, radius: 0, tilt: 0.72, spin: 0.45 };
   let sunPos = { x: 0, y: 0, z: 0, radius: 14 };
   let orbitalNodes = [];
   let shootingStars = [];
@@ -323,58 +319,6 @@
         size,
         sprite: dustSprites[spriteIdx],
         alpha: 0.48 + Math.random() * 0.38
-      });
-    }
-
-    // Second distant companion galaxy positioned cleanly in upper-left 3D sky
-    const compRadius = radius * (isSmall ? 0.36 : 0.34);
-    const compScreenX = isSmall ? -width * 0.24 : -width * 0.29;
-    const compScreenY = isSmall ? -height * 0.26 : -height * 0.25;
-    const compWorld = screenOffsetToWorld(compScreenX, compScreenY, isSmall ? 180 : 280);
-    companionCenter = {
-      x: compWorld.x,
-      y: compWorld.y,
-      z: compWorld.z,
-      radius: compRadius,
-      tilt: 0.72,
-      spin: 0.42
-    };
-
-    companionStars = [];
-    const compCount = isSmall ? 460 : 880;
-    for (let i = 0; i < compCount; i += 1) {
-      const isCore = i < compCount * 0.28;
-      const armIdx = i % 2;
-      const normR = isCore ? Math.pow(Math.random(), 2.2) * 0.26 : 0.06 + Math.pow(Math.random(), 1.15) * 0.94;
-      const dist = normR * compRadius;
-      const angle = isCore
-        ? Math.random() * Math.PI * 2
-        : armIdx * Math.PI + normR * 4.1 + randGaussian() * (0.14 + normR * 0.22);
-      const zOff = randGaussian() * compRadius * (isCore ? 0.04 : 0.015);
-      const accent = pickAccentStar(0.1);
-      const rgb = accent || (normR < 0.45 ? WHITE_STAR : Math.random() < 0.58 ? COOL_CYAN_STAR : COOL_BLUE_STAR);
-
-      companionStars.push({
-        dist,
-        angle,
-        zOff,
-        size: isCore ? 0.85 + Math.random() * 1.1 : 0.65 + Math.random() * 1.0,
-        rgb,
-        alpha: isCore ? 0.82 + Math.random() * 0.18 : (0.62 + Math.random() * 0.34) * (1 - normR * 0.28)
-      });
-    }
-
-    companionDust = [];
-    const compCloudCount = isSmall ? 34 : 58;
-    for (let i = 0; i < compCloudCount; i += 1) {
-      const armIdx = i % 2;
-      const normR = 0.08 + Math.pow(Math.random(), 1.08) * 0.82;
-      companionDust.push({
-        dist: normR * compRadius,
-        angle: armIdx * Math.PI + normR * 4.1 + randGaussian() * 0.14,
-        size: compRadius * (0.2 + Math.random() * 0.18),
-        sprite: dustSprites[normR < 0.4 ? 0 : normR < 0.72 ? 1 : 2],
-        alpha: 0.62 + Math.random() * 0.3
       });
     }
 
@@ -543,64 +487,6 @@
     ctx.beginPath();
     ctx.arc(x, y, drawSpikes ? Math.max(0.9, size * 0.42) : size * 0.56, 0, Math.PI * 2);
     ctx.fill();
-  }
-
-  function drawCompanionGalaxy(tSeconds, trig) {
-    const compRot = -tSeconds * 0.08;
-    const cTilt = Math.cos(companionCenter.tilt);
-    const sTilt = Math.sin(companionCenter.tilt);
-    const cSpin = Math.cos(companionCenter.spin);
-    const sSpin = Math.sin(companionCenter.spin);
-
-    function toWorld(lx, ly, lz) {
-      const ty = ly * cTilt - lz * sTilt;
-      const tz = ly * sTilt + lz * cTilt;
-      const rx = lx * cSpin - ty * sSpin;
-      const ry = lx * sSpin + ty * cSpin;
-      return projectGalaxyPoint(
-        companionCenter.x + rx,
-        companionCenter.y + ry,
-        companionCenter.z + tz,
-        trig
-      );
-    }
-
-    const corePt = toWorld(0, 0, 0);
-    if (!corePt) return;
-
-    ctx.globalCompositeOperation = "lighter";
-    for (let i = 0; i < companionDust.length; i += 1) {
-      const c = companionDust[i];
-      const a = c.angle + compRot;
-      const pt = toWorld(Math.cos(a) * c.dist, Math.sin(a) * c.dist, 0);
-      if (!pt) continue;
-      const [sx, sy, scale] = pt;
-      const w = c.size * scale;
-      const h = w * 0.56;
-      if (sx + w < 0 || sx - w > width || sy + h < 0 || sy - h > height) continue;
-      ctx.globalAlpha = Math.min(1, c.alpha * clamp(scale, 0.35, 1.1));
-      ctx.drawImage(c.sprite, sx - w * 0.5, sy - h * 0.5, w, h);
-    }
-    ctx.globalAlpha = 1;
-
-    for (let i = 0; i < companionStars.length; i += 1) {
-      const s = companionStars[i];
-      const a = s.angle + compRot;
-      const pt = toWorld(Math.cos(a) * s.dist, Math.sin(a) * s.dist, s.zOff);
-      if (!pt) continue;
-      const [sx, sy, scale] = pt;
-      if (sx < -4 || sx > width + 4 || sy < -4 || sy > height + 4) continue;
-      drawCrispStar(sx, sy, s.size * clamp(scale, 0.5, 1.4), s.rgb, s.alpha, false);
-    }
-
-    const cw = companionCenter.radius * 0.72 * corePt[2];
-    const ch = cw * 0.6;
-    ctx.save();
-    ctx.translate(corePt[0], corePt[1]);
-    ctx.rotate(companionCenter.spin + roll);
-    ctx.drawImage(companionCoreSprite, -cw * 0.5, -ch * 0.5, cw, ch);
-    ctx.restore();
-    ctx.globalCompositeOperation = "source-over";
   }
 
   function drawSun(tSeconds, trig) {
@@ -775,10 +661,7 @@
       drawCrispStar(sx, sy, s.r, s.rgb, s.alpha * twinkle, s.hero);
     }
 
-    // 2. Distant companion spiral galaxy (upper-left 3D space)
-    drawCompanionGalaxy(tSeconds, trig);
-
-    // 3. Soft cool halo behind primary galaxy
+    // 2. Soft cool halo behind primary galaxy
     ctx.globalCompositeOperation = "lighter";
     const haloW = radius * 1.52 * zoom;
     const haloH = haloW * (0.18 + tiltFactor * 0.82);
@@ -790,7 +673,7 @@
 
     const baseRot = tSeconds * ROTATION_SPEED;
 
-    // 4. Primary galaxy dust arms (lighter so crisp stars stay sharp)
+    // 3. Primary galaxy dust arms (lighter so crisp stars stay sharp)
     for (let i = 0; i < dustClouds.length; i += 1) {
       const c = dustClouds[i];
       const a = c.angle + baseRot;
@@ -805,7 +688,7 @@
     }
     ctx.globalAlpha = 1;
 
-    // 5. Primary galaxy crisp stars
+    // 4. Primary galaxy crisp stars
     for (let i = 0; i < galaxyStars.length; i += 1) {
       const s = galaxyStars[i];
       const a = s.angle + baseRot * s.driftSpeed;
@@ -820,7 +703,7 @@
       drawCrispStar(sx, sy, starSize, s.rgb, alpha, s.bright && starSize > 1.7);
     }
 
-    // 6. Primary nucleus glow
+    // 5. Primary nucleus glow
     const coreW = radius * 0.68 * zoom;
     const coreH = coreW * (0.2 + tiltFactor * 0.8);
     ctx.save();
@@ -830,13 +713,13 @@
     ctx.restore();
     ctx.globalCompositeOperation = "source-over";
 
-    // 7. Distant luminous sun with subtle anamorphic flare
+    // 6. Distant luminous sun with subtle anamorphic flare
     drawSun(tSeconds, trig);
 
-    // 8. 3D astrolabe orbital rings + degree ticks + orbiting nodes
+    // 7. 3D astrolabe orbital rings + degree ticks + orbiting nodes
     drawOrbitalRings(tSeconds, trig);
 
-    // 9. Shooting stars
+    // 8. Shooting stars
     drawShootingStars();
   }
 
