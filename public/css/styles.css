@@ -41,7 +41,7 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: #070504;
+  background: #000000;
   color: var(--ink);
   font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
@@ -298,8 +298,8 @@ body.page-legal {
   min-height: calc(100svh - var(--nav-height));
   margin-top: var(--nav-height);
   padding: 40px 24px 112px;
-  background: #070504;
-  border-bottom: 5px double var(--gold-muted);
+  background: #000000;
+  border-bottom: 1px solid rgba(221, 167, 102, 0.35);
 }
 
 .galaxy-canvas {
@@ -418,6 +418,78 @@ body.page-legal {
 .hero-channels a:hover {
   color: #fff6e2;
   border-bottom-color: #fff6e2;
+}
+
+/* =========================================================
+   Minimal Four-Fest Strip (website-4 heritage + pitch black)
+   ========================================================= */
+
+.pillars-strip {
+  background: #000000;
+  border-bottom: 5px double var(--gold-muted);
+}
+
+.pillars-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pillar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 28px;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid rgba(221, 167, 102, 0.22);
+  color: #ffedc8;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.pillar-item:last-child {
+  border-right: 1px solid rgba(221, 167, 102, 0.22);
+}
+
+.pillar-name {
+  font: 400 clamp(22px, 2.2vw, 30px)/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.pillar-arrow {
+  font: 400 18px/1 var(--font-sans);
+  color: var(--gold-trim);
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.pillar-item:hover {
+  background: rgba(119, 31, 16, 0.28);
+  color: #fff6e0;
+}
+
+.pillar-item:hover .pillar-arrow {
+  transform: translateX(4px);
+  color: #ffdf9f;
+}
+
+/* Clean entrance settle for hero copy */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner {
+    animation: heroEnter 0.7s ease-out both;
+  }
 }
 
 /* =========================================================
@@ -641,6 +713,11 @@ body.page-legal {
   border-top: 5px double var(--gold-muted);
 }
 
+body.page-home .site-footer {
+  background: #080403;
+  border-top: 0;
+}
+
 .page-legal .site-footer {
   padding-bottom: 38px;
 }
@@ -741,6 +818,23 @@ body.page-legal {
 
   .hero {
     padding: 32px 20px 96px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillar-item {
+    padding: 20px 18px;
+    border-bottom: 1px solid rgba(221, 167, 102, 0.18);
+  }
+
+  .pillar-item:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .pillar-item:nth-child(even) {
+    border-right: 0;
   }
 
   .quick {
