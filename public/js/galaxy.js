@@ -7,12 +7,13 @@
   if (!ctx) return;
 
   const heroSection = document.getElementById("main-stage");
+  const orbitHint = document.getElementById("orbit-hint");
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const ROLL_ANGLE = -0.21;
-  const TILT_Y = 0.42;
-  const COS_ROLL = Math.cos(ROLL_ANGLE);
-  const SIN_ROLL = Math.sin(ROLL_ANGLE);
+  const DEFAULT_YAW = 0;
+  const DEFAULT_PITCH = 1.16; // ~66 deg from top-down = sweeping oblique spiral
+  const DEFAULT_ROLL = -0.21;
+  const DEFAULT_ZOOM = 1.0;
   const ROTATION_SPEED = 0.115;
 
   // Primary white stars with subtle red, blue, and green accents plus warm disk tones.
@@ -24,15 +25,8 @@
     [124, 232, 168]  // crisp mint-emerald green
   ];
 
-  const STAR_PALETTE = [
-    [255, 255, 255], // pure white
-    [244, 246, 250], // crisp white
-    [255, 236, 198], // faint warm white
-    [232, 178, 102], // soft amber dust star
-    [128, 194, 255], // blue star
-    [255, 118, 108], // red star
-    [124, 232, 168]  // green star
-  ];
+  const AMBER_STAR = [232, 178, 102];
+  const PALE_WARM_STAR = [255, 236, 198];
 
   const DUST_PALETTE = [
     "rgba(255, 214, 136, 0.19)",
@@ -64,9 +58,30 @@
   let height = 0;
   let dpr = 1;
   let radius = 0;
+  let fov = 1100;
   let cx = 0;
   let cy = 0;
-  let bgStars = [];
+
+  // Interactive 3D camera state
+  let yaw = DEFAULT_YAW;
+  let pitch = DEFAULT_PITCH;
+  let roll = DEFAULT_ROLL;
+  let zoom = DEFAULT_ZOOM;
+  let velYaw = 0;
+  let velPitch = 0;
+  let targetZoom = DEFAULT_ZOOM;
+  let resetting = false;
+
+  // Pointer drag tracking
+  let dragging = false;
+  let pointerId = null;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  let dragDistance = 0;
+  let hintDismissed = false;
+
+  // Scene collections
+  let bgStars3D = [];
   let galaxyStars = [];
   let dustClouds = [];
   let orbitalNodes = [];
@@ -77,12 +92,20 @@
   let lastTime = 0;
   let elapsed = 0;
 
+  function isSpaceActive() {
+    return document.body.getAttribute("data-theme") === "space";
+  }
+
   function randGaussian() {
     let u = 0;
     let v = 0;
     while (u === 0) u = Math.random();
     while (v === 0) v = Math.random();
     return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
   }
 
   function resize() {
@@ -96,7 +119,8 @@
 
     cx = width * 0.5;
     cy = height * 0.48;
-    radius = Math.max(width, height) * 0.58;
+    radius = Math.max(width, height) * 0.54;
+    fov = Math.max(920, Math.max(width, height) * 1.15);
   }
 
   function pickAccentStar(chance) {
@@ -114,23 +138,30 @@
       return Math.random() < 0.8 ? WHITE_STAR : SOFT_WHITE_STAR;
     }
     if (normR < 0.62) {
-      return Math.random() < 0.72 ? WHITE_STAR : STAR_PALETTE[2];
+      return Math.random() < 0.72 ? WHITE_STAR : PALE_WARM_STAR;
     }
-    return Math.random() < 0.62 ? WHITE_STAR : STAR_PALETTE[3];
+    return Math.random() < 0.62 ? WHITE_STAR : AMBER_STAR;
   }
 
   function seed() {
     const isSmall = width < 700;
 
-    bgStars = [];
-    const bgCount = isSmall ? 150 : 300;
+    // Spherical 3D background starfield so dragging rotates the entire sky around you
+    bgStars3D = [];
+    const bgCount = isSmall ? 240 : 480;
+    const sphereDist = fov * 1.45;
     for (let i = 0; i < bgCount; i += 1) {
+      const z = Math.random() * 2 - 1;
+      const theta = Math.random() * Math.PI * 2;
+      const rxy = Math.sqrt(Math.max(0, 1 - z * z));
+      const d = sphereDist * (0.72 + Math.random() * 0.55);
       const col = pickAccentStar(0.18) || (Math.random() < 0.82 ? WHITE_STAR : SOFT_WHITE_STAR);
-      bgStars.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 0.55 + Math.random() * 1.25,
-        alpha: 0.4 + Math.random() * 0.58,
+      bgStars3D.push({
+        x: rxy * Math.cos(theta) * d,
+        y: rxy * Math.sin(theta) * d,
+        z: z * d,
+        r: 0.6 + Math.random() * 1.35,
+        alpha: 0.42 + Math.random() * 0.56,
         phase: Math.random() * Math.PI * 2,
         speed: 0.55 + Math.random() * 1.35,
         rgb: col,
@@ -152,7 +183,7 @@
       if (isCoreBulge) {
         dist = Math.pow(Math.random(), 2.2) * radius * 0.3;
         angle = Math.random() * Math.PI * 2;
-        zOffset = randGaussian() * radius * 0.045 * (1 - dist / (radius * 0.4));
+        zOffset = randGaussian() * radius * 0.055 * (1 - dist / (radius * 0.4));
       } else {
         const armIndex = i % armCount;
         const baseArm = (armIndex / armCount) * Math.PI * 2;
@@ -164,7 +195,7 @@
         const radialJitter = randGaussian() * radius * 0.022 * (0.35 + normR);
         dist = Math.max(4, dist + radialJitter);
         angle = baseArm + spur + normR * spiralTwist + spread;
-        zOffset = randGaussian() * radius * 0.015 * (1 - normR * 0.55);
+        zOffset = randGaussian() * radius * 0.018 * (1 - normR * 0.55);
       }
 
       const normR = Math.min(1, dist / radius);
@@ -202,20 +233,61 @@
       dustClouds.push({
         dist,
         angle,
+        zOffset: randGaussian() * radius * 0.012,
         size,
         sprite: dustSprites[spriteIdx],
         alpha: 0.55 + Math.random() * 0.4
       });
     }
 
-    // Fine hairline brass orbital rings with small orbiting nodes
     orbitalNodes = [
       { ringScale: 0.44, angle: 0.6, speed: 0.24, size: 2.3, rgb: [255, 224, 152] },
       { ringScale: 0.44, angle: 3.74, speed: 0.24, size: 1.6, rgb: [232, 174, 96] },
-      { ringScale: 0.68, angle: 1.9, speed: -0.15, size: 2.8, rgb: [255, 240, 206] },
-      { ringScale: 0.68, angle: 5.0, speed: -0.15, size: 1.8, rgb: [206, 220, 232] },
-      { ringScale: 0.9, angle: 2.6, speed: 0.09, size: 2.2, rgb: [235, 188, 119] }
+      { ringScale: 0.68, angle: 1.9, speed: -0.15, size: 2.8, rgb: [255, 255, 255] },
+      { ringScale: 0.68, angle: 5.0, speed: -0.15, size: 1.9, rgb: [128, 194, 255] },
+      { ringScale: 0.9, angle: 2.6, speed: 0.09, size: 2.2, rgb: [124, 232, 168] }
     ];
+  }
+
+  function buildCameraTrig() {
+    return {
+      cp: Math.cos(pitch),
+      sp: Math.sin(pitch),
+      cy: Math.cos(yaw),
+      sy: Math.sin(yaw),
+      cr: Math.cos(roll),
+      sr: Math.sin(roll)
+    };
+  }
+
+  function projectGalaxyPoint(gx, gy, gz, trig) {
+    // Rotate around X (pitch), then Y (yaw), then Z (roll)
+    const ty = gy * trig.cp - gz * trig.sp;
+    const tz = gy * trig.sp + gz * trig.cp;
+    const ux = gx * trig.cy + tz * trig.sy;
+    const uz = -gx * trig.sy + tz * trig.cy;
+    const rx = ux * trig.cr - ty * trig.sr;
+    const ry = ux * trig.sr + ty * trig.cr;
+
+    const denom = fov + uz;
+    if (denom < 140) return null;
+    const scale = (fov / denom) * zoom;
+    return [cx + rx * scale, cy + ry * scale, scale];
+  }
+
+  function projectSkyStar(x, y, z, trig) {
+    const ty = y * trig.cp - z * trig.sp;
+    const tz = y * trig.sp + z * trig.cp;
+    const ux = x * trig.cy + tz * trig.sy;
+    const uz = -x * trig.sy + tz * trig.cy;
+    if (uz < -fov * 0.25) return null;
+
+    const rx = ux * trig.cr - ty * trig.sr;
+    const ry = ux * trig.sr + ty * trig.cr;
+    const denom = fov + uz;
+    if (denom < 120) return null;
+    const scale = fov / denom;
+    return [cx + rx * scale, cy + ry * scale, scale];
   }
 
   function spawnShootingStar(originX, originY) {
@@ -229,7 +301,7 @@
       : Math.PI - (0.34 + Math.random() * 0.32);
     const speed = (manual ? 680 : 520) + Math.random() * 420;
     const life = 0.58 + Math.random() * 0.52;
-    const isWarm = Math.random() < 0.68;
+    const isWarm = Math.random() < 0.5;
 
     shootingStars.push({
       x,
@@ -240,9 +312,42 @@
       age: 0,
       life,
       width: manual ? 1.9 : 1.15 + Math.random() * 0.85,
-      rgb: isWarm ? [255, 232, 180] : [224, 234, 242],
-      tailRgb: isWarm ? [224, 146, 62] : [168, 192, 212]
+      rgb: [255, 255, 255],
+      tailRgb: isWarm ? [224, 152, 72] : [142, 198, 255]
     });
+  }
+
+  function updateCamera(dt) {
+    if (resetting) {
+      const k = 1 - Math.exp(-6.5 * dt);
+      yaw += (DEFAULT_YAW - yaw) * k;
+      pitch += (DEFAULT_PITCH - pitch) * k;
+      targetZoom = DEFAULT_ZOOM;
+      velYaw *= 0.7;
+      velPitch *= 0.7;
+      if (
+        Math.abs(DEFAULT_YAW - yaw) < 0.002 &&
+        Math.abs(DEFAULT_PITCH - pitch) < 0.002 &&
+        Math.abs(DEFAULT_ZOOM - zoom) < 0.003
+      ) {
+        yaw = DEFAULT_YAW;
+        pitch = DEFAULT_PITCH;
+        zoom = DEFAULT_ZOOM;
+        velYaw = 0;
+        velPitch = 0;
+        resetting = false;
+      }
+    } else if (!dragging) {
+      const damping = Math.pow(0.92, dt * 60);
+      yaw += velYaw * dt;
+      pitch = clamp(pitch + velPitch * dt, -1.48, 1.48);
+      velYaw *= damping;
+      velPitch *= damping;
+      if (Math.abs(velYaw) < 0.001) velYaw = 0;
+      if (Math.abs(velPitch) < 0.001) velPitch = 0;
+    }
+
+    zoom += (targetZoom - zoom) * (1 - Math.exp(-8 * dt));
   }
 
   function updateShootingStars(dt, tSeconds) {
@@ -290,7 +395,7 @@
       ctx.lineTo(m.x - dx, m.y - dy);
       ctx.stroke();
 
-      ctx.fillStyle = `rgba(255,250,238,${(alpha * 0.95).toFixed(3)})`;
+      ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.95).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.width * 1.15, 0, Math.PI * 2);
       ctx.fill();
@@ -298,147 +403,161 @@
     ctx.globalCompositeOperation = "source-over";
   }
 
-  function project(x, y, z) {
-    const px = x;
-    const py = y * TILT_Y + z;
-    return [
-      cx + px * COS_ROLL - py * SIN_ROLL,
-      cy + px * SIN_ROLL + py * COS_ROLL
-    ];
-  }
-
-  function drawOrbitalRings(tSeconds) {
+  function drawOrbitalRings(tSeconds, trig) {
     const ringScales = [0.44, 0.68, 0.9];
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(ROLL_ANGLE);
+    const segments = 88;
 
     for (let i = 0; i < ringScales.length; i += 1) {
-      const rx = radius * ringScales[i];
-      const ry = rx * TILT_Y;
-      ctx.strokeStyle = i === 1 ? "rgba(221, 167, 102, 0.16)" : "rgba(221, 167, 102, 0.1)";
+      const r = radius * ringScales[i];
+      ctx.strokeStyle = i === 1 ? "rgba(221, 167, 102, 0.18)" : "rgba(221, 167, 102, 0.11)";
       ctx.lineWidth = 0.85;
       ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      let started = false;
+      for (let s = 0; s <= segments; s += 1) {
+        const a = (s / segments) * Math.PI * 2;
+        const pt = projectGalaxyPoint(Math.cos(a) * r, Math.sin(a) * r, 0, trig);
+        if (!pt) {
+          started = false;
+          continue;
+        }
+        if (!started) {
+          ctx.moveTo(pt[0], pt[1]);
+          started = true;
+        } else {
+          ctx.lineTo(pt[0], pt[1]);
+        }
+      }
       ctx.stroke();
     }
-    ctx.restore();
 
     ctx.globalCompositeOperation = "lighter";
     for (let i = 0; i < orbitalNodes.length; i += 1) {
       const n = orbitalNodes[i];
       const a = n.angle + tSeconds * n.speed;
       const r = radius * n.ringScale;
-      const [nx, ny] = project(Math.cos(a) * r, Math.sin(a) * r, 0);
+      const pt = projectGalaxyPoint(Math.cos(a) * r, Math.sin(a) * r, 0, trig);
+      if (!pt) continue;
+      const [nx, ny, scale] = pt;
+      const nr = n.size * Math.max(0.65, scale);
 
-      const halo = ctx.createRadialGradient(nx, ny, 0, nx, ny, n.size * 5.2);
+      const halo = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr * 5.2);
       halo.addColorStop(0, `rgba(${n.rgb[0]},${n.rgb[1]},${n.rgb[2]},0.62)`);
       halo.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(nx, ny, n.size * 5.2, 0, Math.PI * 2);
+      ctx.arc(nx, ny, nr * 5.2, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = `rgb(${n.rgb[0]},${n.rgb[1]},${n.rgb[2]})`;
       ctx.beginPath();
-      ctx.arc(nx, ny, n.size, 0, Math.PI * 2);
+      ctx.arc(nx, ny, nr, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
   }
 
   function drawFrame(tSeconds) {
-    // Pure pitch-black deep space canvas
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, width, height);
 
-    // Distant pinpoint starfield with occasional 4-point cross glints
-    for (let i = 0; i < bgStars.length; i += 1) {
-      const s = bgStars[i];
+    const trig = buildCameraTrig();
+    const tiltFactor = Math.max(0.16, Math.abs(Math.cos(pitch)));
+
+    // 3D spherical background starfield
+    for (let i = 0; i < bgStars3D.length; i += 1) {
+      const s = bgStars3D[i];
+      const pt = projectSkyStar(s.x, s.y, s.z, trig);
+      if (!pt) continue;
+      const [sx, sy] = pt;
+      if (sx < -6 || sx > width + 6 || sy < -6 || sy > height + 6) continue;
+
       const twinkle = 0.68 + 0.32 * Math.sin(tSeconds * s.speed + s.phase);
       const a = s.alpha * twinkle;
       ctx.fillStyle = `rgba(${s.rgb[0]},${s.rgb[1]},${s.rgb[2]},${a.toFixed(3)})`;
-      ctx.fillRect(s.x, s.y, s.r, s.r);
+      ctx.fillRect(sx - s.r * 0.5, sy - s.r * 0.5, s.r, s.r);
 
       if (s.cross) {
         const arm = 3.5 + 1.8 * twinkle;
         ctx.strokeStyle = `rgba(${s.rgb[0]},${s.rgb[1]},${s.rgb[2]},${(a * 0.48).toFixed(3)})`;
         ctx.lineWidth = 0.6;
         ctx.beginPath();
-        ctx.moveTo(s.x - arm, s.y + s.r * 0.5);
-        ctx.lineTo(s.x + arm, s.y + s.r * 0.5);
-        ctx.moveTo(s.x + s.r * 0.5, s.y - arm);
-        ctx.lineTo(s.x + s.r * 0.5, s.y + arm);
+        ctx.moveTo(sx - arm, sy);
+        ctx.lineTo(sx + arm, sy);
+        ctx.moveTo(sx, sy - arm);
+        ctx.lineTo(sx, sy + arm);
         ctx.stroke();
       }
     }
 
-    // Soft warm halo around the tilted galactic disk
+    // Soft halo centered on the 3D disk
     ctx.globalCompositeOperation = "lighter";
-    const haloW = radius * 1.55;
-    const haloH = haloW * (TILT_Y + 0.16);
+    const haloW = radius * 1.55 * zoom;
+    const haloH = haloW * (0.18 + tiltFactor * 0.82);
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(ROLL_ANGLE);
+    ctx.rotate(roll);
     ctx.drawImage(haloSprite, -haloW * 0.5, -haloH * 0.5, haloW, haloH);
     ctx.restore();
 
     const baseRot = tSeconds * ROTATION_SPEED;
 
-    // Volumetric spiral dust clouds
+    // 3D volumetric spiral dust clouds
     for (let i = 0; i < dustClouds.length; i += 1) {
       const c = dustClouds[i];
       const a = c.angle + baseRot;
-      const [sx, sy] = project(Math.cos(a) * c.dist, Math.sin(a) * c.dist, 0);
-      const w = c.size;
-      const h = c.size * (TILT_Y + 0.22);
-      ctx.globalAlpha = c.alpha;
+      const pt = projectGalaxyPoint(Math.cos(a) * c.dist, Math.sin(a) * c.dist, c.zOffset, trig);
+      if (!pt) continue;
+      const [sx, sy, scale] = pt;
+      const w = c.size * scale;
+      const h = w * (0.24 + tiltFactor * 0.76);
+      if (sx + w * 0.5 < 0 || sx - w * 0.5 > width || sy + h * 0.5 < 0 || sy - h * 0.5 > height) continue;
+      ctx.globalAlpha = c.alpha * clamp(scale, 0.35, 1.15);
       ctx.drawImage(c.sprite, sx - w * 0.5, sy - h * 0.5, w, h);
     }
     ctx.globalAlpha = 1;
 
-    // Revolving spiral stars
+    // 3D revolving spiral stars
     for (let i = 0; i < galaxyStars.length; i += 1) {
       const s = galaxyStars[i];
       const a = s.angle + baseRot * s.driftSpeed;
-      const [sx, sy] = project(Math.cos(a) * s.dist, Math.sin(a) * s.dist, s.zOffset);
+      const pt = projectGalaxyPoint(Math.cos(a) * s.dist, Math.sin(a) * s.dist, s.zOffset, trig);
+      if (!pt) continue;
+      const [sx, sy, scale] = pt;
       if (sx < -4 || sx > width + 4 || sy < -4 || sy > height + 4) continue;
 
       const twinkle = 0.74 + 0.26 * Math.sin(tSeconds * s.twinkleSpeed + s.twinklePhase);
-      ctx.fillStyle = `rgba(${s.rgb[0]},${s.rgb[1]},${s.rgb[2]},${(s.alpha * twinkle).toFixed(3)})`;
-      if (s.size <= 1.15) {
-        ctx.fillRect(sx - s.size * 0.5, sy - s.size * 0.5, s.size, s.size);
+      const starSize = s.size * clamp(scale, 0.55, 1.9);
+      const alpha = Math.min(1, s.alpha * twinkle * clamp(scale, 0.45, 1.2));
+      ctx.fillStyle = `rgba(${s.rgb[0]},${s.rgb[1]},${s.rgb[2]},${alpha.toFixed(3)})`;
+      if (starSize <= 1.25) {
+        ctx.fillRect(sx - starSize * 0.5, sy - starSize * 0.5, starSize, starSize);
       } else {
         ctx.beginPath();
-        ctx.arc(sx, sy, s.size * 0.65, 0, Math.PI * 2);
+        ctx.arc(sx, sy, starSize * 0.62, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     // Core glow
-    const coreW = radius * 0.74;
-    const coreH = coreW * (TILT_Y + 0.2);
+    const coreW = radius * 0.74 * zoom;
+    const coreH = coreW * (0.2 + tiltFactor * 0.8);
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(ROLL_ANGLE);
+    ctx.rotate(roll);
     ctx.drawImage(coreSprite, -coreW * 0.5, -coreH * 0.5, coreW, coreH);
     ctx.restore();
     ctx.globalCompositeOperation = "source-over";
 
-    // Heritage hairline astrolabe orbital rings + orbiting nodes
-    drawOrbitalRings(tSeconds);
+    // True 3D orbital astrolabe rings
+    drawOrbitalRings(tSeconds, trig);
 
-    // Shooting stars streaking over the pitch-black sky
+    // Foreground shooting stars
     drawShootingStars();
   }
 
-  function isSpaceActive() {
-    return document.body.getAttribute("data-theme") === "space";
-  }
-
   function loop(now) {
-    if (document.hidden || prefersReduced.matches || !isSpaceActive()) {
+    if (document.hidden || !isSpaceActive()) {
       rafId = null;
       return;
     }
@@ -448,10 +567,26 @@
     }
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
     lastTime = now;
-    elapsed = (now - startTime) * 0.001;
 
-    updateShootingStars(dt, elapsed);
+    if (!prefersReduced.matches) {
+      elapsed = (now - startTime) * 0.001;
+      updateShootingStars(dt, elapsed);
+    }
+
+    updateCamera(dt);
     drawFrame(elapsed);
+
+    if (
+      prefersReduced.matches &&
+      !dragging &&
+      !resetting &&
+      velYaw === 0 &&
+      velPitch === 0 &&
+      Math.abs(targetZoom - zoom) < 0.002
+    ) {
+      rafId = null;
+      return;
+    }
     rafId = requestAnimationFrame(loop);
   }
 
@@ -474,6 +609,28 @@
     }
   }
 
+  function ensureRunningForInteraction() {
+    if (!isSpaceActive() || document.hidden) return;
+    if (rafId === null) {
+      lastTime = performance.now();
+      startTime = performance.now() - elapsed * 1000;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function dismissHint() {
+    if (!hintDismissed && orbitHint) {
+      hintDismissed = true;
+      orbitHint.classList.add("is-dismissed");
+    }
+  }
+
+  function triggerReset() {
+    resetting = true;
+    spawnShootingStar(cx - width * 0.28, cy - height * 0.22);
+    ensureRunningForInteraction();
+  }
+
   function handleResize() {
     resize();
     seed();
@@ -482,15 +639,129 @@
     }
   }
 
-  // Click anywhere on open space to launch a shooting star
   if (heroSection) {
-    heroSection.addEventListener("click", (event) => {
-      if (prefersReduced.matches || !isSpaceActive()) return;
+    heroSection.addEventListener("pointerdown", (event) => {
+      if (!isSpaceActive()) return;
+      if (event.button !== 0 && event.pointerType === "mouse") return;
       if (event.target.closest("a, button")) return;
-      const rect = canvas.getBoundingClientRect();
-      spawnShootingStar(event.clientX - rect.left, event.clientY - rect.top);
+
+      dragging = true;
+      resetting = false;
+      pointerId = event.pointerId;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      dragDistance = 0;
+      velYaw = 0;
+      velPitch = 0;
+      heroSection.classList.add("is-dragging");
+      if (heroSection.setPointerCapture) {
+        try {
+          heroSection.setPointerCapture(pointerId);
+        } catch {
+          // Ignore if capture is unavailable
+        }
+      }
+      ensureRunningForInteraction();
     });
+
+    heroSection.addEventListener("pointermove", (event) => {
+      if (!dragging || event.pointerId !== pointerId || !isSpaceActive()) return;
+      const dx = event.clientX - lastPointerX;
+      const dy = event.clientY - lastPointerY;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      dragDistance += Math.hypot(dx, dy);
+
+      const sensitivity = 0.0046;
+      yaw += dx * sensitivity;
+      pitch = clamp(pitch + dy * sensitivity, -1.48, 1.48);
+
+      // Keep flick momentum natural
+      velYaw = clamp(dx * 0.16, -2.4, 2.4);
+      velPitch = clamp(dy * 0.16, -1.8, 1.8);
+
+      if (dragDistance > 10) {
+        dismissHint();
+      }
+    });
+
+    function endDrag(event) {
+      if (!dragging || (event && event.pointerId !== pointerId)) return;
+      dragging = false;
+      heroSection.classList.remove("is-dragging");
+
+      if (dragDistance < 6 && event && !prefersReduced.matches) {
+        const rect = canvas.getBoundingClientRect();
+        spawnShootingStar(event.clientX - rect.left, event.clientY - rect.top);
+      }
+
+      if (heroSection.releasePointerCapture && pointerId !== null) {
+        try {
+          heroSection.releasePointerCapture(pointerId);
+        } catch {
+          // Ignore release failures
+        }
+      }
+      pointerId = null;
+      ensureRunningForInteraction();
+    }
+
+    heroSection.addEventListener("pointerup", endDrag);
+    heroSection.addEventListener("pointercancel", endDrag);
+
+    heroSection.addEventListener("dblclick", (event) => {
+      if (!isSpaceActive()) return;
+      if (event.target.closest("a, button")) return;
+      triggerReset();
+    });
+
+    // Optional zoom only when holding Ctrl/Alt (leaves normal vertical page scroll intact)
+    heroSection.addEventListener(
+      "wheel",
+      (event) => {
+        if (!isSpaceActive() || (!event.ctrlKey && !event.altKey)) return;
+        event.preventDefault();
+        resetting = false;
+        targetZoom = clamp(targetZoom - event.deltaY * 0.0014, 0.65, 1.85);
+        dismissHint();
+        ensureRunningForInteraction();
+      },
+      { passive: false }
+    );
   }
+
+  // Keyboard orbit controls while in Space mode (ignored inside dialogs or inputs)
+  window.addEventListener("keydown", (event) => {
+    if (!isSpaceActive()) return;
+    const tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (document.querySelector("dialog[open]")) return;
+
+    const step = 0.08;
+    if (event.key === "ArrowLeft") {
+      velYaw -= step * 3.8;
+      resetting = false;
+      dismissHint();
+      ensureRunningForInteraction();
+    } else if (event.key === "ArrowRight") {
+      velYaw += step * 3.8;
+      resetting = false;
+      dismissHint();
+      ensureRunningForInteraction();
+    } else if (event.key === "ArrowUp") {
+      velPitch -= step * 3.2;
+      resetting = false;
+      dismissHint();
+      ensureRunningForInteraction();
+    } else if (event.key === "ArrowDown") {
+      velPitch += step * 3.2;
+      resetting = false;
+      dismissHint();
+      ensureRunningForInteraction();
+    } else if (event.key === "r" || event.key === "R") {
+      triggerReset();
+    }
+  });
 
   resize();
   seed();
@@ -502,7 +773,11 @@
     if (theme === "space") {
       start();
     } else {
+      dragging = false;
       shootingStars = [];
+      velYaw = 0;
+      velPitch = 0;
+      if (heroSection) heroSection.classList.remove("is-dragging");
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;

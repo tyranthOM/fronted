@@ -379,6 +379,13 @@ body[data-theme="space"] .bar .theme-switch:hover {
 body[data-theme="space"] .hero {
   background: #000000;
   border-bottom: 1px solid rgba(221, 167, 102, 0.35);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+body[data-theme="space"] .hero.is-dragging {
+  cursor: grabbing;
 }
 
 .galaxy-canvas {
@@ -551,6 +558,25 @@ body[data-theme="space"] .hero-channels a {
 body[data-theme="space"] .hero-channels a:hover {
   color: #fff6e2;
   border-bottom-color: #fff6e2;
+}
+
+.orbit-hint {
+  display: none;
+  margin: 22px 0 0;
+  font: 600 10px/1.4 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 237, 200, 0.56);
+  transition: opacity 0.6s ease;
+}
+
+body[data-theme="space"] .orbit-hint {
+  display: block;
+}
+
+.orbit-hint.is-dismissed {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* =========================================================
