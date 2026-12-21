@@ -16,23 +16,22 @@
   const DEFAULT_ZOOM = 1.0;
   const ROTATION_SPEED = 0.115;
 
-  // Primary white stars with subtle red, blue, and green accents plus warm disk tones.
+  // Cool white, ice-blue, and arctic-cyan galaxy palette with subtle R/G/B star accents.
   const WHITE_STAR = [255, 255, 255];
-  const SOFT_WHITE_STAR = [242, 245, 250];
+  const SOFT_WHITE_STAR = [228, 242, 255];
+  const COOL_BLUE_STAR = [148, 206, 255];
+  const COOL_CYAN_STAR = [132, 222, 232];
   const ACCENT_STARS = [
     [255, 118, 108], // soft crimson red
-    [128, 194, 255], // clear sky blue
+    [128, 198, 255], // clear sky blue
     [124, 232, 168]  // crisp mint-emerald green
   ];
 
-  const AMBER_STAR = [232, 178, 102];
-  const PALE_WARM_STAR = [255, 236, 198];
-
   const DUST_PALETTE = [
-    "rgba(255, 214, 136, 0.19)",
-    "rgba(226, 136, 56, 0.145)",
-    "rgba(156, 62, 26, 0.115)",
-    "rgba(152, 178, 198, 0.08)"
+    "rgba(214, 236, 255, 0.175)", // frost-silver inner spiral dust
+    "rgba(116, 178, 232, 0.145)", // cool sky-blue mid arm
+    "rgba(76, 146, 184, 0.115)",  // deep steel-cyan outer arm
+    "rgba(148, 176, 196, 0.08)"   // cool slate-silver rim
   ];
 
   function createGlowSprite(innerColor, midColor) {
@@ -50,9 +49,9 @@
     return off;
   }
 
-  const dustSprites = DUST_PALETTE.map((c) => createGlowSprite(c, c.replace(/[\d.]+\)$/, "0.045)")));
-  const coreSprite = createGlowSprite("rgba(255, 242, 208, 0.44)", "rgba(224, 138, 56, 0.16)");
-  const haloSprite = createGlowSprite("rgba(196, 134, 62, 0.14)", "rgba(72, 46, 20, 0.04)");
+  const dustSprites = DUST_PALETTE.map((c) => createGlowSprite(c, c.replace(/[\d.]+\)$/, "0.042)")));
+  const coreSprite = createGlowSprite("rgba(232, 246, 255, 0.42)", "rgba(112, 178, 228, 0.16)");
+  const haloSprite = createGlowSprite("rgba(92, 152, 204, 0.14)", "rgba(28, 56, 86, 0.04)");
 
   let width = 0;
   let height = 0;
@@ -132,16 +131,16 @@
   }
 
   function pickStarColor(normR) {
-    const accent = pickAccentStar(0.14);
+    const accent = pickAccentStar(0.12);
     if (accent) return accent;
 
     if (normR < 0.25) {
-      return Math.random() < 0.8 ? WHITE_STAR : SOFT_WHITE_STAR;
+      return Math.random() < 0.78 ? WHITE_STAR : SOFT_WHITE_STAR;
     }
     if (normR < 0.62) {
-      return Math.random() < 0.72 ? WHITE_STAR : PALE_WARM_STAR;
+      return Math.random() < 0.68 ? WHITE_STAR : COOL_BLUE_STAR;
     }
-    return Math.random() < 0.62 ? WHITE_STAR : AMBER_STAR;
+    return Math.random() < 0.56 ? SOFT_WHITE_STAR : COOL_CYAN_STAR;
   }
 
   function seed() {
@@ -242,10 +241,10 @@
     }
 
     orbitalNodes = [
-      { ringScale: 0.44, angle: 0.6, speed: 0.24, size: 2.3, rgb: [255, 224, 152] },
-      { ringScale: 0.44, angle: 3.74, speed: 0.24, size: 1.6, rgb: [232, 174, 96] },
+      { ringScale: 0.44, angle: 0.6, speed: 0.24, size: 2.3, rgb: [224, 240, 255] },
+      { ringScale: 0.44, angle: 3.74, speed: 0.24, size: 1.6, rgb: [148, 206, 255] },
       { ringScale: 0.68, angle: 1.9, speed: -0.15, size: 2.8, rgb: [255, 255, 255] },
-      { ringScale: 0.68, angle: 5.0, speed: -0.15, size: 1.9, rgb: [128, 194, 255] },
+      { ringScale: 0.68, angle: 5.0, speed: -0.15, size: 1.9, rgb: [132, 222, 232] },
       { ringScale: 0.9, angle: 2.6, speed: 0.09, size: 2.2, rgb: [124, 232, 168] }
     ];
   }
@@ -302,7 +301,7 @@
       : Math.PI - (0.34 + Math.random() * 0.32);
     const speed = (manual ? 680 : 520) + Math.random() * 420;
     const life = 0.58 + Math.random() * 0.52;
-    const isWarm = Math.random() < 0.5;
+    const isCyan = Math.random() < 0.45;
 
     shootingStars.push({
       x,
@@ -314,7 +313,7 @@
       life,
       width: manual ? 1.9 : 1.15 + Math.random() * 0.85,
       rgb: [255, 255, 255],
-      tailRgb: isWarm ? [224, 152, 72] : [142, 198, 255]
+      tailRgb: isCyan ? [128, 218, 236] : [142, 198, 255]
     });
   }
 
@@ -411,7 +410,7 @@
 
     for (let i = 0; i < ringScales.length; i += 1) {
       const r = radius * ringScales[i];
-      ctx.strokeStyle = i === 1 ? "rgba(221, 167, 102, 0.18)" : "rgba(221, 167, 102, 0.11)";
+      ctx.strokeStyle = i === 1 ? "rgba(164, 208, 236, 0.2)" : "rgba(142, 186, 214, 0.11)";
       ctx.lineWidth = 0.85;
       ctx.beginPath();
       let started = false;
