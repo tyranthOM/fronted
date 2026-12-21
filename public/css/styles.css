@@ -27,7 +27,6 @@
   --footer-bg: #44150f;
   --ink: #411d15;
   --nav-ink: #481e13;
-  --footer-muted: #b8aba0;
   --nav-height: 80px;
 }
 
@@ -657,11 +656,6 @@ body {
 .footer-meta small {
   font: 400 13px/1.4 var(--font-sans);
   color: #f3d7a8;
-}
-
-.footer-stack {
-  font: 400 12px/1.4 var(--font-sans);
-  color: var(--footer-muted);
 }
 
 /* =========================================================
