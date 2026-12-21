@@ -40,12 +40,12 @@ Measured asset sizes in `public/` on branch `main`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 3,290,287 bytes (3.14 MiB) |
+| Total `public/` bundle size | 3,299,698 bytes (3.15 MiB) |
 | `public/index.html` | 14,406 bytes |
-| `public/css/styles.css` | 39,578 bytes |
+| `public/css/styles.css` | 39,822 bytes |
 | `public/js/app.js` | 11,241 bytes |
 | `public/js/galaxy.js` | 31,829 bytes |
-| `public/js/roar.js` | 18,550 bytes |
+| `public/js/roar.js` | 27,461 bytes |
 | `public/js/jungle.js` | 18,598 bytes |
 | `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 976,184 bytes |
 | `public/assets/jungle/jungle-desktop.jpg` | 211,409 bytes |
