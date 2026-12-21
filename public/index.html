@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="parchment">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,9 +11,12 @@
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/app.js" defer></script>
+  <script src="/js/magma.js" defer></script>
 </head>
 <body class="page-home" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
+
+  <canvas id="magma-canvas" class="magma-canvas" aria-hidden="true"></canvas>
 
   <nav class="bar" aria-label="Festival navigation">
     <div class="brand">
@@ -26,6 +29,8 @@
     </div>
 
     <div class="actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to Magma theme">MAGMA</button>
+
       <a href="/leaderboard" class="icon-action" data-reveal-trigger="leaderboard" aria-label="Leaderboard" title="Leaderboard">
         <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
@@ -115,6 +120,13 @@
       </div>
     </div>
   </main>
+
+  <section class="pillars-strip" aria-label="Festival verticals">
+    <button type="button" class="pillar-item" data-reveal-trigger="yuva">Yuva</button>
+    <button type="button" class="pillar-item" data-reveal-trigger="aurum">Aurum</button>
+    <button type="button" class="pillar-item" data-reveal-trigger="olympus">Olympus</button>
+    <button type="button" class="pillar-item" data-reveal-trigger="verve">Verve</button>
+  </section>
 
   <nav class="quick" aria-label="Quick links">
     <button type="button" data-reveal-trigger="home" aria-current="page">Home</button>

@@ -71,10 +71,27 @@
       eyebrow: "SIGN UP",
       title: "Theme Reveal Soon",
       message: "Accounts and registrations open after the theme reveal."
+    },
+    announcements: {
+      eyebrow: "ANNOUNCEMENTS",
+      title: "Theme Reveal Soon",
+      message: "Festival announcements open after the official theme reveal."
+    },
+    partners: {
+      eyebrow: "PARTNERS",
+      title: "Theme Reveal Soon",
+      message: "Partner details open with the official theme reveal."
+    },
+    contact: {
+      eyebrow: "CONTACT",
+      title: "Theme Reveal Soon",
+      message: "Contact details open with the full festival website."
     }
   };
 
   const ROUTE_TRIGGER_MAP = {
+    "/sakec": "sakec",
+    "/student-council": "council",
     "/events": "events",
     "/events/yuva": "yuva",
     "/events/aurum": "aurum",
@@ -87,10 +104,38 @@
     "/sign-up": "signup",
     "/signup": "signup",
     "/login": "signup",
-    "/dashboard": "signup"
+    "/dashboard": "signup",
+    "/announcements": "announcements",
+    "/partners": "partners",
+    "/contact": "contact"
+  };
+
+  const PREFIX_FALLBACKS = [
+    ["/sakec/", "sakec"],
+    ["/student-council/", "council"],
+    ["/events/", "events"],
+    ["/team/", "team"],
+    ["/gallery/", "gallery"],
+    ["/leaderboard/", "leaderboard"],
+    ["/department-leaderboard/", "dept-leaderboard"],
+    ["/sign-up/", "signup"],
+    ["/signup/", "signup"],
+    ["/login/", "signup"],
+    ["/dashboard/", "signup"],
+    ["/announcements/", "announcements"],
+    ["/partners/", "partners"],
+    ["/contact/", "contact"]
+  ];
+
+  const THEME_META_COLOR = {
+    parchment: "#ffe2a6",
+    magma: "#060504"
   };
 
   let lastTriggerEl = null;
+
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   const modal = document.getElementById("reveal-modal");
   const modalEyebrow = document.getElementById("modal-eyebrow");
@@ -102,6 +147,78 @@
   const mobileDrawer = document.getElementById("mobile-drawer");
   const mobileOpenBtn = document.getElementById("mobile-menu-open");
   const mobileCloseBtn = document.getElementById("mobile-menu-close");
+
+  function getInitialTheme() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get("theme") || "").toLowerCase();
+      if (requested === "magma") return "magma";
+    } catch {
+      return "parchment";
+    }
+    return "parchment";
+  }
+
+  function applyTheme(theme, options) {
+    const nextTheme = theme === "magma" ? "magma" : "parchment";
+    const updateUrl = Boolean(options && options.updateUrl);
+
+    document.documentElement.dataset.theme = nextTheme;
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", THEME_META_COLOR[nextTheme]);
+    }
+
+    if (themeToggleBtn) {
+      const isMagma = nextTheme === "magma";
+      themeToggleBtn.textContent = isMagma ? "CLASSIC" : "MAGMA";
+      themeToggleBtn.setAttribute("aria-pressed", isMagma ? "true" : "false");
+      themeToggleBtn.setAttribute(
+        "aria-label",
+        isMagma ? "Switch to Classic theme" : "Switch to Magma theme"
+      );
+    }
+
+    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+      try {
+        const url = new URL(window.location.href);
+        if (nextTheme === "magma") {
+          url.searchParams.set("theme", "magma");
+        } else {
+          url.searchParams.delete("theme");
+        }
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch {
+        // Ignore history API restrictions.
+      }
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("festival-theme-change", { detail: { theme: nextTheme } })
+    );
+  }
+
+  applyTheme(getInitialTheme(), { updateUrl: false });
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme;
+      applyTheme(current === "magma" ? "parchment" : "magma", { updateUrl: true });
+    });
+  }
+
+  function getMappedTrigger(pathname) {
+    if (ROUTE_TRIGGER_MAP[pathname]) {
+      return ROUTE_TRIGGER_MAP[pathname];
+    }
+    for (let i = 0; i < PREFIX_FALLBACKS.length; i += 1) {
+      const entry = PREFIX_FALLBACKS[i];
+      if (pathname.startsWith(entry[0])) {
+        return entry[1];
+      }
+    }
+    return null;
+  }
 
   function openRevealModal(key, triggerEl) {
     if (!modal) return;
@@ -129,12 +246,14 @@
 
     event.preventDefault();
     const key = trigger.getAttribute("data-reveal-trigger") || "pratishtha";
+    const fromDrawer = trigger.hasAttribute("data-drawer-close");
 
-    if (trigger.hasAttribute("data-drawer-close") && mobileDrawer && mobileDrawer.open) {
+    if (fromDrawer && mobileDrawer && mobileDrawer.open) {
       mobileDrawer.close();
     }
 
-    openRevealModal(key, trigger);
+    const restoreTarget = fromDrawer ? (mobileOpenBtn || null) : trigger;
+    openRevealModal(key, restoreTarget);
   });
 
   if (modalCloseBtn) {
@@ -150,7 +269,7 @@
       }
     });
     modal.addEventListener("close", () => {
-      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function" && lastTriggerEl.isConnected) {
         lastTriggerEl.focus();
       }
     });
@@ -178,9 +297,7 @@
 
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   if (currentPath !== "/" && currentPath !== "/privacy" && currentPath !== "/terms") {
-    const mappedKey =
-      ROUTE_TRIGGER_MAP[currentPath] ||
-      (currentPath.startsWith("/events/") ? "events" : null);
+    const mappedKey = getMappedTrigger(currentPath);
     if (mappedKey) {
       openRevealModal(mappedKey, null);
     }
