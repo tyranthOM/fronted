@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pratishtha 2026 | Theme Reveal Soon</title>
   <meta name="description" content="Pratishtha 2026, the annual festival of Shah and Anchor Kutchhi Engineering College (SAKEC), Mumbai. Theme reveal soon.">
-  <meta name="theme-color" content="#52150f">
+  <meta name="theme-color" content="#ffe2a6">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -23,9 +23,6 @@
       <a href="/student-council" class="brand-logo-link" data-reveal-trigger="council" aria-label="Student Council">
         <img src="/assets/logo/SC_LOGO_BG_REMOVED.png" alt="Student Council" width="46" height="46">
       </a>
-      <a href="/" class="brand-wordmark" data-reveal-trigger="pratishtha" aria-label="Pratishtha 2026">
-        <img src="/assets/logo/pratishtha-gold.png" alt="Pratishtha" width="979" height="180">
-      </a>
     </div>
 
     <div class="actions">
@@ -35,7 +32,7 @@
           <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
           <path d="M4 22h16"/>
           <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M14 14.66V17c0 .55.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/>
           <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
         </svg>
       </a>
@@ -97,112 +94,26 @@
     </div>
   </dialog>
 
-  <main id="main-stage" class="stage">
-    <div class="curtain-backdrop" aria-hidden="true">
-      <div class="curtain-folds"></div>
-      <div class="curtain-vignette"></div>
-      <div class="curtain-sheen"></div>
-      <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
-    </div>
+  <main id="main-stage" class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">SAKEC <b>&#10022;</b> 2026</p>
 
-    <section class="stage-content" aria-labelledby="reveal-heading">
-      <article class="seal-card" id="seal-card">
-        <div class="card-frame" aria-hidden="true">
-          <span class="corner corner-tl"></span>
-          <span class="corner corner-tr"></span>
-          <span class="corner corner-bl"></span>
-          <span class="corner corner-br"></span>
-        </div>
+      <h1 class="hero-wordmark">
+        <img src="/assets/logo/pratishtha-gold.png" alt="Pratishtha" width="979" height="180">
+      </h1>
 
-        <div class="card-sheen" aria-hidden="true"></div>
+      <p class="hero-reveal">Theme Reveal Soon</p>
 
-        <p class="eyebrow">SAKEC <b>&#10022;</b> 2026</p>
+      <p class="hero-note">
+        Events, schedules, and registrations open with the reveal.
+      </p>
 
-        <button type="button" class="seal-button" id="seal-button" data-reveal-trigger="theme" aria-label="Press seal to check theme reveal status">
-          <span class="seal-ring seal-ring-outer" aria-hidden="true"></span>
-          <span class="seal-ring seal-ring-inner" aria-hidden="true"></span>
-          <span class="seal-core" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="11" width="16" height="10" rx="1"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-              <line x1="12" y1="15" x2="12" y2="17"/>
-            </svg>
-          </span>
-        </button>
-
-        <p class="seal-caption">Curated preview locked</p>
-
-        <h1 id="reveal-heading" class="reveal-title">Theme Reveal Soon</h1>
-
-        <div class="brass-divider" aria-hidden="true">
-          <span class="divider-diamond"></span>
-        </div>
-
-        <p class="reveal-copy">
-          The official theme, event lineup, schedule, and registrations for Pratishtha 2026 remain sealed until the announcement.
-        </p>
-
-        <div class="card-actions">
-          <button type="button" class="btn-primary" data-reveal-trigger="overview">
-            <span>Reveal Status</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/>
-              <path d="m12 5 7 7-7 7"/>
-            </svg>
-          </button>
-          <button type="button" class="btn-secondary" data-reveal-trigger="channels">
-            <span>Official Channels</span>
-          </button>
-        </div>
-      </article>
-
-      <div class="sealed-strip" role="list" aria-label="Sealed festival sections">
-        <button type="button" class="sealed-tile" role="listitem" data-reveal-trigger="theme">
-          <span class="tile-label">Theme</span>
-          <span class="tile-state">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-            Sealed
-          </span>
-        </button>
-        <button type="button" class="sealed-tile" role="listitem" data-reveal-trigger="events">
-          <span class="tile-label">Events</span>
-          <span class="tile-state">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-            Sealed
-          </span>
-        </button>
-        <button type="button" class="sealed-tile" role="listitem" data-reveal-trigger="schedule">
-          <span class="tile-label">Schedule</span>
-          <span class="tile-state">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-            Sealed
-          </span>
-        </button>
-        <button type="button" class="sealed-tile" role="listitem" data-reveal-trigger="signup">
-          <span class="tile-label">Registrations</span>
-          <span class="tile-state">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-            Sealed
-          </span>
-        </button>
+      <div class="hero-channels" aria-label="Official Pratishtha channels">
+        <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
-    </section>
-
-    <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" title="Toggle ambient shimmer">
-      <span id="motion-toggle-label">Motion On</span>
-    </button>
+    </div>
   </main>
 
   <nav class="quick" aria-label="Quick links">
@@ -212,49 +123,22 @@
     <button type="button" data-reveal-trigger="events">Events</button>
   </nav>
 
-  <div class="socials" aria-label="Official Pratishtha social channels">
-    <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-      </svg>
-    </a>
-    <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-      </svg>
-    </a>
-    <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
-        <path d="m10 15 5-3-5-3z"/>
-      </svg>
-    </a>
-  </div>
-
   <footer class="site-footer">
     <div class="footer-row">
-      <a class="footer-brand" href="#top">
-        Pratishtha
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m18 15-6-6-6 6"/>
-        </svg>
-      </a>
+      <a class="footer-brand" href="#top">Pratishtha</a>
       <nav aria-label="Footer links">
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms and Conditions</a>
-        <a href="#main-stage">Teaser Stage</a>
       </nav>
     </div>
     <div class="footer-row footer-meta">
       <small>&copy; 2026 Pratishtha, SAKEC</small>
-      <span class="footer-stack">Built with Node.js, HTML, CSS, JavaScript</span>
+      <span class="footer-stack">Node.js, HTML, CSS, JavaScript</span>
     </div>
   </footer>
 
   <dialog id="reveal-modal" class="reveal-modal" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message">
-    <div class="modal-card">
+    <div class="modal-box">
       <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"/>
@@ -262,33 +146,19 @@
         </svg>
       </button>
 
-      <p class="eyebrow modal-eyebrow" id="modal-eyebrow">PRATISHTHA 2026</p>
+      <p class="modal-label" id="modal-eyebrow">PRATISHTHA 2026</p>
       <h2 id="modal-title" class="modal-title">Theme Reveal Soon</h2>
-
-      <div class="brass-divider modal-divider" aria-hidden="true">
-        <span class="divider-diamond"></span>
-      </div>
-
       <p id="modal-message" class="modal-message">
-        This section is locked until the official Pratishtha 2026 theme reveal. Check back soon for the announcement.
+        This section opens after the official Pratishtha 2026 theme reveal.
       </p>
 
-      <ul id="modal-status-list" class="modal-status-list" hidden></ul>
-
-      <div class="modal-channels" id="modal-channels">
-        <p class="modal-channels-label">Announcement channels</p>
-        <div class="channel-links">
-          <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer">YouTube</a>
-        </div>
+      <div class="modal-links">
+        <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
 
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="copy-link-btn">Copy Page Link</button>
-        <button type="button" class="btn-primary" id="modal-done-btn">Understood</button>
-      </div>
-      <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      <button type="button" class="modal-btn" id="modal-done-btn">Close</button>
     </div>
   </dialog>
 </body>
