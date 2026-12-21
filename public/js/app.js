@@ -190,46 +190,89 @@
     }
   }
 
-  // Smooth switch between old warm-parchment pre-theme and Space galaxy theme
+  // Smooth switch between Classic warm parchment, Space galaxy, and Roar twin-tiger themes
   const themeToggleBtn = document.getElementById("theme-toggle");
   const themeToggleLabel = document.getElementById("theme-toggle-label");
+  const roarToggleBtn = document.getElementById("roar-toggle");
+  const roarToggleLabel = document.getElementById("roar-toggle-label");
   const metaThemeColor = document.getElementById("meta-theme-color");
 
-  if (themeToggleBtn && document.body.hasAttribute("data-theme")) {
+  const THEME_COLORS = {
+    parchment: "#ffe2a6",
+    space: "#000000",
+    roar: "#051311"
+  };
+
+  if ((themeToggleBtn || roarToggleBtn) && document.body.hasAttribute("data-theme")) {
     function applyTheme(nextTheme) {
-      const isSpace = nextTheme === "space";
-      document.body.setAttribute("data-theme", isSpace ? "space" : "parchment");
-      themeToggleBtn.setAttribute("aria-pressed", String(isSpace));
-      themeToggleBtn.setAttribute(
-        "aria-label",
-        isSpace ? "Switch to Classic theme" : "Switch to Space theme"
-      );
+      const normalized =
+        nextTheme === "space" || nextTheme === "roar" ? nextTheme : "parchment";
+      const isSpace = normalized === "space";
+      const isRoar = normalized === "roar";
+
+      document.body.setAttribute("data-theme", normalized);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(isSpace));
+        themeToggleBtn.setAttribute(
+          "aria-label",
+          isSpace ? "Switch to Classic theme" : "Switch to Space theme"
+        );
+      }
       if (themeToggleLabel) {
         themeToggleLabel.textContent = isSpace ? "Classic" : "Space";
       }
-      if (metaThemeColor) {
-        metaThemeColor.setAttribute("content", isSpace ? "#000000" : "#ffe2a6");
+
+      if (roarToggleBtn) {
+        roarToggleBtn.setAttribute("aria-pressed", String(isRoar));
+        roarToggleBtn.setAttribute(
+          "aria-label",
+          isRoar ? "Switch to Classic theme" : "Switch to Roar theme"
+        );
       }
+      if (roarToggleLabel) {
+        roarToggleLabel.textContent = isRoar ? "Classic" : "Roar";
+      }
+
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute("content", THEME_COLORS[normalized]);
+      }
+
       document.dispatchEvent(
-        new CustomEvent("festival-theme-change", { detail: { theme: isSpace ? "space" : "parchment" } })
+        new CustomEvent("festival-theme-change", { detail: { theme: normalized } })
       );
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const paramTheme = params.get("theme");
-    applyTheme(paramTheme === "space" ? "space" : "parchment");
-
-    themeToggleBtn.addEventListener("click", () => {
-      const current = document.body.getAttribute("data-theme");
-      const next = current === "space" ? "parchment" : "space";
-      applyTheme(next);
+    function syncUrl(theme) {
       const url = new URL(window.location.href);
-      if (next === "space") {
-        url.searchParams.set("theme", "space");
+      if (theme === "space" || theme === "roar") {
+        url.searchParams.set("theme", theme);
       } else {
         url.searchParams.delete("theme");
       }
       window.history.replaceState({}, "", url.pathname + url.search + url.hash);
-    });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramTheme = params.get("theme");
+    applyTheme(paramTheme === "space" || paramTheme === "roar" ? paramTheme : "parchment");
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const current = document.body.getAttribute("data-theme");
+        const next = current === "space" ? "parchment" : "space";
+        applyTheme(next);
+        syncUrl(next);
+      });
+    }
+
+    if (roarToggleBtn) {
+      roarToggleBtn.addEventListener("click", () => {
+        const current = document.body.getAttribute("data-theme");
+        const next = current === "roar" ? "parchment" : "roar";
+        applyTheme(next);
+        syncUrl(next);
+      });
+    }
   }
 })();

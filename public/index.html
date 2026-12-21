@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/app.js" defer></script>
   <script src="/js/galaxy.js" defer></script>
+  <script src="/js/roar.js" defer></script>
 </head>
 <body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
@@ -29,6 +30,10 @@
     <div class="actions">
       <button type="button" class="theme-switch" id="theme-toggle" aria-pressed="false" aria-label="Switch to Space theme">
         <span id="theme-toggle-label">Space</span>
+      </button>
+
+      <button type="button" class="theme-switch theme-switch-roar" id="roar-toggle" aria-pressed="false" aria-label="Switch to Roar theme">
+        <span id="roar-toggle-label">Roar</span>
       </button>
 
       <a href="/leaderboard" class="icon-action" data-reveal-trigger="leaderboard" aria-label="Leaderboard" title="Leaderboard">
@@ -101,6 +106,14 @@
 
   <main id="main-stage" class="hero">
     <canvas id="galaxy-canvas" class="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="roar-stage" aria-hidden="true">
+      <picture class="roar-artwork">
+        <source media="(max-aspect-ratio: 4/5)" srcset="/assets/roar/roar-mobile.jpg">
+        <img class="roar-bg-img" src="/assets/roar/roar-desktop.jpg" alt="" decoding="async">
+      </picture>
+      <div class="roar-vignette"></div>
+      <canvas id="roar-canvas" class="roar-canvas"></canvas>
+    </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="space-reticle" aria-hidden="true">
       <span class="reticle-corner reticle-tl"></span>
