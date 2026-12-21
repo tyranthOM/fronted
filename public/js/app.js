@@ -215,7 +215,7 @@
     }
   }
 
-  // Smooth 6-theme switcher: Classic, Space, Roar, Frost, Magma, Jungle
+  // Smooth 4-theme switcher: Classic, Space, Roar, Jungle
   const themePicker = document.getElementById("theme-picker");
   const themeMenuBtn = document.getElementById("theme-menu-btn");
   const themeMenuLabel = document.getElementById("theme-menu-label");
@@ -226,9 +226,7 @@
     parchment: { label: "Classic", color: "#ffe2a6" },
     space: { label: "Space", color: "#000000" },
     roar: { label: "Roar", color: "#051311" },
-    frost: { label: "Frost", color: "#eef6fa" },
-    magma: { label: "Magma", color: "#060504" },
-    jungle: { label: "Jungle", color: "#081f15" }
+    jungle: { label: "Jungle", color: "#05170e" }
   };
 
   if (document.body.hasAttribute("data-theme")) {
