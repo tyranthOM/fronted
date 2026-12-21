@@ -110,6 +110,27 @@ body.page-legal {
   box-shadow: inset 0 -4px var(--gold-bar), inset 0 -5px var(--bronze);
 }
 
+/* Transparent nav over pitch-black space homepage */
+body.page-home .bar {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+body.page-home .bar .icon-action,
+body.page-home .mobile button {
+  color: #ffedc8;
+}
+
+body.page-home .bar .icon-action:hover,
+body.page-home .mobile button:hover {
+  color: #ffffff;
+}
+
+body.page-home .brand-logo-link img {
+  filter: drop-shadow(0 0 3px #fff2c9) drop-shadow(0 0 7px #ffe1a7);
+}
+
 .bar a,
 .bar button,
 .quick button,
@@ -295,9 +316,9 @@ body.page-legal {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - var(--nav-height));
-  margin-top: var(--nav-height);
-  padding: 40px 24px 112px;
+  min-height: 100svh;
+  margin-top: 0;
+  padding: calc(var(--nav-height) + 28px) 24px 112px;
   background: #000000;
   border-bottom: 1px solid rgba(221, 167, 102, 0.35);
 }
@@ -817,7 +838,7 @@ body.page-home .site-footer {
   }
 
   .hero {
-    padding: 32px 20px 96px;
+    padding: calc(var(--nav-height) + 20px) 20px 96px;
   }
 
   .pillars-grid {

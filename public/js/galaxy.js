@@ -15,14 +15,23 @@
   const SIN_ROLL = Math.sin(ROLL_ANGLE);
   const ROTATION_SPEED = 0.115;
 
-  // Warm amber, champagne gold, copper, and pale steel-silver palette.
+  // Primary white stars with subtle red, blue, and green accents plus warm disk tones.
+  const WHITE_STAR = [255, 255, 255];
+  const SOFT_WHITE_STAR = [242, 245, 250];
+  const ACCENT_STARS = [
+    [255, 118, 108], // soft crimson red
+    [128, 194, 255], // clear sky blue
+    [124, 232, 168]  // crisp mint-emerald green
+  ];
+
   const STAR_PALETTE = [
-    [255, 247, 230], // warm white
-    [255, 228, 178], // champagne
-    [242, 188, 108], // soft amber
-    [216, 134, 62],  // warm gold-bronze
-    [164, 78, 36],   // deep copper
-    [206, 220, 232]  // pale steel-silver
+    [255, 255, 255], // pure white
+    [244, 246, 250], // crisp white
+    [255, 236, 198], // faint warm white
+    [232, 178, 102], // soft amber dust star
+    [128, 194, 255], // blue star
+    [255, 118, 108], // red star
+    [124, 232, 168]  // green star
   ];
 
   const DUST_PALETTE = [
@@ -90,42 +99,42 @@
     radius = Math.max(width, height) * 0.58;
   }
 
+  function pickAccentStar(chance) {
+    if (Math.random() < chance) {
+      return ACCENT_STARS[Math.floor(Math.random() * ACCENT_STARS.length)];
+    }
+    return null;
+  }
+
   function pickStarColor(normR) {
-    if (normR < 0.18) {
-      return Math.random() < 0.72 ? STAR_PALETTE[0] : STAR_PALETTE[1];
+    const accent = pickAccentStar(0.14);
+    if (accent) return accent;
+
+    if (normR < 0.25) {
+      return Math.random() < 0.8 ? WHITE_STAR : SOFT_WHITE_STAR;
     }
-    if (normR < 0.48) {
-      const r = Math.random();
-      if (r < 0.35) return STAR_PALETTE[0];
-      if (r < 0.7) return STAR_PALETTE[1];
-      return STAR_PALETTE[2];
+    if (normR < 0.62) {
+      return Math.random() < 0.72 ? WHITE_STAR : STAR_PALETTE[2];
     }
-    if (normR < 0.78) {
-      const r = Math.random();
-      if (r < 0.32) return STAR_PALETTE[2];
-      if (r < 0.68) return STAR_PALETTE[3];
-      if (r < 0.88) return STAR_PALETTE[4];
-      return STAR_PALETTE[5];
-    }
-    return Math.random() < 0.54 ? STAR_PALETTE[5] : STAR_PALETTE[4];
+    return Math.random() < 0.62 ? WHITE_STAR : STAR_PALETTE[3];
   }
 
   function seed() {
     const isSmall = width < 700;
 
     bgStars = [];
-    const bgCount = isSmall ? 140 : 280;
+    const bgCount = isSmall ? 150 : 300;
     for (let i = 0; i < bgCount; i += 1) {
-      const col = Math.random() < 0.28 ? STAR_PALETTE[5] : Math.random() < 0.68 ? STAR_PALETTE[0] : STAR_PALETTE[1];
+      const col = pickAccentStar(0.18) || (Math.random() < 0.82 ? WHITE_STAR : SOFT_WHITE_STAR);
       bgStars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 0.45 + Math.random() * 1.2,
-        alpha: 0.24 + Math.random() * 0.68,
+        r: 0.55 + Math.random() * 1.25,
+        alpha: 0.4 + Math.random() * 0.58,
         phase: Math.random() * Math.PI * 2,
         speed: 0.55 + Math.random() * 1.35,
         rgb: col,
-        cross: Math.random() < 0.045
+        cross: Math.random() < 0.055
       });
     }
 
