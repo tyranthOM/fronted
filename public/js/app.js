@@ -75,6 +75,8 @@
   };
 
   const ROUTE_TRIGGER_MAP = {
+    "/sakec": "sakec",
+    "/student-council": "council",
     "/events": "events",
     "/events/yuva": "yuva",
     "/events/aurum": "aurum",
@@ -87,8 +89,87 @@
     "/sign-up": "signup",
     "/signup": "signup",
     "/login": "signup",
-    "/dashboard": "signup"
+    "/dashboard": "signup",
+    "/announcements": "pratishtha",
+    "/partners": "pratishtha",
+    "/contact": "pratishtha"
   };
+
+  const THEME_COLOR = {
+    parchment: "#ffe2a6",
+    frost: "#eef6fa"
+  };
+
+  const root = document.documentElement;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const themeToggleBtn = document.getElementById("theme-toggle");
+
+  function syncInternalLinks(theme) {
+    const links = document.querySelectorAll('a[href^="/"]');
+    for (let i = 0; i < links.length; i += 1) {
+      const link = links[i];
+      if (link.hasAttribute("data-reveal-trigger")) continue;
+      const rawHref = link.getAttribute("href");
+      if (!rawHref) continue;
+      if (rawHref === "/" || rawHref === "/privacy" || rawHref === "/terms" || rawHref.startsWith("/?theme=") || rawHref.startsWith("/privacy?theme=") || rawHref.startsWith("/terms?theme=")) {
+        const base = rawHref.split("?")[0];
+        link.setAttribute("href", theme === "frost" ? `${base}?theme=frost` : base);
+      }
+    }
+  }
+
+  function applyTheme(theme, updateUrl) {
+    const isFrost = theme === "frost";
+    const resolved = isFrost ? "frost" : "parchment";
+
+    root.setAttribute("data-theme", resolved);
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", THEME_COLOR[resolved]);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = isFrost ? "Classic" : "Frost";
+      themeToggleBtn.setAttribute("aria-pressed", String(isFrost));
+      themeToggleBtn.setAttribute(
+        "aria-label",
+        isFrost ? "Switch to Classic theme" : "Switch to Frost theme"
+      );
+    }
+
+    syncInternalLinks(resolved);
+
+    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+      const url = new URL(window.location.href);
+      if (isFrost) {
+        url.searchParams.set("theme", "frost");
+      } else {
+        url.searchParams.delete("theme");
+      }
+      const search = url.searchParams.toString();
+      const next = url.pathname + (search ? `?${search}` : "") + url.hash;
+      window.history.replaceState(null, "", next);
+    }
+
+    if (window.FrostCanvas) {
+      if (isFrost) {
+        window.FrostCanvas.start();
+      } else {
+        window.FrostCanvas.stop();
+      }
+    }
+  }
+
+  const initialParams = new URLSearchParams(window.location.search);
+  const initialTheme = initialParams.get("theme") === "frost" ? "frost" : "parchment";
+  applyTheme(initialTheme, false);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      applyTheme(current === "frost" ? "parchment" : "frost", true);
+    });
+  }
 
   let lastTriggerEl = null;
 
@@ -123,18 +204,33 @@
     }
   }
 
+  function resolveRouteTrigger(pathname) {
+    if (ROUTE_TRIGGER_MAP[pathname]) {
+      return ROUTE_TRIGGER_MAP[pathname];
+    }
+    const prefixes = Object.keys(ROUTE_TRIGGER_MAP).sort((a, b) => b.length - a.length);
+    for (let i = 0; i < prefixes.length; i += 1) {
+      const prefix = prefixes[i];
+      if (pathname.startsWith(prefix + "/")) {
+        return ROUTE_TRIGGER_MAP[prefix];
+      }
+    }
+    return null;
+  }
+
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-reveal-trigger]");
     if (!trigger) return;
 
     event.preventDefault();
     const key = trigger.getAttribute("data-reveal-trigger") || "pratishtha";
+    const fromDrawer = trigger.hasAttribute("data-drawer-close");
 
-    if (trigger.hasAttribute("data-drawer-close") && mobileDrawer && mobileDrawer.open) {
+    if (fromDrawer && mobileDrawer && mobileDrawer.open) {
       mobileDrawer.close();
     }
 
-    openRevealModal(key, trigger);
+    openRevealModal(key, fromDrawer ? mobileOpenBtn : trigger);
   });
 
   if (modalCloseBtn) {
@@ -150,9 +246,14 @@
       }
     });
     modal.addEventListener("close", () => {
-      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      if (
+        lastTriggerEl &&
+        lastTriggerEl !== document.body &&
+        typeof lastTriggerEl.focus === "function"
+      ) {
         lastTriggerEl.focus();
       }
+      lastTriggerEl = null;
     });
   }
 
@@ -178,9 +279,7 @@
 
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   if (currentPath !== "/" && currentPath !== "/privacy" && currentPath !== "/terms") {
-    const mappedKey =
-      ROUTE_TRIGGER_MAP[currentPath] ||
-      (currentPath.startsWith("/events/") ? "events" : null);
+    const mappedKey = resolveRouteTrigger(currentPath);
     if (mappedKey) {
       openRevealModal(mappedKey, null);
     }

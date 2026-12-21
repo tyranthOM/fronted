@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="parchment">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/frost.js" defer></script>
   <script src="/js/app.js" defer></script>
 </head>
 <body class="page-home" id="top">
@@ -36,6 +37,8 @@
           <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
         </svg>
       </a>
+
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to Frost theme">Frost</button>
 
       <a href="/sign-up" class="account" data-reveal-trigger="signup">Sign Up</a>
 
@@ -95,6 +98,7 @@
   </dialog>
 
   <main id="main-stage" class="hero">
+    <canvas id="frost-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <p class="hero-kicker">SAKEC <b>&#10022;</b> 2026</p>
 
@@ -115,6 +119,15 @@
       </div>
     </div>
   </main>
+
+  <section class="chapters" aria-label="Festival sections">
+    <div class="chapters-grid">
+      <button type="button" data-reveal-trigger="yuva">Yuva</button>
+      <button type="button" data-reveal-trigger="aurum">Aurum</button>
+      <button type="button" data-reveal-trigger="olympus">Olympus</button>
+      <button type="button" data-reveal-trigger="verve">Verve</button>
+    </div>
+  </section>
 
   <nav class="quick" aria-label="Quick links">
     <button type="button" data-reveal-trigger="home" aria-current="page">Home</button>
