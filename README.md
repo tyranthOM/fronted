@@ -41,7 +41,7 @@ Measured asset sizes in `public/` on branch `main`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 28,227,555 bytes (26.92 MiB) |
+| Total `public/` bundle size | 29,133,945 bytes (27.78 MiB) |
 | `public/index.html` | 31,417 bytes |
 | `public/css/styles.css` | 57,786 bytes |
 | `public/css/ui-glide.css` | 6,015 bytes |
@@ -51,7 +51,7 @@ Measured asset sizes in `public/` on branch `main`:
 | `public/js/jungle.js` | 18,598 bytes |
 | `public/js/spotify.js` | 21,582 bytes |
 | `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 979,791 bytes |
-| `public/pratishtha.html` | 2,761,591 bytes |
+| `public/pratishtha.html` | 3,667,441 bytes |
 | `public/reveal.html` | 9,741,681 bytes |
 | `public/heritage.html` | 13,080,377 bytes |
 | `public/assets/jungle/jungle-desktop.jpg` | 211,409 bytes |
