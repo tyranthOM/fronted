@@ -75,6 +75,8 @@
   };
 
   const ROUTE_TRIGGER_MAP = {
+    "/sakec": "sakec",
+    "/student-council": "council",
     "/events": "events",
     "/events/yuva": "yuva",
     "/events/aurum": "aurum",
@@ -130,11 +132,12 @@
     event.preventDefault();
     const key = trigger.getAttribute("data-reveal-trigger") || "pratishtha";
 
-    if (trigger.hasAttribute("data-drawer-close") && mobileDrawer && mobileDrawer.open) {
+    const fromDrawer = trigger.hasAttribute("data-drawer-close");
+    if (fromDrawer && mobileDrawer && mobileDrawer.open) {
       mobileDrawer.close();
     }
 
-    openRevealModal(key, trigger);
+    openRevealModal(key, fromDrawer ? mobileOpenBtn : trigger);
   });
 
   if (modalCloseBtn) {
@@ -150,9 +153,10 @@
       }
     });
     modal.addEventListener("close", () => {
-      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      if (lastTriggerEl && lastTriggerEl !== document.body && typeof lastTriggerEl.focus === "function") {
         lastTriggerEl.focus();
       }
+      lastTriggerEl = null;
     });
   }
 

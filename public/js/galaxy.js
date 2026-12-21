@@ -52,7 +52,7 @@
 
   const dustSprites = DUST_PALETTE.map((c) => createGlowSprite(c, c.replace(/[\d.]+\)$/, "0.045)")));
   const coreSprite = createGlowSprite("rgba(255, 242, 208, 0.44)", "rgba(224, 138, 56, 0.16)");
-  const haloSprite = createGlowSprite("rgba(132, 52, 18, 0.22)", "rgba(38, 14, 6, 0.07)");
+  const haloSprite = createGlowSprite("rgba(196, 134, 62, 0.14)", "rgba(72, 46, 20, 0.04)");
 
   let width = 0;
   let height = 0;
@@ -77,6 +77,7 @@
   let pointerId = null;
   let lastPointerX = 0;
   let lastPointerY = 0;
+  let lastPointerTime = 0;
   let dragDistance = 0;
   let hintDismissed = false;
 
@@ -113,8 +114,8 @@
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     cx = width * 0.5;
@@ -320,11 +321,12 @@
   function updateCamera(dt) {
     if (resetting) {
       const k = 1 - Math.exp(-6.5 * dt);
+      const dampReset = Math.pow(0.7, dt * 60);
       yaw += (DEFAULT_YAW - yaw) * k;
       pitch += (DEFAULT_PITCH - pitch) * k;
       targetZoom = DEFAULT_ZOOM;
-      velYaw *= 0.7;
-      velPitch *= 0.7;
+      velYaw *= dampReset;
+      velPitch *= dampReset;
       if (
         Math.abs(DEFAULT_YAW - yaw) < 0.002 &&
         Math.abs(DEFAULT_PITCH - pitch) < 0.002 &&
@@ -626,8 +628,11 @@
   }
 
   function triggerReset() {
+    yaw = ((yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
     resetting = true;
-    spawnShootingStar(cx - width * 0.28, cy - height * 0.22);
+    if (!prefersReduced.matches) {
+      spawnShootingStar(cx - width * 0.28, cy - height * 0.22);
+    }
     ensureRunningForInteraction();
   }
 
@@ -650,6 +655,7 @@
       pointerId = event.pointerId;
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
+      lastPointerTime = performance.now();
       dragDistance = 0;
       velYaw = 0;
       velPitch = 0;
@@ -666,19 +672,22 @@
 
     heroSection.addEventListener("pointermove", (event) => {
       if (!dragging || event.pointerId !== pointerId || !isSpaceActive()) return;
+      const now = performance.now();
+      const moveDt = Math.max(0.004, Math.min(0.1, (now - lastPointerTime) * 0.001));
       const dx = event.clientX - lastPointerX;
       const dy = event.clientY - lastPointerY;
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
+      lastPointerTime = now;
       dragDistance += Math.hypot(dx, dy);
 
       const sensitivity = 0.0046;
       yaw += dx * sensitivity;
       pitch = clamp(pitch + dy * sensitivity, -1.48, 1.48);
 
-      // Keep flick momentum natural
-      velYaw = clamp(dx * 0.16, -2.4, 2.4);
-      velPitch = clamp(dy * 0.16, -1.8, 1.8);
+      // Frame-rate-independent flick inertia
+      velYaw = clamp((dx * sensitivity) / moveDt, -2.6, 2.6);
+      velPitch = clamp((dy * sensitivity) / moveDt, -1.9, 1.9);
 
       if (dragDistance > 10) {
         dismissHint();
@@ -687,10 +696,16 @@
 
     function endDrag(event) {
       if (!dragging || (event && event.pointerId !== pointerId)) return;
+      const cancelled = event && event.type === "pointercancel";
       dragging = false;
       heroSection.classList.remove("is-dragging");
 
-      if (dragDistance < 6 && event && !prefersReduced.matches) {
+      if (cancelled || performance.now() - lastPointerTime > 85) {
+        velYaw = 0;
+        velPitch = 0;
+      }
+
+      if (!cancelled && event && event.type === "pointerup" && dragDistance < 6 && !prefersReduced.matches) {
         const rect = canvas.getBoundingClientRect();
         spawnShootingStar(event.clientX - rect.left, event.clientY - rect.top);
       }
@@ -733,28 +748,33 @@
   // Keyboard orbit controls while in Space mode (ignored inside dialogs or inputs)
   window.addEventListener("keydown", (event) => {
     if (!isSpaceActive()) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     const tag = event.target && event.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (document.querySelector("dialog[open]")) return;
 
-    const step = 0.08;
-    if (event.key === "ArrowLeft") {
-      velYaw -= step * 3.8;
+    const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
+    const heroInView = !heroRect || heroRect.bottom > 120;
+
+    if (event.key === "ArrowLeft" && heroInView) {
+      velYaw = clamp(velYaw - 0.32, -2.6, 2.6);
       resetting = false;
       dismissHint();
       ensureRunningForInteraction();
-    } else if (event.key === "ArrowRight") {
-      velYaw += step * 3.8;
+    } else if (event.key === "ArrowRight" && heroInView) {
+      velYaw = clamp(velYaw + 0.32, -2.6, 2.6);
       resetting = false;
       dismissHint();
       ensureRunningForInteraction();
-    } else if (event.key === "ArrowUp") {
-      velPitch -= step * 3.2;
+    } else if (event.key === "ArrowUp" && heroInView) {
+      event.preventDefault();
+      velPitch = clamp(velPitch - 0.28, -1.9, 1.9);
       resetting = false;
       dismissHint();
       ensureRunningForInteraction();
-    } else if (event.key === "ArrowDown") {
-      velPitch += step * 3.2;
+    } else if (event.key === "ArrowDown" && heroInView) {
+      event.preventDefault();
+      velPitch = clamp(velPitch + 0.28, -1.9, 1.9);
       resetting = false;
       dismissHint();
       ensureRunningForInteraction();
@@ -765,15 +785,27 @@
 
   resize();
   seed();
-  drawFrame(0);
-  start();
+  if (isSpaceActive()) {
+    drawFrame(0);
+    start();
+  }
 
   document.addEventListener("festival-theme-change", (event) => {
     const theme = event.detail && event.detail.theme;
     if (theme === "space") {
+      drawFrame(elapsed);
       start();
     } else {
+      if (dragging && heroSection && heroSection.releasePointerCapture && pointerId !== null) {
+        try {
+          heroSection.releasePointerCapture(pointerId);
+        } catch {
+          // Ignore release failures
+        }
+      }
       dragging = false;
+      resetting = false;
+      pointerId = null;
       shootingStars = [];
       velYaw = 0;
       velPitch = 0;

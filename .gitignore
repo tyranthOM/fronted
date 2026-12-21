@@ -2,8 +2,7 @@
 node_modules/
 
 # Environment and secrets
-.env
-.env.*
+.env*
 *.pem
 *.key
 
@@ -20,6 +19,3 @@ Desktop.ini
 # Editor scratch
 .vscode/
 .idea/
-
-.vercel
-.env*

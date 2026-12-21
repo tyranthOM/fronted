@@ -1,12 +1,13 @@
 # Pratishtha 2026 Pre-Theme-Reveal UI
 
-A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built with zero-dependency Node.js, HTML, CSS, and JavaScript. It keeps the parchment, maroon, bronze, and gold palette and navigation bar from `website-4` while hiding all theme details until the announcement.
+A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built with zero-dependency Node.js, HTML, CSS, and JavaScript. It keeps the parchment, maroon, bronze, and gold palette and navigation bar layout while hiding all theme details until the announcement.
 
 ## Overview
 
-- **Navigation bar & drawer:** Displays the SAKEC and Student Council logos on the left, with the Leaderboard icon, Sign Up button, and mobile menu drawer on the right. The Pratishtha wordmark is placed in the main body. Clicking any navigation item or bottom quick-nav button (`Home`, `Team`, `Gallery`, `Events`) opens a `Theme Reveal Soon` dialog.
-- **Main hero:** Warm parchment canvas with the gold Pratishtha wordmark, `Theme Reveal Soon` heading, a one-line notice, and links to official Instagram, WhatsApp, and YouTube channels.
-- **Pre-launch pages & API:** Includes custom SVG favicon, `/privacy`, `/terms`, `/404.html`, `/api/status`, and `/api/health`. Direct visits to locked festival routes (`/events`, `/team`, `/gallery`, `/leaderboard`, `/sign-up`, etc.) open the page with the corresponding `Theme Reveal Soon` notice.
+- **Navigation bar & drawer:** Displays the SAKEC and Student Council logos on the left, with the `Space`/`Classic` theme toggle, Leaderboard icon, Sign Up button, and mobile menu drawer on the right. The Pratishtha wordmark is placed in the main body. Clicking any navigation item, quick-nav button (`Home`, `Team`, `Gallery`, `Events`), or category row (`Yuva`, `Aurum`, `Olympus`, `Verve`) opens a `Theme Reveal Soon` dialog.
+- **Classic <-> Space mode:** Opens on warm parchment (`data-theme="parchment"`). Clicking `Space` (or loading `/?theme=space`) transitions smoothly to a pitch-black (`#000000`) 3D spiral galaxy canvas with white stars and red, blue, and green accents, hairline brass orbital rings, shooting stars, and a transparent navbar with crisp white logo badges. The canvas animation loop stops completely in Classic mode.
+- **3D space controls:** Drag anywhere on open space to orbit 360 degrees and tilt with damped inertia; click or tap to launch a shooting star; double-click or press `R` to glide smoothly back to default orientation; use `Arrow` keys while the hero is visible to steer; hold `Ctrl` or `Alt` with the scroll wheel to zoom without affecting normal page scrolling.
+- **Pre-launch pages & API:** Includes custom SVG favicon, `/privacy`, `/terms`, `/404.html`, `/api/status`, and `/api/health`. Direct visits to locked festival routes (`/sakec`, `/student-council`, `/events`, `/team`, `/gallery`, `/leaderboard`, `/sign-up`, etc.) open the teaser page with the matching `Theme Reveal Soon` notice.
 - **Deployment setup:** Runs locally via `server.js` (Node.js built-in `http`) and deploys to Vercel via `vercel.json` and serverless functions under `api/`.
 
 ## Run Locally
@@ -15,7 +16,7 @@ A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built 
 npm start
 ```
 
-Open `http://127.0.0.1:3000`.
+Open `http://127.0.0.1:3000` (or `http://127.0.0.1:3000/?theme=space` for Space mode).
 
 For live reloads while editing:
 
@@ -31,16 +32,17 @@ npm run check
 
 ## Benchmarks
 
-Measured asset sizes in `public/`:
+Measured asset sizes in `public/` on branch `space`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 1,052,344 bytes (1.00 MiB) |
-| `public/index.html` | 8,796 bytes |
-| `public/css/styles.css` | 13,539 bytes |
-| `public/js/app.js` | 5,497 bytes |
-| `public/privacy.html` | 7,534 bytes |
-| `public/terms.html` | 7,440 bytes |
+| Total `public/` bundle size | 1,090,478 bytes (1.04 MiB) |
+| `public/index.html` | 10,208 bytes |
+| `public/css/styles.css` | 21,701 bytes |
+| `public/js/app.js` | 7,447 bytes |
+| `public/js/galaxy.js` | 26,752 bytes |
+| `public/privacy.html` | 7,463 bytes |
+| `public/terms.html` | 7,369 bytes |
 | `public/404.html` | 895 bytes |
 | `public/assets/logo/` (3 PNG logos) | 727,319 bytes |
 | `public/assets/fonts/YatraOne-Regular.ttf` | 276,324 bytes |
