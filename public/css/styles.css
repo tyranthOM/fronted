@@ -1235,6 +1235,18 @@ body[data-theme="space"] .footer-meta small {
   display: none;
 }
 
+.theme-menu-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(128, 40, 17, 0.22);
+}
+
+body[data-theme="space"] .theme-menu-divider,
+body[data-theme="jungle"] .theme-menu-divider,
+body[data-theme="spotify"] .theme-menu-divider {
+  background: rgba(255, 255, 255, 0.14);
+}
+
 .theme-option {
   display: flex;
   align-items: center;
@@ -1289,6 +1301,18 @@ body[data-theme="parchment"] .bar .theme-option:hover {
 
 .swatch-spotify {
   background: linear-gradient(135deg, #121212 45%, #1db954);
+}
+
+.swatch-pratishtha {
+  background: linear-gradient(135deg, #252628 45%, #d6c294);
+}
+
+.swatch-reveal {
+  background: linear-gradient(135deg, #860d08 45%, #ffedbd);
+}
+
+.swatch-heritage {
+  background: linear-gradient(135deg, #400514 45%, #ffe4ac);
 }
 
 .theme-option-copy {

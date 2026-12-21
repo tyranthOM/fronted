@@ -272,20 +272,28 @@
       window.history.replaceState({}, "", url.pathname + url.search + url.hash);
     }
 
+    const STANDALONE_PAGES = {
+      origami: "/origami",
+      pratishtha: "/pratishtha",
+      reveal: "/reveal",
+      heritage: "/heritage"
+    };
+
     const params = new URLSearchParams(window.location.search);
-    if (params.get("theme") === "origami") {
-      window.location.replace("/origami");
+    const initialParam = params.get("theme");
+    if (initialParam && Object.prototype.hasOwnProperty.call(STANDALONE_PAGES, initialParam)) {
+      window.location.replace(STANDALONE_PAGES[initialParam]);
       return;
     }
-    applyTheme(params.get("theme"));
+    applyTheme(initialParam);
 
     document.addEventListener("click", (event) => {
       const optionBtn = event.target.closest("[data-theme-option]");
       if (optionBtn) {
         const raw = optionBtn.getAttribute("data-theme-option");
-        if (raw === "origami") {
+        if (raw && Object.prototype.hasOwnProperty.call(STANDALONE_PAGES, raw)) {
           setMenuOpen(false);
-          window.location.assign("/origami");
+          window.location.assign(STANDALONE_PAGES[raw]);
           return;
         }
         const wasInMenu = Boolean(themeMenu && themeMenu.contains(optionBtn));

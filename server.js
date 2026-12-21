@@ -36,6 +36,9 @@ const SECURITY_HEADERS = {
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 };
 
+const SHOWCASE_CSP =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+
 function isLockedRoute(pathname) {
   return LOCKED_ROUTE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(prefix + "/")
@@ -67,7 +70,7 @@ function sendJson(res, method, statusCode, payload) {
   res.end(body);
 }
 
-function sendFile(res, method, filePath, statusCode, cacheControl) {
+function sendFile(res, method, filePath, statusCode, cacheControl, extraHeaders) {
   fs.stat(filePath, (statErr, stats) => {
     if (statErr || !stats.isFile()) {
       sendNotFound(res, method);
@@ -81,10 +84,18 @@ function sendFile(res, method, filePath, statusCode, cacheControl) {
         ? "no-cache"
         : "public, max-age=86400";
 
-    sendHeaders(res, statusCode, contentType, {
-      "Content-Length": stats.size,
-      "Cache-Control": cacheControl || defaultCache
-    });
+    sendHeaders(
+      res,
+      statusCode,
+      contentType,
+      Object.assign(
+        {
+          "Content-Length": stats.size,
+          "Cache-Control": cacheControl || defaultCache
+        },
+        extraHeaders
+      )
+    );
 
     if (method === "HEAD") {
       res.end();
@@ -188,6 +199,21 @@ function handleRequest(req, res) {
 
   if (pathname === "/origami" || pathname === "/origami/index.html") {
     sendFile(res, method, path.join(PUBLIC_DIR, "origami", "index.html"), 200, "no-cache");
+    return;
+  }
+
+  const showcaseMap = {
+    "/pratishtha": "pratishtha.html",
+    "/pratishtha.html": "pratishtha.html",
+    "/reveal": "reveal.html",
+    "/reveal.html": "reveal.html",
+    "/heritage": "heritage.html",
+    "/heritage.html": "heritage.html"
+  };
+  if (Object.prototype.hasOwnProperty.call(showcaseMap, pathname)) {
+    sendFile(res, method, path.join(PUBLIC_DIR, showcaseMap[pathname]), 200, "no-cache", {
+      "Content-Security-Policy": SHOWCASE_CSP
+    });
     return;
   }
 

@@ -106,6 +106,10 @@ header { position:absolute; z-index:4; top:3.3%; left:4.2%; right:4.2%; justify-
 .ot-jungle { background:linear-gradient(135deg,#05170e 40%,#8ea868) }
 .ot-origami { background:linear-gradient(135deg,#ffedce 45%,#d62b1a) }
 .ot-spotify { background:linear-gradient(135deg,#121212 45%,#1db954) }
+.ot-divider { height:1px; margin:4px 6px; background:rgba(113,66,35,.22) }
+.ot-pratishtha { background:linear-gradient(135deg,#252628 45%,#d6c294) }
+.ot-reveal { background:linear-gradient(135deg,#860d08 45%,#ffedbd) }
+.ot-heritage { background:linear-gradient(135deg,#400514 45%,#ffe4ac) }
 .ot-copy { display:flex; flex-direction:column; gap:1px; line-height:1.2 }
 .ot-copy strong { font:700 11px/1.2 Arial,Helvetica,sans-serif; letter-spacing:.08em; text-transform:uppercase }
 .ot-copy small { font:400 11px/1.2 Arial,Helvetica,sans-serif; color:#5b4632 }
