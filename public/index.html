@@ -9,11 +9,10 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=origami4">
-  <script src="/js/app.js?v=origami4" defer></script>
-  <script src="/js/galaxy.js?v=origami4" defer></script>
-  <script src="/js/roar.js?v=origami5" defer></script>
-  <script src="/js/jungle.js?v=origami4" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=origami6">
+  <script src="/js/app.js?v=origami6" defer></script>
+  <script src="/js/galaxy.js?v=origami6" defer></script>
+  <script src="/js/jungle.js?v=origami6" defer></script>
 </head>
 <body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
@@ -50,13 +49,6 @@
             <span class="theme-option-copy">
               <strong>Space</strong>
               <small>3D spiral galaxy</small>
-            </span>
-          </button>
-          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="roar">
-            <span class="theme-swatch swatch-roar" aria-hidden="true"></span>
-            <span class="theme-option-copy">
-              <strong>Roar</strong>
-              <small>Twin-tiger stage</small>
             </span>
           </button>
           <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="jungle">
@@ -146,14 +138,6 @@
 
   <main id="main-stage" class="hero">
     <canvas id="galaxy-canvas" class="galaxy-canvas" aria-hidden="true"></canvas>
-    <div class="roar-stage" aria-hidden="true">
-      <picture class="roar-artwork">
-        <source media="(max-aspect-ratio: 4/5)" srcset="/assets/roar/roar-mobile.jpg">
-        <img class="roar-bg-img" src="/assets/roar/roar-desktop.jpg" alt="" decoding="async">
-      </picture>
-      <div class="roar-vignette"></div>
-      <canvas id="roar-canvas" class="roar-canvas"></canvas>
-    </div>
     <div class="jungle-stage" aria-hidden="true">
       <picture class="jungle-artwork" id="jungle-artwork">
         <source media="(max-aspect-ratio: 4/5)" srcset="/assets/jungle/jungle-mobile.jpg">
@@ -190,7 +174,6 @@
 
       <div class="classic-worlds" aria-label="Explore preview themes">
         <button type="button" data-theme-option="space">Space</button>
-        <button type="button" data-theme-option="roar">Roar</button>
         <button type="button" data-theme-option="jungle">Jungle</button>
         <button type="button" data-theme-option="origami">Origami</button>
       </div>

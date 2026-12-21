@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check lib/status.js && node --check api/status.js && node --check api/health.js && node --check public/js/app.js && node --check public/js/galaxy.js && node --check public/js/roar.js && node --check public/js/jungle.js && node --check public/origami/paper.js && node --check public/origami/weather.js && node --check public/origami/landscape.js && node --check public/origami/theme-switch.js"
+    "check": "node --check server.js && node --check lib/status.js && node --check api/status.js && node --check api/health.js && node --check public/js/app.js && node --check public/js/galaxy.js && node --check public/js/jungle.js && node --check public/origami/paper.js && node --check public/origami/weather.js && node --check public/origami/landscape.js && node --check public/origami/theme-switch.js"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -103,7 +103,6 @@ header { position:absolute; z-index:4; top:3.3%; left:4.2%; right:4.2%; justify-
 }
 .ot-parchment { background:linear-gradient(135deg,#ffe2a6,#771f10) }
 .ot-space { background:linear-gradient(135deg,#000000 45%,#8cc8eb) }
-.ot-roar { background:linear-gradient(135deg,#051311 45%,#eb831c) }
 .ot-jungle { background:linear-gradient(135deg,#05170e 40%,#8ea868) }
 .ot-origami { background:linear-gradient(135deg,#ffedce 45%,#d62b1a) }
 .ot-copy { display:flex; flex-direction:column; gap:1px; line-height:1.2 }
