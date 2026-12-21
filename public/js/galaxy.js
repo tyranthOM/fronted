@@ -53,8 +53,6 @@
   const dustSprites = DUST_PALETTE.map((c) => createGlowSprite(c, c.replace(/[\d.]+\)$/, "0.03)")));
   const coreSprite = createGlowSprite("rgba(238, 248, 255, 0.44)", "rgba(116, 184, 234, 0.15)");
   const haloSprite = createGlowSprite("rgba(92, 154, 208, 0.11)", "rgba(28, 56, 86, 0.03)");
-  const sunCoronaSprite = createGlowSprite("rgba(255, 244, 210, 0.52)", "rgba(222, 182, 114, 0.13)");
-  const sunHaloSprite = createGlowSprite("rgba(196, 224, 244, 0.18)", "rgba(112, 168, 208, 0.035)");
   function createStarGlintSprite(innerRgba, midRgba) {
     const size = 128;
     const mid = size / 2;
@@ -109,27 +107,6 @@
     return starGlowSprites.white;
   }
 
-  // Inverse of camera rotation so landmark 3D objects sit cleanly in desired resting screen spots
-  function screenOffsetToWorld(dx, dy, depthZ) {
-    const cr = Math.cos(-DEFAULT_ROLL);
-    const sr = Math.sin(-DEFAULT_ROLL);
-    const ux = dx * cr - dy * sr;
-    const ty = dx * sr + dy * cr;
-    const scaleInv = (fov + depthZ) / fov;
-    const rx = ux * scaleInv;
-    const ry = ty * scaleInv;
-    const uz = depthZ;
-    const cy = Math.cos(-DEFAULT_YAW);
-    const sy = Math.sin(-DEFAULT_YAW);
-    const gx = rx * cy + uz * sy;
-    const tz = -rx * sy + uz * cy;
-    const cp = Math.cos(-DEFAULT_PITCH);
-    const sp = Math.sin(-DEFAULT_PITCH);
-    const gy = ry * cp - tz * sp;
-    const gz = ry * sp + tz * cp;
-    return { x: gx, y: gy, z: gz };
-  }
-
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -161,7 +138,6 @@
   let bgStars3D = [];
   let galaxyStars = [];
   let dustClouds = [];
-  let sunPos = { x: 0, y: 0, z: 0, radius: 14 };
   let orbitalNodes = [];
   let shootingStars = [];
   let nextMeteorAt = 1.1;
@@ -322,17 +298,6 @@
       });
     }
 
-    // Crisp luminous distant sun positioned cleanly in upper-right 3D sky
-    const sunScreenX = isSmall ? width * 0.27 : width * 0.31;
-    const sunScreenY = isSmall ? -height * 0.25 : -height * 0.23;
-    const sunWorld = screenOffsetToWorld(sunScreenX, sunScreenY, isSmall ? 220 : 320);
-    sunPos = {
-      x: sunWorld.x,
-      y: sunWorld.y,
-      z: sunWorld.z,
-      radius: isSmall ? 12 : 17
-    };
-
     orbitalNodes = [
       { ringScale: 0.44, angle: 0.6, speed: 0.24, size: 2.3, rgb: [224, 240, 255] },
       { ringScale: 0.44, angle: 3.74, speed: 0.24, size: 1.7, rgb: [148, 206, 255] },
@@ -486,53 +451,6 @@
       : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(x, y, drawSpikes ? Math.max(0.9, size * 0.42) : size * 0.56, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function drawSun(tSeconds, trig) {
-    const pt = projectGalaxyPoint(sunPos.x, sunPos.y, sunPos.z, trig);
-    if (!pt) return;
-    const [sx, sy, scale] = pt;
-    const r = sunPos.radius * clamp(scale, 0.65, 1.45);
-    if (sx < -r * 9.5 || sx > width + r * 9.5 || sy < -r * 9.5 || sy > height + r * 9.5) return;
-
-    const pulse = 0.96 + 0.04 * Math.sin(tSeconds * 1.15);
-
-    ctx.globalCompositeOperation = "lighter";
-
-    // Wide cool outer atmospheric scattering halo
-    const outerR = r * 7.8 * pulse;
-    ctx.drawImage(sunHaloSprite, sx - outerR, sy - outerR, outerR * 2, outerR * 2);
-
-    // Tight luminous solar corona
-    const coronaR = r * 4.4 * pulse;
-    ctx.drawImage(sunCoronaSprite, sx - coronaR, sy - coronaR, coronaR * 2, coronaR * 2);
-
-    // Subtle futuristic horizontal anamorphic lens flare hairline
-    const flareHalf = r * 8.4 * pulse;
-    const flareGrad = ctx.createLinearGradient(sx - flareHalf, sy, sx + flareHalf, sy);
-    flareGrad.addColorStop(0, "rgba(132, 206, 244, 0)");
-    flareGrad.addColorStop(0.32, "rgba(164, 220, 248, 0.14)");
-    flareGrad.addColorStop(0.5, "rgba(255, 250, 232, 0.52)");
-    flareGrad.addColorStop(0.68, "rgba(164, 220, 248, 0.14)");
-    flareGrad.addColorStop(1, "rgba(132, 206, 244, 0)");
-    ctx.strokeStyle = flareGrad;
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(sx - flareHalf, sy);
-    ctx.lineTo(sx + flareHalf, sy);
-    ctx.stroke();
-
-    // Crisp photosphere disk
-    ctx.globalCompositeOperation = "source-over";
-    const diskGrad = ctx.createRadialGradient(sx - r * 0.16, sy - r * 0.16, r * 0.1, sx, sy, r);
-    diskGrad.addColorStop(0, "#ffffff");
-    diskGrad.addColorStop(0.55, "#fff5d6");
-    diskGrad.addColorStop(0.86, "#f2cf84");
-    diskGrad.addColorStop(1, "rgba(228, 178, 92, 0.15)");
-    ctx.fillStyle = diskGrad;
-    ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -713,13 +631,10 @@
     ctx.restore();
     ctx.globalCompositeOperation = "source-over";
 
-    // 6. Distant luminous sun with subtle anamorphic flare
-    drawSun(tSeconds, trig);
-
-    // 7. 3D astrolabe orbital rings + degree ticks + orbiting nodes
+    // 6. 3D astrolabe orbital rings + degree ticks + orbiting nodes
     drawOrbitalRings(tSeconds, trig);
 
-    // 8. Shooting stars
+    // 7. Shooting stars
     drawShootingStars();
   }
 
