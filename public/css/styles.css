@@ -92,8 +92,20 @@ body[data-theme="roar"] :is(a, button):focus-visible {
   outline-color: #f2cf84;
 }
 
+body[data-theme] :is(.quick, .drawer, .reveal-modal) :is(a, button):focus-visible {
+  outline-color: #771f10;
+}
+
+.site-footer :is(a, button):focus-visible {
+  outline-color: #f3d7a8;
+}
+
+body[data-theme="frost"] .site-footer :is(a, button):focus-visible {
+  outline-color: #8fd0e6;
+}
+
 /* =========================================================
-   website-4 Navigation Bar (Pratishtha logo moved to body)
+   Navigation Bar (Pratishtha logo moved to body)
    ========================================================= */
 
 .bar,
@@ -518,7 +530,6 @@ body[data-theme="space"] .hero.is-dragging {
   z-index: -2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.65s ease;
 }
 
 body[data-theme="space"] .galaxy-canvas {
@@ -1401,7 +1412,7 @@ body[data-theme="roar"] .site-footer {
 }
 
 /* =========================================================
-   5-Theme Picker Dropdown (Classic / Space / Roar / Frost / Magma)
+   6-Theme Picker Dropdown (Classic / Space / Roar / Frost / Magma / Jungle)
    ========================================================= */
 
 .theme-picker {
@@ -1461,6 +1472,10 @@ body[data-theme="roar"] .site-footer {
   background: rgba(119, 31, 16, 0.08);
 }
 
+body[data-theme="parchment"] .bar .theme-option:hover {
+  color: var(--ink);
+}
+
 .theme-option[aria-checked="true"] {
   background: rgba(119, 31, 16, 0.12);
   border-color: rgba(128, 40, 17, 0.35);
@@ -1516,9 +1531,8 @@ body[data-theme="roar"] .site-footer {
   color: #6b432c;
 }
 
-body[data-theme="space"] .theme-menu,
-body[data-theme="magma"] .theme-menu {
-  background: #0a0a0c;
+body[data-theme="space"] .theme-menu {
+  background: #06090c;
   border-color: rgba(180, 206, 224, 0.35);
 }
 
@@ -1804,8 +1818,8 @@ body[data-theme="frost"] .hero-channels a {
 }
 
 body[data-theme="frost"] .hero-channels a:hover {
-  color: #1f6482;
-  border-bottom-color: #1f6482;
+  color: #0c3c52;
+  border-bottom-color: #0c3c52;
 }
 
 body[data-theme="frost"] .pillars-strip {

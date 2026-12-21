@@ -8,7 +8,9 @@
 
   const heroSection = document.getElementById("main-stage");
   const orbitHint = document.getElementById("orbit-hint");
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : { matches: false };
 
   const DEFAULT_YAW = 0;
   const DEFAULT_PITCH = 1.16;
@@ -681,7 +683,7 @@
       return;
     }
     if (prefersReduced.matches) {
-      drawFrame(elapsed);
+      if (!document.hidden) drawFrame(elapsed);
       return;
     }
     if (rafId === null && !document.hidden) {
@@ -716,19 +718,35 @@
     ensureRunningForInteraction();
   }
 
+  let needsResize = false;
+  let resizeTimer = 0;
   function handleResize() {
-    resize();
-    seed();
-    if (isSpaceActive()) {
-      drawFrame(elapsed);
+    if (!isSpaceActive()) {
+      needsResize = true;
+      return;
     }
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (!isSpaceActive()) {
+        needsResize = true;
+        return;
+      }
+      needsResize = false;
+      resize();
+      seed();
+      if (!document.hidden) drawFrame(elapsed);
+    }, 90);
+  }
+
+  function isInteractiveTarget(target) {
+    return Boolean(target && typeof target.closest === "function" && target.closest("a, button, dialog"));
   }
 
   if (heroSection) {
     heroSection.addEventListener("pointerdown", (event) => {
       if (!isSpaceActive()) return;
       if (event.button !== 0 && event.pointerType === "mouse") return;
-      if (event.target.closest("a, button")) return;
+      if (isInteractiveTarget(event.target)) return;
 
       dragging = true;
       resetting = false;
@@ -805,7 +823,7 @@
 
     heroSection.addEventListener("dblclick", (event) => {
       if (!isSpaceActive()) return;
-      if (event.target.closest("a, button")) return;
+      if (isInteractiveTarget(event.target)) return;
       triggerReset();
     });
 
@@ -828,7 +846,7 @@
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const tag = event.target && event.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if (document.querySelector("dialog[open]")) return;
+    if (document.querySelector("dialog[open], #theme-menu:not([hidden])")) return;
 
     const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
     const heroInView = !heroRect || heroRect.bottom > 120;
@@ -867,10 +885,14 @@
     start();
   }
 
-  document.addEventListener("festival-theme-change", (event) => {
-    const theme = event.detail && event.detail.theme;
-    if (theme === "space") {
-      drawFrame(elapsed);
+  document.addEventListener("festival-theme-change", () => {
+    if (isSpaceActive()) {
+      if (needsResize) {
+        needsResize = false;
+        resize();
+        seed();
+      }
+      if (!document.hidden) drawFrame(elapsed);
       start();
     } else {
       if (dragging && heroSection && heroSection.releasePointerCapture && pointerId !== null) {
@@ -903,14 +925,16 @@
       start();
     }
   });
-  prefersReduced.addEventListener("change", () => {
-    if (prefersReduced.matches && rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-      shootingStars = [];
-      drawFrame(elapsed);
-    } else {
-      start();
-    }
-  });
+  if (typeof prefersReduced.addEventListener === "function") {
+    prefersReduced.addEventListener("change", () => {
+      if (prefersReduced.matches && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        shootingStars = [];
+        if (isSpaceActive() && !document.hidden) drawFrame(elapsed);
+      } else {
+        start();
+      }
+    });
+  }
 })();

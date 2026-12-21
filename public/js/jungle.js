@@ -707,7 +707,10 @@
   }
 
   function loop(timestamp) {
-    if (!active) return;
+    if (!active || document.hidden || prefersReducedMotion()) {
+      rafId = 0;
+      return;
+    }
     if (!lastTimestamp) lastTimestamp = timestamp;
     const dt = clamp((timestamp - lastTimestamp) / 1000, 0.001, 0.05);
     lastTimestamp = timestamp;
@@ -846,7 +849,12 @@
 
   function syncLifecycle() {
     if (isJungleActive() && !document.hidden) {
-      start();
+      if (!active) {
+        start();
+      } else if (!rafId && !prefersReducedMotion()) {
+        lastTimestamp = 0;
+        rafId = window.requestAnimationFrame(loop);
+      }
     } else if (isJungleActive() && document.hidden) {
       if (rafId) {
         window.cancelAnimationFrame(rafId);
@@ -885,7 +893,7 @@
         }
         fallingLeaves.length = 0;
         ripples.length = 0;
-        renderFrame();
+        if (!document.hidden) renderFrame();
       } else if (!document.hidden && !rafId) {
         lastTimestamp = 0;
         rafId = window.requestAnimationFrame(loop);

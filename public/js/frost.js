@@ -710,10 +710,17 @@
     });
   }
 
+  function isInteractiveTarget(target) {
+    if (!target || typeof target.closest !== "function") return false;
+    return Boolean(
+      target.closest("a, button, dialog, .bar, .quick, .pillars-strip, .site-footer")
+    );
+  }
+
   function onPointerDown(event) {
     if (!active || prefersReducedMotion()) return;
     if (event.button !== undefined && event.button !== 0) return;
-    if (event.target.closest("a, button, dialog, .bar, .quick, .pillars-strip, .site-footer")) return;
+    if (isInteractiveTarget(event.target)) return;
     pointerDown = true;
     pointerId = event.pointerId;
     pointerStartX = event.clientX;
@@ -740,7 +747,7 @@
     const wasDrag = pointerDragged;
     pointerDown = false;
     pointerId = null;
-    if (!wasDrag && !event.target.closest("a, button, dialog, .bar, .quick, .pillars-strip, .site-footer")) {
+    if (!wasDrag && !isInteractiveTarget(event.target)) {
       spawnBloom(event.clientX, event.clientY);
     }
   }
@@ -775,7 +782,7 @@
         rafId = 0;
       }
       blooms.length = 0;
-      renderFrame(0);
+      if (!document.hidden) renderFrame(0);
     } else if (!document.hidden && !rafId) {
       lastTimestamp = 0;
       rafId = window.requestAnimationFrame(loop);
@@ -839,9 +846,8 @@
     reducedMotionQuery.addEventListener("change", onReducedMotionChange);
   }
 
-  document.addEventListener("festival-theme-change", (event) => {
-    const theme = event.detail && event.detail.theme;
-    if (theme === "frost") {
+  document.addEventListener("festival-theme-change", () => {
+    if (document.body.getAttribute("data-theme") === "frost") {
       start();
     } else {
       stop();

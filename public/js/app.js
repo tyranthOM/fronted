@@ -71,6 +71,21 @@
       eyebrow: "SIGN UP",
       title: "Theme Reveal Soon",
       message: "Accounts and registrations open after the theme reveal."
+    },
+    announcements: {
+      eyebrow: "ANNOUNCEMENTS",
+      title: "Theme Reveal Soon",
+      message: "Official announcements post here with the theme reveal."
+    },
+    partners: {
+      eyebrow: "PARTNERS",
+      title: "Theme Reveal Soon",
+      message: "Festival partners are announced with the theme reveal."
+    },
+    contact: {
+      eyebrow: "CONTACT",
+      title: "Theme Reveal Soon",
+      message: "Festival contact details open with the official theme reveal."
     }
   };
 
@@ -89,7 +104,10 @@
     "/sign-up": "signup",
     "/signup": "signup",
     "/login": "signup",
-    "/dashboard": "signup"
+    "/dashboard": "signup",
+    "/announcements": "announcements",
+    "/partners": "partners",
+    "/contact": "contact"
   };
 
   let lastTriggerEl = null;
@@ -182,9 +200,16 @@
 
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   if (currentPath !== "/" && currentPath !== "/privacy" && currentPath !== "/terms") {
-    const mappedKey =
-      ROUTE_TRIGGER_MAP[currentPath] ||
-      (currentPath.startsWith("/events/") ? "events" : null);
+    let mappedKey = ROUTE_TRIGGER_MAP[currentPath] || null;
+    if (!mappedKey) {
+      const prefixes = Object.keys(ROUTE_TRIGGER_MAP).sort((a, b) => b.length - a.length);
+      for (const prefix of prefixes) {
+        if (currentPath.startsWith(prefix + "/")) {
+          mappedKey = ROUTE_TRIGGER_MAP[prefix];
+          break;
+        }
+      }
+    }
     if (mappedKey) {
       openRevealModal(mappedKey, null);
     }
@@ -274,6 +299,7 @@
     if (themePicker && themeMenuBtn && themeMenu) {
       themePicker.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !themeMenu.hidden) {
+          event.stopPropagation();
           setMenuOpen(false);
           themeMenuBtn.focus();
         }
@@ -295,10 +321,12 @@
         const idx = items.indexOf(document.activeElement);
         if (event.key === "ArrowDown") {
           event.preventDefault();
+          event.stopPropagation();
           const next = items[(idx + 1 + items.length) % items.length];
           if (next) next.focus();
         } else if (event.key === "ArrowUp") {
           event.preventDefault();
+          event.stopPropagation();
           const prev = items[(idx - 1 + items.length) % items.length];
           if (prev) prev.focus();
         }

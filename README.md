@@ -41,15 +41,15 @@ Measured asset sizes in `public/` on branch `space`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 1,938,291 bytes (1.85 MiB) |
+| Total `public/` bundle size | 1,941,540 bytes (1.85 MiB) |
 | `public/index.html` | 14,603 bytes |
-| `public/css/styles.css` | 45,728 bytes |
-| `public/js/app.js` | 9,807 bytes |
-| `public/js/galaxy.js` | 30,133 bytes |
-| `public/js/roar.js` | 17,667 bytes |
-| `public/js/frost.js` | 27,423 bytes |
-| `public/js/magma.js` | 28,325 bytes |
-| `public/js/jungle.js` | 29,457 bytes |
+| `public/css/styles.css` | 46,019 bytes |
+| `public/js/app.js` | 10,721 bytes |
+| `public/js/galaxy.js` | 30,889 bytes |
+| `public/js/roar.js` | 17,929 bytes |
+| `public/js/frost.js` | 27,547 bytes |
+| `public/js/magma.js` | 28,965 bytes |
+| `public/js/jungle.js` | 29,719 bytes |
 | `public/assets/roar/roar-desktop.jpg` | 409,544 bytes |
 | `public/assets/roar/roar-mobile.jpg` | 301,234 bytes |
 | `public/privacy.html` | 7,463 bytes |

@@ -484,8 +484,9 @@
   }
 
   function resize() {
-    const nextWidth = Math.max(1, window.innerWidth);
-    const nextHeight = Math.max(1, window.innerHeight);
+    const rect = heroEl ? heroEl.getBoundingClientRect() : null;
+    const nextWidth = Math.max(1, Math.round(rect && rect.width > 0 ? rect.width : window.innerWidth));
+    const nextHeight = Math.max(1, Math.round(rect && rect.height > 0 ? rect.height : window.innerHeight));
     const nextDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
     if (
@@ -783,7 +784,10 @@
   }
 
   function loop(timestamp) {
-    if (!state.running) return;
+    if (!state.running || !isMagmaActive() || document.hidden || state.reducedMotion) {
+      stopLoopOnly();
+      return;
+    }
     if (!state.lastTime) state.lastTime = timestamp;
     const rawDt = (timestamp - state.lastTime) / 1000;
     state.lastTime = timestamp;
@@ -796,11 +800,12 @@
   }
 
   function start() {
-    resize();
     if (!isMagmaActive() || document.hidden) {
-      stop();
+      if (!isMagmaActive()) stop();
+      else stopLoopOnly();
       return;
     }
+    resize();
 
     if (state.reducedMotion) {
       stopLoopOnly();
@@ -848,7 +853,8 @@
 
   if (heroEl) {
     heroEl.addEventListener("pointerdown", (event) => {
-      if (!isMagmaActive() || isInteractiveTarget(event.target)) return;
+      if (!isMagmaActive() || state.reducedMotion || isInteractiveTarget(event.target)) return;
+      if (event.button !== undefined && event.button !== 0 && event.pointerType === "mouse") return;
       state.pointerDown = true;
       state.pointerId = event.pointerId;
       state.pointerStartX = event.clientX;
@@ -878,8 +884,15 @@
       state.pointerDown = false;
       state.pointerId = null;
 
-      if (event.type === "pointerup" && moved < 10 && isMagmaActive() && !isInteractiveTarget(event.target)) {
-        triggerShockwave(x, y);
+      if (
+        event.type === "pointerup" &&
+        moved < 10 &&
+        isMagmaActive() &&
+        !state.reducedMotion &&
+        !isInteractiveTarget(event.target)
+      ) {
+        const rect = canvas.getBoundingClientRect();
+        triggerShockwave(x - rect.left, y - rect.top);
       }
     }
 
@@ -889,11 +902,12 @@
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
+    if (!isMagmaActive()) return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       if (!isMagmaActive()) return;
       resize();
-      if (state.reducedMotion) {
+      if (state.reducedMotion && !document.hidden) {
         drawFrame(0);
       }
     }, 90);

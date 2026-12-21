@@ -584,10 +584,15 @@
     }
   });
 
+  let resizeTimer = 0;
   window.addEventListener("resize", () => {
     if (!isRoarActive()) return;
-    resize(false);
-    draw();
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (!isRoarActive()) return;
+      resize(false);
+      if (!document.hidden) draw();
+    }, 90);
   });
 
   const onReducedChange = () => {
@@ -596,7 +601,7 @@
       stopLoop();
       sparks = [];
       ripples = [];
-      draw();
+      if (!document.hidden) draw();
     } else if (!document.hidden) {
       startLoop();
     }
@@ -607,7 +612,7 @@
 
   hero.addEventListener("click", (event) => {
     if (!isRoarActive() || prefersReduced.matches) return;
-    if (event.target.closest("a, button, dialog, nav")) return;
+    if (event.target && typeof event.target.closest === "function" && event.target.closest("a, button, dialog, nav")) return;
     if (window.getSelection && String(window.getSelection()).length > 0) return;
     spawnSparkBurst(event.clientX, event.clientY);
   });
