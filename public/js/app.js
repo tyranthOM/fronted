@@ -215,7 +215,7 @@
     }
   }
 
-  // Smooth theme switcher: Classic, Space, Jungle, Origami (/origami)
+  // Smooth theme switcher: Classic, Space, Jungle, Spotify, Origami (/origami)
   const themePicker = document.getElementById("theme-picker");
   const themeMenuBtn = document.getElementById("theme-menu-btn");
   const themeMenuLabel = document.getElementById("theme-menu-label");
@@ -225,7 +225,8 @@
   const THEME_META = {
     parchment: { label: "Classic", color: "#ffe2a6" },
     space: { label: "Space", color: "#000000" },
-    jungle: { label: "Jungle", color: "#05170e" }
+    jungle: { label: "Jungle", color: "#05170e" },
+    spotify: { label: "Spotify", color: "#121212" }
   };
 
   if (document.body.hasAttribute("data-theme")) {

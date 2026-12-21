@@ -4,12 +4,13 @@ A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built 
 
 ## Overview
 
-- **Navigation bar & drawer:** Displays the SAKEC and Student Council logos on the left, with a unified 4-theme dropdown switcher (`Classic`, `Space`, `Jungle`, `Origami`), Leaderboard icon, Sign Up button, and mobile menu drawer on the right. The Pratishtha wordmark is placed in the main body. Clicking any navigation item, quick-nav button (`Home`, `Team`, `Gallery`, `Events`), or category row (`Yuva`, `Aurum`, `Olympus`, `Verve`) opens a `Theme Reveal Soon` dialog.
-- **Classic + 3 interactive extensions:** Opens on warm parchment (`data-theme="parchment"`) with direct links below the social channels (`Space`, `Jungle`, `Origami`), plus the top-bar dropdown to switch back to `Classic` or jump between themes from anywhere.
+- **Navigation bar & drawer:** Displays the SAKEC and Student Council logos on the left, with a unified 5-theme dropdown switcher (`Classic`, `Space`, `Jungle`, `Origami`, `Spotify`), Leaderboard icon, Sign Up button, and mobile menu drawer on the right. The Pratishtha wordmark is placed in the main body. Clicking any navigation item, quick-nav button (`Home`, `Team`, `Gallery`, `Events`), or category row (`Yuva`, `Aurum`, `Olympus`, `Verve`) opens a `Theme Reveal Soon` dialog.
+- **Classic + 4 interactive extensions:** Opens on warm parchment (`data-theme="parchment"`) with direct links below the social channels (`Space`, `Jungle`, `Origami`, `Spotify`), plus the top-bar dropdown to switch back to `Classic` or jump between themes from anywhere.
   - **`Space` (`/?theme=space`):** Pitch-black (`#000000`) 3D spiral galaxy in cool ice-blue, cyan, silver, and white with crisp optical-glint white/R/G/B stars, hairline ice-blue orbital rings with outer degree ticks, subtle corner registration ticks, shooting stars, and transparent navbar with solid white logo badges. Drag to orbit 360 degrees and tilt with damped inertia; click to launch a shooting star; double-click or press `R` to reset; use `Arrow` keys to steer; hold `Ctrl`/`Alt` + wheel to zoom.
   - **`Jungle` (`/?theme=jungle`):** Photorealistic old-growth dawn rainforest stage using responsive progressive desktop and portrait mobile photography with depth-parallax motion, drifting layered morning mist, soft crepuscular light shafts, sunlit moisture motes, sparse natural fireflies, click-to-rustle dew ripple with tumbling leaves, and transparent navbar with solid white logo badges.
   - **`Origami` (`/origami`, or `/?theme=origami`):** Handcrafted paper-cut hill theatre with an interactive red paper crane that unfolds into a 3D note with fold-a-plane and fold-a-boat animations, animated sailing boat, swallow flock, paper butterflies, water splash ripples, scenery cycle (`Auto cycle`, `Sunrise`, `Daylight`, `Rain`, `Sunset`), pause button, and matching `Origami` theme switcher panel linking back to every theme. Reuses the shared festival logos and font.
-  - Both main-stage canvas loops stop completely when inactive (`0%` rAF in Classic mode), and all themes honor `prefers-reduced-motion: reduce`.
+  - **`Spotify` (`/?theme=spotify`):** Dark audio studio skin (`#121212` / `#181818` / `#1db954`) featuring a live 96-bar stereo EQ spectrum visualizer, ambient emerald/teal/lime studio glow, optional Web Audio synth pad chords triggered strictly on Play, 3 spoiler-free reveal cues (`01`-`03`), scrubbable progress bar, mute toggle, click ripples, and responsive mobile player dock.
+  - All main-stage canvas loops stop completely when inactive (`0%` rAF in Classic mode), and all themes honor `prefers-reduced-motion: reduce`.
 - **Pre-launch pages & API:** Includes custom SVG favicon, `/privacy`, `/terms`, `/404.html`, `/api/status`, and `/api/health`. Direct visits to locked festival routes (`/sakec`, `/student-council`, `/events`, `/team`, `/gallery`, `/leaderboard`, `/sign-up`, `/announcements`, `/partners`, `/contact`, etc.) open the teaser page with the matching `Theme Reveal Soon` notice.
 - **Deployment setup:** Runs locally via `server.js` (Node.js built-in `http`) and deploys to Vercel via `vercel.json` and serverless functions under `api/`.
 
@@ -19,7 +20,7 @@ A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built 
 npm start
 ```
 
-Open `http://127.0.0.1:3000` (or `/?theme=space`, `/?theme=jungle`, `/origami`).
+Open `http://127.0.0.1:3000` (or `/?theme=space`, `/?theme=jungle`, `/origami`, `/?theme=spotify`).
 
 For live reloads while editing:
 
@@ -39,13 +40,14 @@ Measured asset sizes in `public/` on branch `main`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 2,554,702 bytes (2.44 MiB) |
-| `public/index.html` | 13,556 bytes |
-| `public/css/styles.css` | 34,345 bytes |
-| `public/js/app.js` | 11,187 bytes |
+| Total `public/` bundle size | 2,583,368 bytes (2.46 MiB) |
+| `public/index.html` | 17,279 bytes |
+| `public/css/styles.css` | 42,775 bytes |
+| `public/js/app.js` | 11,250 bytes |
 | `public/js/galaxy.js` | 31,829 bytes |
 | `public/js/jungle.js` | 18,598 bytes |
-| `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 976,064 bytes |
+| `public/js/spotify.js` | 16,113 bytes |
+| `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 976,401 bytes |
 | `public/assets/jungle/jungle-desktop.jpg` | 211,409 bytes |
 | `public/assets/jungle/jungle-mobile.jpg` | 233,344 bytes |
 | `public/privacy.html` | 7,463 bytes |
