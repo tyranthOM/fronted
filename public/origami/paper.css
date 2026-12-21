@@ -1,0 +1,299 @@
+@font-face {
+  font-family: Yatra;
+  src: url("/assets/fonts/YatraOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root { --pine: #0d4d47; --red: #ae2817; --stock: #ffedce }
+* { box-sizing: border-box }
+body,h1,h2,p { margin: 0 }
+body { background: var(--stock); color: var(--pine); font: 18px Georgia,serif }
+button,a { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button { background:none; border:0; padding:0 }
+button:focus-visible,a:focus-visible { outline: 2px dashed var(--pine); outline-offset: 5px }
+svg,img { display: block; width: 100%; pointer-events: none; user-select: none }
+.theatre {
+  height: 100vh; height: 100svh; min-height: 490px;
+  position: relative; isolation: isolate; overflow: hidden;
+  display:grid; justify-items:center;
+}
+picture,picture img { width: 100%; height: 100%; position: absolute; inset: 0; z-index:-1 }
+.landscape { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.light {
+  position:absolute; inset:0; pointer-events:none;
+  mix-blend-mode: multiply;
+  background: linear-gradient(#8bbce3,#aacfe9 36%,#beddeb 60%,#6083a3);
+  opacity:var(--rain,0);
+}
+.warmth,.warmth::after {
+  position:absolute; inset:0; pointer-events:none;
+  mix-blend-mode:multiply;
+}
+.warmth {
+  background:linear-gradient(#ff9247,#ffcf84 47%,#fff1ab 74%,#ffb073);
+  mask-image:radial-gradient(circle at var(--sun-x) var(--sun-y), transparent var(--radius), black calc(var(--radius) * 2.45));
+  opacity:var(--amber,0);
+}
+.warmth::after {
+  content:""; opacity:var(--scarlet,0);
+  background:linear-gradient(#a62d38,#e14e58 22%,#ff9c82 43%,#ffbf95 68%,#d56d6c 85%,#a95358);
+}
+.theatre[data-heat="warm"] { --pine:#48201e; --red:#621928 }
+[data-heat="warm"] h1 img { filter:brightness(0) invert(12%) sepia(50%) saturate(1486%) hue-rotate(340deg) }
+[data-heat="warm"] h1 { filter:drop-shadow(0 .18em 0 #58171b) drop-shadow(.2em .55em .21em #8c251859) }
+[data-heat="warm"] .soon { color: #5c1921 }
+[data-heat="warm"] .path { color:#4a2329 }
+[data-dusk] header,[data-dusk] .edition,[data-dusk] .soon { color:#fff6df; text-shadow:0 1px 3px #782112 }
+[data-dusk] .social { color:inherit }
+[data-dusk] .marks img,[data-dusk] main h1 img { filter:brightness(0) invert(96%) sepia(16%) }
+[data-dusk] .soon { text-shadow:0 1px 3px #752110,0 0 8px #b93520 }
+[data-heat="rain"] .soon,[data-heat="rain"] .edition { color:#163646 }
+[data-heat="rain"] .marks img,[data-heat="rain"] main h1 img { filter:brightness(0) invert(15%) sepia(54%) saturate(614%) hue-rotate(152deg) }
+header,.marks,.social,.social a,.edition,.choices,.choices button { display:flex; align-items:center }
+header { position:absolute; z-index:4; top:3.3%; left:4.2%; right:4.2%; justify-content:space-between }
+.marks { gap:14px }
+.marks a { display:inline-flex; align-items:center; flex-shrink:0 }
+.marks img {
+  width: clamp(37px,3.35vw,66px);
+  filter: brightness(0) saturate(100%) invert(22%) sepia(10%) saturate(2691%) hue-rotate(122deg) brightness(96%);
+}
+.social { gap: 6px; margin-left:auto }
+.social a { justify-content:center; width:44px; height:44px; transition:transform .2s,color .2s }
+.social a:hover { transform: translateY(-3px); color:var(--red) }
+.social svg { width:22px; fill:none; stroke:currentColor; stroke-width:1.75 }
+.social a:last-child svg { width:25px }
+
+/* Origami Theme Switcher Panel */
+.origami-theme-picker { position:relative; margin-left:10px }
+#origami-theme-btn {
+  height:36px; display:inline-flex; gap:7px; align-items:center; padding:0 11px;
+  border:1px solid currentColor; border-radius:2px;
+  background:rgba(255,237,206,.68);
+  font:700 11px/1 Arial,Helvetica,sans-serif;
+  text-transform:uppercase; letter-spacing:.1em; white-space:nowrap;
+  transition:background-color .2s,color .2s;
+}
+#origami-theme-btn:hover { background:var(--pine); color:var(--stock) }
+[data-dusk] #origami-theme-btn { background:rgba(72,32,30,.62); color:#fff6df; border-color:#ffdfae }
+[data-dusk] #origami-theme-btn:hover { background:#fff6df; color:#48201e }
+#origami-theme-btn .chevron { width:9px; transition:transform .2s }
+#origami-theme-btn[aria-expanded="true"] .chevron { transform:rotate(180deg) }
+#origami-theme-menu {
+  position:absolute; right:0; top:calc(100% + 8px); z-index:20;
+  width:208px; padding:5px; border-radius:2px;
+  background:#fff5df; color:#153e36; text-shadow:none;
+  border:1px solid rgba(113,66,35,.38);
+  box-shadow:0 12px 30px rgba(42,20,8,.28);
+  display:flex; flex-direction:column; gap:2px;
+}
+#origami-theme-menu[hidden] { display:none }
+#origami-theme-menu a {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; border:1px solid transparent; border-radius:2px;
+  text-decoration:none; color:#153e36;
+  transition:background-color .16s,border-color .16s;
+}
+#origami-theme-menu a:hover { background:rgba(174,40,23,.09) }
+#origami-theme-menu a[aria-checked="true"] {
+  background:rgba(174,40,23,.12);
+  border-color:rgba(174,40,23,.38);
+}
+.ot-swatch {
+  width:14px; height:14px; flex-shrink:0;
+  border-radius:2px; border:1px solid rgba(0,0,0,.28);
+}
+.ot-parchment { background:linear-gradient(135deg,#ffe2a6,#771f10) }
+.ot-space { background:linear-gradient(135deg,#000000 45%,#8cc8eb) }
+.ot-roar { background:linear-gradient(135deg,#051311 45%,#eb831c) }
+.ot-jungle { background:linear-gradient(135deg,#05170e 40%,#8ea868) }
+.ot-origami { background:linear-gradient(135deg,#ffedce 45%,#d62b1a) }
+.ot-copy { display:flex; flex-direction:column; gap:1px; line-height:1.2 }
+.ot-copy strong { font:700 11px/1.2 Arial,Helvetica,sans-serif; letter-spacing:.08em; text-transform:uppercase }
+.ot-copy small { font:400 11px/1.2 Arial,Helvetica,sans-serif; color:#5b4632 }
+
+.weather { position:relative; margin-left:10px; padding-left:12px }
+.weather::before { content:""; position:absolute; top:11px; left:0; height:22px; width:1px; background:currentColor; opacity:.35 }
+#forecast { height:44px; display:flex; gap:8px; align-items:center; padding:0 8px; font:600 14px/1 Georgia,serif }
+#forecast svg { width:21px }
+#forecast .chevron { width:10px }
+#forecast[aria-expanded="true"] .chevron { transform:rotate(180deg) }
+#forecast:not(.wet) .rain-icon,#forecast.wet .sun-icon { display:none }
+#scenes {
+  position:absolute; right:0; top:100%; width:154px;
+  border:1px solid #71422340; padding:6px;
+  background:var(--stock) url("/origami/hills-tall.webp") center 44%/170% auto;
+  color:#153e36; text-shadow:none; box-shadow:0 6px 18px #51301b38;
+}
+#scenes button {
+  display:block; text-align:left; width:100%; min-height:40px;
+  padding:5px 12px; font:16px Georgia,serif;
+}
+#scenes button:hover { background:#ab3a1714 }
+#scenes button[aria-pressed="true"] { color:#aa2a16; font-weight:bold }
+#scenes button[aria-pressed="true"]::after { content:"\2713"; float:right }
+#scenes button:first-child { border-bottom:1px solid #4e3b1c40 }
+#motion { width:44px; height:44px; display:grid; place-items:center; margin-right:-9px }
+#motion svg { width:23px }
+#motion:hover { color:var(--red) }
+[data-dusk] :is(.social a,#motion):hover { color:#ffd191 }
+.paused .pause,.theatre:not(.paused) .play { display:none }
+main {
+  position: absolute;
+  top: 8.5%;
+  font-size: clamp(5px,min(1svh,.69vw),15px);
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+}
+.edition,.stamp,.choices button {
+  letter-spacing:.23em; text-transform:uppercase;
+  font: 700 clamp(11px,1.5em,18px)/1.4 Arial,sans-serif;
+}
+.edition { justify-content: center; gap: 1.1em; color:var(--red); padding-left:.2em }
+.edition span { font-size:1.5em }
+h1 {
+  width: min(56vw,91em);
+  margin: 1.7em 0 1em;
+  font-size:inherit;
+  transform: translateX(-.72%);
+  filter: drop-shadow(0 .18em 0 #082e26) drop-shadow(.2em .55em .21em #9955244d);
+}
+h1 img { filter: brightness(0) saturate(100%) invert(24%) sepia(66%) saturate(481%) hue-rotate(126deg) brightness(92%) }
+.soon {
+  font: italic 400 4.1em/1.2 Georgia,serif;
+  letter-spacing: -.035em;
+  color: #983424;
+}
+.flight { position:relative; margin-top: 6.6em }
+.path { width: 83em; position:absolute; top:-1.6em; left:50%; transform:translateX(-50%); color:#805435bb }
+.path > path { animation: trail 2.6s linear infinite }
+@keyframes trail { to { stroke-dashoffset:-39 } }
+#unfold { position:relative; display:flex; flex-direction:column; align-items:center; touch-action:none; user-select:none; transition:opacity .28s }
+#unfold img {
+  width: min(29vw,44em);
+  filter: drop-shadow(.5em 1.85em .85em #77260738);
+  animation: drift 5.4s ease-in-out infinite;
+}
+@keyframes drift {
+  0%,100% { transform: translateY(-2%) rotate(-3deg) }
+  50% { transform: translateY(2.5%) rotate(1deg) }
+}
+.paused .path > path,.paused #unfold img { animation-play-state: paused }
+#unfold:hover .tag { color:var(--red); transform: translateY(-4px) rotate(-4deg) }
+.tag {
+  font: 500 clamp(22px,3.15em,48px)/1.3 "Segoe Print","Bradley Hand",cursive;
+  color:var(--pine);
+  position:relative;
+  transform: rotate(-6deg);
+  transition: transform .25s,color .2s;
+  margin-top:.28em;
+}
+.tag svg { position:absolute; right:-2.3em; width:2em; bottom:.4em; transform:rotate(-12deg) }
+.theatre.busy .flight { opacity:0; pointer-events:none }
+.flight { transition:opacity .24s }
+.travel { position:absolute; top:50%; left:50%; width:min(215px,34vw); pointer-events:none; filter:drop-shadow(3px 11px 5px #77260733) }
+#status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+
+dialog {
+  background:transparent; border:0; margin:auto; padding:0;
+  color:var(--pine); width: min(90vw,495px); max-width: none;
+  max-height:95svh; overflow:auto;
+}
+dialog::backdrop { background:#42240945; backdrop-filter:blur(6px); animation:veil .4s }
+@keyframes veil { from { opacity:0 } }
+.letter {
+  text-align:center;
+  font-size:clamp(15px,2.38svh,21px);
+  line-height:1.55;
+  perspective:1200px;
+  animation: unfold .52s ease-out;
+}
+.flap,.verse {
+  background: var(--stock) url("/origami/hills-tall.webp") center 44%/150% auto;
+  padding: 1.25em .8em;
+}
+.flap { transform-origin: bottom; will-change:transform }
+.top {
+  box-shadow: inset 0 -1px 0 #bd8c53b0,inset 0 -12px 21px -15px #89664177;
+  padding-top:1.9em;
+  animation: lift .6s .15s cubic-bezier(.16,.8,.32,1) backwards;
+}
+.bottom {
+  transform-origin: top;
+  box-shadow: inset 0 1px 0 #a27e593d,inset 0 13px 21px -18px #8f481f6e;
+  padding-bottom:1.5em;
+  animation: lift .7s .26s cubic-bezier(.16,.8,.32,1) backwards;
+}
+@keyframes unfold { from { transform:scale(.18) rotate(-12deg); opacity:0 } }
+@keyframes lift { from { transform: rotateX(-90deg); filter:brightness(.55) } }
+.verse { font-style:italic; font-size:1.02em; background-color:#e5ceb3; background-blend-mode:soft-light }
+.stamp { color:var(--red); font-size:11px }
+h2 { margin-top:.4em; font:400 2em/1.2 Yatra,Georgia,serif; letter-spacing:-.03em }
+.close {
+  position:absolute; top:6px; right:6px; z-index:2; width:44px; height:44px;
+  font: 30px/1 Arial,sans-serif; color:var(--red);
+}
+.choices { justify-content:space-evenly; margin-top:1em }
+.choices button {
+  flex-direction:column; gap:12px; color:var(--red); font-size:11px;
+  padding: 7px; letter-spacing:.12em; transition:transform .22s;
+}
+.choices button:hover { transform: translateY(-6px) }
+.choices svg { width:clamp(65px,10svh,110px); filter:drop-shadow(2px 5px 3px #9a481733) }
+@media (max-aspect-ratio: 7/5) and (min-aspect-ratio:1001/1000) {
+  main { top: 14% }
+  #unfold img { width:31vw }
+  .flight { margin-top:8em }
+}
+@media(max-aspect-ratio:1/1) {
+  .theatre { min-height:550px }
+  header { top:2%; left:4.5%; right:4.5% }
+  .marks { gap:8px }
+  .marks img { width:clamp(32px,7vw,48px) }
+  .social { display:none }
+  .origami-theme-picker { margin-left:auto }
+  #origami-theme-btn { height:34px; padding:0 9px; font-size:10px }
+  #origami-theme-menu { width:196px }
+  .weather { margin-left:6px; padding-left:7px }
+  #forecast { gap:4px; padding:0 5px }
+  #forecast span { display:none }
+  #motion { width:38px }
+  #motion svg { width:21px }
+  main { font-size:clamp(5.5px,min(1svh,2vw),12px); top:38%; transform:translateY(-50%) }
+  .edition { font-size:clamp(10px,1.5em,16px) }
+  h1 { width:min(92vw,64em); margin:1.5em 0 1.4em }
+  .soon { font-size:min(6.3vw,4em) }
+  .flight { margin-top:6.5em }
+  #unfold img { width:min(59vw,36em) }
+  .path { width: 69em; top:-2em }
+  .tag { margin-top:.68em }
+}
+@media(max-width:620px) {
+  .social { display:none }
+  .origami-theme-picker { margin-left:auto }
+  #forecast span { display:none }
+  .weather { margin-left:6px; padding-left:7px }
+}
+@media(max-width:355px) {
+  .marks img { width:27px }
+  .marks { gap:6px }
+  #motion { width:33px }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .theatre { min-height:340px }
+  main { font-size:1svh }
+  .marks img { width:31px }
+  .social a { width:33px }
+  .social svg { width:17px }
+  .edition { font-size:9px }
+  .tag { font-size:17px }
+  .flight { margin-top:5em }
+  #unfold img { width:39em }
+  .flap,.verse { padding:.6em }
+  .verse br { display:none }
+  .choices { margin-top:.2em }
+  .choices svg { width:50px }
+  h2 { font-size:1.65em }
+}
+@media(prefers-reduced-motion:reduce) {
+  #motion { display:none }
+  *,*::before,*::after { animation:none!important; transition:none!important }
+}

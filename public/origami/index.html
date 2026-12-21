@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffe9c9">
+  <title>Pratishtha 2026 | Origami</title>
+  <meta name="description" content="Unfold the folded red crane for a note about Pratishtha 2026 at SAKEC.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/origami/paper.css?v=origami1">
+  <script src="/origami/paper.js?v=origami1" defer></script>
+  <script src="/origami/weather.js?v=origami1" defer></script>
+  <script src="/origami/landscape.js?v=origami1" defer></script>
+  <script src="/origami/theme-switch.js?v=origami1" defer></script>
+</head>
+<body>
+  <div class="theatre">
+    <picture>
+      <source media="(max-aspect-ratio:1/1)" srcset="/origami/hills-tall.webp">
+      <img src="/origami/hills.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas class="landscape" aria-hidden="true"></canvas>
+    <div class="warmth" aria-hidden="true"></div>
+    <div class="light" aria-hidden="true"></div>
+    <header>
+      <div class="marks">
+        <a href="/" aria-label="Back to Classic theme">
+          <img src="/assets/logo/SAKEC_LOGO_BG_REMOVED.png" alt="Shah and Anchor Kutchhi Engineering College">
+        </a>
+        <a href="/" aria-label="Student Council">
+          <img src="/assets/logo/SC_LOGO_BG_REMOVED.png" alt="Students' Council">
+        </a>
+      </div>
+      <nav class="social" aria-label="Follow Pratishtha">
+        <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4.3"/>
+            <circle cx="17.5" cy="6.7" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 17a9.5 9.5 0 1 1 3.4 3.2L2 22Z"/>
+            <path fill="currentColor" stroke="none" d="M8.2 6.9c.4-.2 1-.2 1.2.2l1 2.3c.2.6-.4 1.1-1 1.7a7.1 7.1 0 0 0 3.9 3.2l1.1-1.3c.3-.3.6-.3 1-.1l2.2 1.1c.7.3-.2 2.2-.9 2.6-2.7 1.7-9.5-3.1-9.7-7.2a3 3 0 0 1 1.2-2.5Z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.2 7.5c.2-1.5 1.3-2.2 2.7-2.4a66 66 0 0 1 14.2 0c1.4.2 2.5.9 2.7 2.4a29 29 0 0 1 0 9c-.2 1.5-1.3 2.2-2.7 2.4a66 66 0 0 1-14.2 0c-1.4-.2-2.5-.9-2.7-2.4a29 29 0 0 1 0-9Z"/>
+            <path d="M10 8.6v6.8l5.7-3.4Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </nav>
+      <div class="origami-theme-picker" id="origami-theme-picker">
+        <button id="origami-theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="origami-theme-menu">
+          <span>Origami</span>
+          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+        </button>
+        <div id="origami-theme-menu" role="menu" aria-label="Choose visual theme" hidden>
+          <a role="menuitemradio" aria-checked="false" href="/">
+            <span class="ot-swatch ot-parchment" aria-hidden="true"></span>
+            <span class="ot-copy"><strong>Classic</strong><small>Parchment edition</small></span>
+          </a>
+          <a role="menuitemradio" aria-checked="false" href="/?theme=space">
+            <span class="ot-swatch ot-space" aria-hidden="true"></span>
+            <span class="ot-copy"><strong>Space</strong><small>3D spiral galaxy</small></span>
+          </a>
+          <a role="menuitemradio" aria-checked="false" href="/?theme=roar">
+            <span class="ot-swatch ot-roar" aria-hidden="true"></span>
+            <span class="ot-copy"><strong>Roar</strong><small>Twin-tiger stage</small></span>
+          </a>
+          <a role="menuitemradio" aria-checked="false" href="/?theme=jungle">
+            <span class="ot-swatch ot-jungle" aria-hidden="true"></span>
+            <span class="ot-copy"><strong>Jungle</strong><small>Rainforest canopy</small></span>
+          </a>
+          <a role="menuitemradio" aria-checked="true" href="/origami">
+            <span class="ot-swatch ot-origami" aria-hidden="true"></span>
+            <span class="ot-copy"><strong>Origami</strong><small>Paper craft theatre</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="weather">
+        <button id="forecast" type="button" aria-label="Choose scenery" aria-expanded="false" aria-controls="scenes" title="Choose scenery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.8"/>
+              <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/>
+            </g>
+            <g class="rain-icon">
+              <path d="M5.5 15a4 4 0 0 1-.4-8A6.5 6.5 0 0 1 17.6 8a3.5 3.5 0 0 1 .9 7ZM8 18l-1 3m6-3-1 3m6-3-1 3"/>
+            </g>
+          </svg>
+          <span>Sunrise</span>
+          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+        </button>
+        <div id="scenes" role="group" aria-label="Scenery" hidden>
+          <button type="button" data-scene="auto" aria-pressed="true">Auto cycle</button>
+          <button type="button" data-scene="sunrise" aria-pressed="false">Sunrise</button>
+          <button type="button" data-scene="day" aria-pressed="false">Daylight</button>
+          <button type="button" data-scene="rain" aria-pressed="false">Rain</button>
+          <button type="button" data-scene="sunset" aria-pressed="false">Sunset</button>
+        </div>
+      </div>
+      <button id="motion" type="button" aria-label="Pause scenery" title="Pause scenery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.6"/>
+          <path class="pause" d="M9.5 8v8M14.5 8v8" stroke-width="2.2"/>
+          <path class="play" d="m10 7.5 7 4.5-7 4.5Z" stroke="none" fill="currentColor"/>
+        </svg>
+      </button>
+    </header>
+    <main>
+      <p class="edition">SAKEC <span>&#10022;</span> 2026</p>
+      <h1><img src="/assets/logo/pratishtha-gold.png" alt="Pratishtha"></h1>
+      <p class="soon">Theme reveal soon</p>
+      <div class="flight">
+        <svg class="path" viewBox="0 0 720 290" fill="none" aria-hidden="true">
+          <path d="M454 141 C530 249 666 216 646 147 C628 86 576 134 610 168 Q643 200 709 84" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <g transform="translate(-32 -4)" stroke="#ba422a" stroke-width="3.7" stroke-linecap="round"><path d="M182 117l-19-19m12 37-30-5m62-27-6-23"/></g>
+        </svg>
+        <button id="unfold" type="button" aria-haspopup="dialog" aria-label="Unfold the crane">
+          <img src="/origami/crane.webp" alt="A folded red paper crane" draggable="false">
+          <span class="tag">Unfold me
+            <svg viewBox="0 0 60 56" fill="none" aria-hidden="true">
+              <path d="M1 48C33 53 55 31 46 8M35 22 45 5 58 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </main>
+    <dialog aria-labelledby="secret-title">
+      <form method="dialog"><button aria-label="Close note" class="close">&times;</button></form>
+      <div class="letter">
+        <div class="flap top">
+          <p class="stamp">Pratishtha &middot; 2026</p>
+          <h2 id="secret-title">A little secret</h2>
+        </div>
+        <div class="verse">
+          <p>I sailed in your first monsoon. <br>I flew across your classroom. <br>Now I&#39;m a world you can enter.</p>
+        </div>
+        <div class="flap bottom">
+          <p>What should I become next?</p>
+          <div class="choices">
+            <button type="button" value="plane">
+              <svg viewBox="0 0 112 72" aria-hidden="true">
+                <path fill="#d23223" d="M2 25 109 4 52 68 37 39Z"/>
+                <path fill="#981c16" d="M37 39 109 4 52 68Z"/>
+                <path fill="#f2462a" d="M47 47 109 4 92 67Z"/>
+                <path fill="#ba281b" d="M47 47 52 68 62 54Z"/>
+              </svg>
+              Fold a plane
+            </button>
+            <button type="button" value="boat">
+              <svg viewBox="0 0 112 72" aria-hidden="true">
+                <path fill="#ed3b23" d="M2 28 56 43 110 28 91 64 22 64Z"/>
+                <path fill="#a31d11" d="M2 28 56 36 110 28 56 51Z"/>
+                <path fill="#d62b1a" d="M56 6 35 37 56 51 78 38Z"/>
+                <path fill="#ff5a39" d="M56 6 56 51 35 37Z"/>
+                <path fill="#f74624" d="M2 28 91 64 22 64Z"/>
+                <path fill="#c12818" d="M110 28 22 64 91 64Z"/>
+              </svg>
+              Fold a boat
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div class="travel" aria-hidden="true"></div>
+    <p id="status" role="status"></p>
+  </div>
+</body>
+</html>

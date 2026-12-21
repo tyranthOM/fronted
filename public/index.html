@@ -9,11 +9,11 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css">
-  <script src="/js/app.js" defer></script>
-  <script src="/js/galaxy.js" defer></script>
-  <script src="/js/roar.js" defer></script>
-  <script src="/js/jungle.js" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=origami1">
+  <script src="/js/app.js?v=origami1" defer></script>
+  <script src="/js/galaxy.js?v=origami1" defer></script>
+  <script src="/js/roar.js?v=origami1" defer></script>
+  <script src="/js/jungle.js?v=origami1" defer></script>
 </head>
 <body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
@@ -64,6 +64,13 @@
             <span class="theme-option-copy">
               <strong>Jungle</strong>
               <small>Rainforest canopy</small>
+            </span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="origami">
+            <span class="theme-swatch swatch-origami" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Origami</strong>
+              <small>Paper craft theatre</small>
             </span>
           </button>
         </div>
@@ -189,6 +196,7 @@
         <button type="button" data-theme-option="space">Space</button>
         <button type="button" data-theme-option="roar">Roar</button>
         <button type="button" data-theme-option="jungle">Jungle</button>
+        <button type="button" data-theme-option="origami">Origami</button>
       </div>
 
       <p class="orbit-hint" id="orbit-hint">Drag anywhere to orbit &middot; Double-click to reset</p>

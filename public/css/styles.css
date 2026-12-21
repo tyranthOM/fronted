@@ -1408,7 +1408,7 @@ body[data-theme="roar"] .site-footer {
 }
 
 /* =========================================================
-   4-Theme Picker Dropdown (Classic / Space / Roar / Jungle)
+   5-Theme Picker Dropdown (Classic / Space / Roar / Jungle / Origami)
    ========================================================= */
 
 .theme-picker {
@@ -1499,6 +1499,10 @@ body[data-theme="parchment"] .bar .theme-option:hover {
 
 .swatch-jungle {
   background: linear-gradient(135deg, #05170e 40%, #8ea868);
+}
+
+.swatch-origami {
+  background: linear-gradient(135deg, #ffedce 45%, #d62b1a);
 }
 
 .theme-option-copy {

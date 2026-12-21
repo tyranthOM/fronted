@@ -186,6 +186,11 @@ function handleRequest(req, res) {
     return;
   }
 
+  if (pathname === "/origami" || pathname === "/origami/index.html") {
+    sendFile(res, method, path.join(PUBLIC_DIR, "origami", "index.html"), 200, "no-cache");
+    return;
+  }
+
   if (pathname === "/favicon.ico") {
     sendFile(res, method, path.join(PUBLIC_DIR, "assets", "favicon.svg"), 200, "public, max-age=86400");
     return;

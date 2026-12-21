@@ -215,7 +215,7 @@
     }
   }
 
-  // Smooth 4-theme switcher: Classic, Space, Roar, Jungle
+  // Smooth theme switcher: Classic, Space, Roar, Jungle, Origami (/origami)
   const themePicker = document.getElementById("theme-picker");
   const themeMenuBtn = document.getElementById("theme-menu-btn");
   const themeMenuLabel = document.getElementById("theme-menu-label");
@@ -273,13 +273,23 @@
     }
 
     const params = new URLSearchParams(window.location.search);
+    if (params.get("theme") === "origami") {
+      window.location.replace("/origami");
+      return;
+    }
     applyTheme(params.get("theme"));
 
     document.addEventListener("click", (event) => {
       const optionBtn = event.target.closest("[data-theme-option]");
       if (optionBtn) {
+        const raw = optionBtn.getAttribute("data-theme-option");
+        if (raw === "origami") {
+          setMenuOpen(false);
+          window.location.assign("/origami");
+          return;
+        }
         const wasInMenu = Boolean(themeMenu && themeMenu.contains(optionBtn));
-        const next = normalizeTheme(optionBtn.getAttribute("data-theme-option"));
+        const next = normalizeTheme(raw);
         applyTheme(next);
         syncUrl(next);
         setMenuOpen(false);
