@@ -287,20 +287,36 @@
     }
     applyTheme(initialParam);
 
+    document.addEventListener("festival-glide-select", (event) => {
+      const next = normalizeTheme(event && event.detail ? event.detail.theme : "");
+      applyTheme(next);
+      syncUrl(next);
+      setMenuOpen(false);
+    });
+
     document.addEventListener("click", (event) => {
       const optionBtn = event.target.closest("[data-theme-option]");
       if (optionBtn) {
         const raw = optionBtn.getAttribute("data-theme-option");
         if (raw && Object.prototype.hasOwnProperty.call(STANDALONE_PAGES, raw)) {
           setMenuOpen(false);
-          window.location.assign(STANDALONE_PAGES[raw]);
+          if (window.PratishthaGlide && typeof window.PratishthaGlide.go === "function") {
+            window.PratishthaGlide.go(raw);
+          } else {
+            window.location.assign(STANDALONE_PAGES[raw]);
+          }
           return;
         }
         const wasInMenu = Boolean(themeMenu && themeMenu.contains(optionBtn));
         const next = normalizeTheme(raw);
-        applyTheme(next);
-        syncUrl(next);
-        setMenuOpen(false);
+        if (window.PratishthaGlide && typeof window.PratishthaGlide.go === "function") {
+          setMenuOpen(false);
+          window.PratishthaGlide.go(next);
+        } else {
+          applyTheme(next);
+          syncUrl(next);
+          setMenuOpen(false);
+        }
         if (wasInMenu && event.detail === 0 && themeMenuBtn) {
           themeMenuBtn.focus();
         }

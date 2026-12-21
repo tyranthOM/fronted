@@ -34,6 +34,20 @@
     }
   });
 
+  menu.addEventListener("click", (event) => {
+    const link = event.target && typeof event.target.closest === "function"
+      ? event.target.closest("a[data-glide-id]")
+      : null;
+    if (!link) return;
+    const id = link.getAttribute("data-glide-id");
+    if (!id) return;
+    if (window.PratishthaGlide && typeof window.PratishthaGlide.go === "function") {
+      event.preventDefault();
+      setOpen(false);
+      window.PratishthaGlide.go(id);
+    }
+  });
+
   menu.addEventListener("keydown", (event) => {
     const items = Array.from(menu.querySelectorAll("a"));
     const idx = items.indexOf(document.activeElement);

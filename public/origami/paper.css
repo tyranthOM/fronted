@@ -64,9 +64,21 @@ header { position:absolute; z-index:4; top:3.3%; left:4.2%; right:4.2%; justify-
 
 /* Origami Theme Switcher Panel */
 .origami-theme-picker { position:relative; margin-left:10px }
+.origami-glide-group { display:inline-flex; align-items:stretch }
+.origami-glide-step {
+  width:28px; height:36px; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid currentColor; border-radius:2px 0 0 2px;
+  background:rgba(255,237,206,.68);
+  transition:background-color .2s,color .2s;
+}
+.origami-glide-step[data-glide-step="1"] { border-radius:0 2px 2px 0 }
+.origami-glide-step svg { width:13px; height:13px }
+.origami-glide-step:hover { background:var(--pine); color:var(--stock) }
+[data-dusk] .origami-glide-step { background:rgba(72,32,30,.62); color:#fff6df; border-color:#ffdfae }
+[data-dusk] .origami-glide-step:hover { background:#fff6df; color:#48201e }
 #origami-theme-btn {
   height:36px; display:inline-flex; gap:7px; align-items:center; padding:0 11px;
-  border:1px solid currentColor; border-radius:2px;
+  border:1px solid currentColor; border-left:0; border-right:0; border-radius:0;
   background:rgba(255,237,206,.68);
   font:700 11px/1 Arial,Helvetica,sans-serif;
   text-transform:uppercase; letter-spacing:.1em; white-space:nowrap;
@@ -261,7 +273,9 @@ h2 { margin-top:.4em; font:400 2em/1.2 Yatra,Georgia,serif; letter-spacing:-.03e
   .marks img { width:clamp(32px,7vw,48px) }
   .social { display:none }
   .origami-theme-picker { margin-left:auto }
-  #origami-theme-btn { height:34px; padding:0 9px; font-size:10px }
+  .origami-glide-step { width:24px; height:34px }
+  .origami-glide-step svg { width:12px; height:12px }
+  #origami-theme-btn { height:34px; padding:0 8px; font-size:10px; gap:5px }
   #origami-theme-menu { width:196px }
   .weather { margin-left:6px; padding-left:7px }
   #forecast { gap:4px; padding:0 5px }

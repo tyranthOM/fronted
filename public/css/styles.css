@@ -1110,14 +1110,15 @@ body[data-theme="space"] .footer-meta small {
   .bar .theme-switch {
     height: 36px;
     font-size: 9.5px;
-    padding: 0 8px;
-    letter-spacing: 0.06em;
+    padding: 0 7px;
+    letter-spacing: 0.05em;
+    gap: 4px;
   }
 
   .bar .account {
     height: 36px;
-    font-size: 10px;
-    padding: 0 10px;
+    font-size: 9.5px;
+    padding: 0 8px;
   }
 
   .hero {
@@ -1201,6 +1202,77 @@ body[data-theme="space"] .footer-meta small {
   position: relative;
   display: inline-flex;
   align-items: center;
+}
+
+.theme-glide-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 2px;
+}
+
+.bar .theme-glide-group .theme-switch {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.bar .glide-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 44px;
+  padding: 0;
+  border-radius: 2px 0 0 2px;
+  border: 1px solid var(--maroon);
+  background: rgba(255, 245, 223, 0.65);
+  color: var(--maroon);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.bar .glide-stepper[data-glide-step="1"] {
+  border-radius: 0 2px 2px 0;
+}
+
+.bar .glide-stepper:hover {
+  background: var(--maroon);
+  color: var(--parchment-soft);
+}
+
+body[data-theme="space"] .bar .glide-stepper {
+  background: #000000;
+  border-color: #d8ecf8;
+  color: #e8f3fa;
+}
+
+body[data-theme="space"] .bar .glide-stepper:hover {
+  background: #e8f3fa;
+  color: #07131c;
+}
+
+body[data-theme="jungle"] .bar .glide-stepper {
+  background: rgba(5, 23, 14, 0.78);
+  border-color: rgba(206, 224, 174, 0.78);
+  color: #eef3e6;
+}
+
+body[data-theme="jungle"] .bar .glide-stepper:hover {
+  background: #dce6c4;
+  color: #07190f;
+}
+
+body[data-theme="spotify"] .bar .glide-stepper {
+  background: #1a1a1a;
+  border-color: #3c3c3c;
+  color: #ffffff;
+}
+
+body[data-theme="spotify"] .bar .glide-stepper:hover {
+  background: #2a2a2a;
+  border-color: #1db954;
+  color: #1ed760;
 }
 
 .bar .theme-switch {
@@ -2067,5 +2139,15 @@ body[data-theme="space"] .galaxy-canvas {
 
   .theme-menu {
     min-width: 192px;
+  }
+
+  .bar .glide-stepper {
+    width: 24px;
+    height: 36px;
+  }
+
+  .bar .glide-stepper svg {
+    width: 12px;
+    height: 12px;
   }
 }

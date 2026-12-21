@@ -8,11 +8,12 @@
   <meta name="description" content="Unfold the folded red crane for a note about Pratishtha 2026 at SAKEC.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/origami/paper.css?v=showcase1">
+  <link rel="stylesheet" href="/origami/paper.css?v=glide1">
+  <script src="/js/ui-glide.js?v=glide1" defer></script>
   <script src="/origami/paper.js?v=spotify1" defer></script>
   <script src="/origami/weather.js?v=spotify1" defer></script>
   <script src="/origami/landscape.js?v=spotify1" defer></script>
-  <script src="/origami/theme-switch.js?v=spotify1" defer></script>
+  <script src="/origami/theme-switch.js?v=glide1" defer></script>
 </head>
 <body>
   <div class="theatre">
@@ -54,41 +55,49 @@
         </a>
       </nav>
       <div class="origami-theme-picker" id="origami-theme-picker">
-        <button id="origami-theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="origami-theme-menu">
-          <span>Origami</span>
-          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
-        </button>
+        <div class="origami-glide-group" role="group" aria-label="Switch visual theme">
+          <button type="button" class="origami-glide-step" data-glide-step="-1" aria-label="Previous UI" title="Previous UI ([)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="origami-theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="origami-theme-menu">
+            <span>Origami</span>
+            <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <button type="button" class="origami-glide-step" data-glide-step="1" aria-label="Next UI" title="Next UI (])">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
         <div id="origami-theme-menu" role="menu" aria-label="Choose visual theme" hidden>
-          <a role="menuitemradio" aria-checked="false" href="/">
+          <a role="menuitemradio" aria-checked="false" href="/" data-glide-id="parchment">
             <span class="ot-swatch ot-parchment" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Classic</strong><small>Parchment edition</small></span>
           </a>
-          <a role="menuitemradio" aria-checked="false" href="/?theme=space">
+          <a role="menuitemradio" aria-checked="false" href="/?theme=space" data-glide-id="space">
             <span class="ot-swatch ot-space" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Space</strong><small>3D spiral galaxy</small></span>
           </a>
-          <a role="menuitemradio" aria-checked="false" href="/?theme=jungle">
+          <a role="menuitemradio" aria-checked="false" href="/?theme=jungle" data-glide-id="jungle">
             <span class="ot-swatch ot-jungle" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Jungle</strong><small>Rainforest canopy</small></span>
           </a>
-          <a role="menuitemradio" aria-checked="true" href="/origami">
+          <a role="menuitemradio" aria-checked="true" href="/origami" data-glide-id="origami">
             <span class="ot-swatch ot-origami" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Origami</strong><small>Paper craft theatre</small></span>
           </a>
-          <a role="menuitemradio" aria-checked="false" href="/?theme=spotify">
+          <a role="menuitemradio" aria-checked="false" href="/?theme=spotify" data-glide-id="spotify">
             <span class="ot-swatch ot-spotify" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Spotify</strong><small>Dark audio studio</small></span>
           </a>
           <div class="ot-divider" role="separator"></div>
-          <a role="menuitem" href="/pratishtha">
+          <a role="menuitem" href="/pratishtha" data-glide-id="pratishtha">
             <span class="ot-swatch ot-pratishtha" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Pratishtha</strong><small>Retro standalone</small></span>
           </a>
-          <a role="menuitem" href="/reveal">
+          <a role="menuitem" href="/reveal" data-glide-id="reveal">
             <span class="ot-swatch ot-reveal" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Reveal</strong><small>Crimson standalone</small></span>
           </a>
-          <a role="menuitem" href="/heritage">
+          <a role="menuitem" href="/heritage" data-glide-id="heritage">
             <span class="ot-swatch ot-heritage" aria-hidden="true"></span>
             <span class="ot-copy"><strong>Heritage</strong><small>Grand standalone</small></span>
           </a>

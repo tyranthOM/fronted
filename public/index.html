@@ -9,8 +9,9 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=showcase1">
-  <script src="/js/app.js?v=showcase1" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=glide2">
+  <script src="/js/ui-glide.js?v=glide1" defer></script>
+  <script src="/js/app.js?v=glide1" defer></script>
   <script src="/js/galaxy.js?v=showcase1" defer></script>
   <script src="/js/jungle.js?v=showcase1" defer></script>
   <script src="/js/spotify.js?v=showcase1" defer></script>
@@ -30,12 +31,24 @@
 
     <div class="actions">
       <div class="theme-picker" id="theme-picker">
-        <button type="button" class="theme-switch" id="theme-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
-          <span id="theme-menu-label">Classic</span>
-          <svg class="theme-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6"/>
-          </svg>
-        </button>
+        <div class="theme-glide-group" role="group" aria-label="Switch visual theme">
+          <button type="button" class="glide-stepper" data-glide-step="-1" aria-label="Previous UI" title="Previous UI ([)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" class="theme-switch" id="theme-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+            <span id="theme-menu-label">Classic</span>
+            <svg class="theme-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" class="glide-stepper" data-glide-step="1" aria-label="Next UI" title="Next UI (])">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
 
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Choose visual theme" hidden>
           <button type="button" class="theme-option" role="menuitemradio" aria-checked="true" data-theme-option="parchment">
