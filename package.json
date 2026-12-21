@@ -1,0 +1,15 @@
+{
+  "name": "pratishtha-pre-theme-reveal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built with Node.js.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check lib/status.js && node --check api/status.js && node --check api/health.js && node --check public/js/app.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
