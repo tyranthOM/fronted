@@ -190,53 +190,49 @@
     }
   }
 
-  // Smooth switch between Classic warm parchment, Space galaxy, and Roar twin-tiger themes
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  const themeToggleLabel = document.getElementById("theme-toggle-label");
-  const roarToggleBtn = document.getElementById("roar-toggle");
-  const roarToggleLabel = document.getElementById("roar-toggle-label");
+  // Smooth 6-theme switcher: Classic, Space, Roar, Frost, Magma, Jungle
+  const themePicker = document.getElementById("theme-picker");
+  const themeMenuBtn = document.getElementById("theme-menu-btn");
+  const themeMenuLabel = document.getElementById("theme-menu-label");
+  const themeMenu = document.getElementById("theme-menu");
   const metaThemeColor = document.getElementById("meta-theme-color");
 
-  const THEME_COLORS = {
-    parchment: "#ffe2a6",
-    space: "#000000",
-    roar: "#051311"
+  const THEME_META = {
+    parchment: { label: "Classic", color: "#ffe2a6" },
+    space: { label: "Space", color: "#000000" },
+    roar: { label: "Roar", color: "#051311" },
+    frost: { label: "Frost", color: "#eef6fa" },
+    magma: { label: "Magma", color: "#060504" },
+    jungle: { label: "Jungle", color: "#081f15" }
   };
 
-  if ((themeToggleBtn || roarToggleBtn) && document.body.hasAttribute("data-theme")) {
-    function applyTheme(nextTheme) {
-      const normalized =
-        nextTheme === "space" || nextTheme === "roar" ? nextTheme : "parchment";
-      const isSpace = normalized === "space";
-      const isRoar = normalized === "roar";
+  if (document.body.hasAttribute("data-theme")) {
+    function normalizeTheme(val) {
+      return Object.prototype.hasOwnProperty.call(THEME_META, val) ? val : "parchment";
+    }
 
+    function setMenuOpen(open) {
+      if (!themeMenuBtn || !themeMenu) return;
+      themeMenu.hidden = !open;
+      themeMenuBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    function applyTheme(nextTheme) {
+      const normalized = normalizeTheme(nextTheme);
+      const info = THEME_META[normalized];
       document.body.setAttribute("data-theme", normalized);
 
-      if (themeToggleBtn) {
-        themeToggleBtn.setAttribute("aria-pressed", String(isSpace));
-        themeToggleBtn.setAttribute(
-          "aria-label",
-          isSpace ? "Switch to Classic theme" : "Switch to Space theme"
-        );
+      if (themeMenuLabel) {
+        themeMenuLabel.textContent = info.label;
       }
-      if (themeToggleLabel) {
-        themeToggleLabel.textContent = isSpace ? "Classic" : "Space";
-      }
-
-      if (roarToggleBtn) {
-        roarToggleBtn.setAttribute("aria-pressed", String(isRoar));
-        roarToggleBtn.setAttribute(
-          "aria-label",
-          isRoar ? "Switch to Classic theme" : "Switch to Roar theme"
-        );
-      }
-      if (roarToggleLabel) {
-        roarToggleLabel.textContent = isRoar ? "Classic" : "Roar";
-      }
-
       if (metaThemeColor) {
-        metaThemeColor.setAttribute("content", THEME_COLORS[normalized]);
+        metaThemeColor.setAttribute("content", info.color);
       }
+
+      document.querySelectorAll(".theme-option[data-theme-option]").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-theme-option") === normalized;
+        btn.setAttribute("aria-checked", String(isCurrent));
+      });
 
       document.dispatchEvent(
         new CustomEvent("festival-theme-change", { detail: { theme: normalized } })
@@ -245,33 +241,67 @@
 
     function syncUrl(theme) {
       const url = new URL(window.location.href);
-      if (theme === "space" || theme === "roar") {
-        url.searchParams.set("theme", theme);
-      } else {
+      if (theme === "parchment") {
         url.searchParams.delete("theme");
+      } else {
+        url.searchParams.set("theme", theme);
       }
       window.history.replaceState({}, "", url.pathname + url.search + url.hash);
     }
 
     const params = new URLSearchParams(window.location.search);
-    const paramTheme = params.get("theme");
-    applyTheme(paramTheme === "space" || paramTheme === "roar" ? paramTheme : "parchment");
+    applyTheme(params.get("theme"));
 
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener("click", () => {
-        const current = document.body.getAttribute("data-theme");
-        const next = current === "space" ? "parchment" : "space";
+    document.addEventListener("click", (event) => {
+      const optionBtn = event.target.closest("[data-theme-option]");
+      if (optionBtn) {
+        const wasInMenu = Boolean(themeMenu && themeMenu.contains(optionBtn));
+        const next = normalizeTheme(optionBtn.getAttribute("data-theme-option"));
         applyTheme(next);
         syncUrl(next);
+        setMenuOpen(false);
+        if (wasInMenu && event.detail === 0 && themeMenuBtn) {
+          themeMenuBtn.focus();
+        }
+        return;
+      }
+
+      if (themePicker && themeMenu && !themeMenu.hidden && !themePicker.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    if (themePicker && themeMenuBtn && themeMenu) {
+      themePicker.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !themeMenu.hidden) {
+          setMenuOpen(false);
+          themeMenuBtn.focus();
+        }
       });
-    }
 
-    if (roarToggleBtn) {
-      roarToggleBtn.addEventListener("click", () => {
-        const current = document.body.getAttribute("data-theme");
-        const next = current === "roar" ? "parchment" : "roar";
-        applyTheme(next);
-        syncUrl(next);
+      themeMenuBtn.addEventListener("click", () => {
+        const willOpen = themeMenu.hidden;
+        setMenuOpen(willOpen);
+        if (willOpen) {
+          const activeOpt =
+            themeMenu.querySelector('[aria-checked="true"]') ||
+            themeMenu.querySelector("[data-theme-option]");
+          if (activeOpt) activeOpt.focus();
+        }
+      });
+
+      themeMenu.addEventListener("keydown", (event) => {
+        const items = Array.from(themeMenu.querySelectorAll("[data-theme-option]"));
+        const idx = items.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          const next = items[(idx + 1 + items.length) % items.length];
+          if (next) next.focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          const prev = items[(idx - 1 + items.length) % items.length];
+          if (prev) prev.focus();
+        }
       });
     }
   }

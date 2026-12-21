@@ -13,6 +13,9 @@
   <script src="/js/app.js" defer></script>
   <script src="/js/galaxy.js" defer></script>
   <script src="/js/roar.js" defer></script>
+  <script src="/js/frost.js" defer></script>
+  <script src="/js/magma.js" defer></script>
+  <script src="/js/jungle.js" defer></script>
 </head>
 <body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
@@ -28,13 +31,59 @@
     </div>
 
     <div class="actions">
-      <button type="button" class="theme-switch" id="theme-toggle" aria-pressed="false" aria-label="Switch to Space theme">
-        <span id="theme-toggle-label">Space</span>
-      </button>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-switch" id="theme-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <span id="theme-menu-label">Classic</span>
+          <svg class="theme-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
 
-      <button type="button" class="theme-switch theme-switch-roar" id="roar-toggle" aria-pressed="false" aria-label="Switch to Roar theme">
-        <span id="roar-toggle-label">Roar</span>
-      </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Choose visual theme" hidden>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="true" data-theme-option="parchment">
+            <span class="theme-swatch swatch-parchment" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Classic</strong>
+              <small>Warm parchment</small>
+            </span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="space">
+            <span class="theme-swatch swatch-space" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Space</strong>
+              <small>3D spiral galaxy</small>
+            </span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="roar">
+            <span class="theme-swatch swatch-roar" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Roar</strong>
+              <small>Twin-tiger stage</small>
+            </span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="frost">
+            <span class="theme-swatch swatch-frost" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Frost</strong>
+              <small>Arctic ice halo</small>
+            </span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="magma">
+            <span class="theme-swatch swatch-magma" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Magma</strong>
+              <small>Basalt fissures</small>
+            </span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="jungle">
+            <span class="theme-swatch swatch-jungle" aria-hidden="true"></span>
+            <span class="theme-option-copy">
+              <strong>Jungle</strong>
+              <small>Sunlit canopy</small>
+            </span>
+          </button>
+        </div>
+      </div>
 
       <a href="/leaderboard" class="icon-action" data-reveal-trigger="leaderboard" aria-label="Leaderboard" title="Leaderboard">
         <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -105,6 +154,10 @@
   </dialog>
 
   <main id="main-stage" class="hero">
+    <div class="classic-ornament" aria-hidden="true">
+      <span class="ornament-ring ornament-ring-outer"></span>
+      <span class="ornament-ring ornament-ring-inner"></span>
+    </div>
     <canvas id="galaxy-canvas" class="galaxy-canvas" aria-hidden="true"></canvas>
     <div class="roar-stage" aria-hidden="true">
       <picture class="roar-artwork">
@@ -114,6 +167,9 @@
       <div class="roar-vignette"></div>
       <canvas id="roar-canvas" class="roar-canvas"></canvas>
     </div>
+    <canvas id="frost-canvas" class="frost-canvas" aria-hidden="true"></canvas>
+    <canvas id="magma-canvas" class="magma-canvas" aria-hidden="true"></canvas>
+    <canvas id="jungle-canvas" class="jungle-canvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="space-reticle" aria-hidden="true">
       <span class="reticle-corner reticle-tl"></span>
@@ -138,6 +194,14 @@
         <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+
+      <div class="classic-worlds" aria-label="Explore preview themes">
+        <button type="button" data-theme-option="space">Space</button>
+        <button type="button" data-theme-option="roar">Roar</button>
+        <button type="button" data-theme-option="frost">Frost</button>
+        <button type="button" data-theme-option="magma">Magma</button>
+        <button type="button" data-theme-option="jungle">Jungle</button>
       </div>
 
       <p class="orbit-hint" id="orbit-hint">Drag anywhere to orbit &middot; Double-click to reset</p>
