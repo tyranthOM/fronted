@@ -50,10 +50,6 @@
   background: #f5dfc0;
 }
 
-.glide-veil[data-tone="spotify"] {
-  background: #121212;
-}
-
 .glide-veil[data-tone="pratishtha"] {
   background: #1b1c1f;
 }
@@ -253,10 +249,6 @@
 
 .swatch-origami {
   background: linear-gradient(135deg, #ffedce 45%, #d62b1a);
-}
-
-.swatch-spotify {
-  background: linear-gradient(135deg, #121212 45%, #1db954);
 }
 
 .swatch-pratishtha {

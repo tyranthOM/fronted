@@ -2,7 +2,7 @@
   "use strict";
 
   const GLIDE_KEY = "pratishtha-glide-in";
-  const CSS_HREF = "/css/ui-glide.css?v=glide1";
+  const CSS_HREF = "/css/ui-glide.css?v=clean1";
   const REDUCED_MOTION =
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,7 +12,6 @@
     { id: "space", label: "Space", sub: "3D spiral galaxy", href: "/?theme=space", inline: true },
     { id: "jungle", label: "Jungle", sub: "Rainforest canopy", href: "/?theme=jungle", inline: true },
     { id: "origami", label: "Origami", sub: "Paper craft theatre", href: "/origami", inline: false },
-    { id: "spotify", label: "Spotify", sub: "Dark audio studio", href: "/?theme=spotify", inline: true },
     {
       id: "pratishtha",
       label: "Pratishtha",
