@@ -5,7 +5,7 @@ A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built 
 ## Overview
 
 - **Navigation bar & drawer:** Displays the SAKEC and Student Council logos on the left, with a unified 5-theme dropdown switcher (`Classic`, `Space`, `Roar`, `Jungle`, `Origami`), Leaderboard icon, Sign Up button, and mobile menu drawer on the right. The Pratishtha wordmark is placed in the main body. Clicking any navigation item, quick-nav button (`Home`, `Team`, `Gallery`, `Events`), or category row (`Yuva`, `Aurum`, `Olympus`, `Verve`) opens a `Theme Reveal Soon` dialog.
-- **Classic + 4 interactive extensions:** Opens on warm parchment (`data-theme="parchment"`) with a faint diamond hairline frame and direct links below the social channels (`Space`, `Roar`, `Jungle`, `Origami`), plus the top-bar dropdown to switch back to `Classic` or jump between themes from anywhere.
+- **Classic + 4 interactive extensions:** Opens on warm parchment (`data-theme="parchment"`) with direct links below the social channels (`Space`, `Roar`, `Jungle`, `Origami`), plus the top-bar dropdown to switch back to `Classic` or jump between themes from anywhere.
   - **`Space` (`/?theme=space`):** Pitch-black (`#000000`) 3D spiral galaxy in cool ice-blue, cyan, silver, and white with crisp optical-glint white/R/G/B stars, hairline ice-blue orbital rings with outer degree ticks, subtle corner registration ticks, shooting stars, and transparent navbar with solid white logo badges. Drag to orbit 360 degrees and tilt with damped inertia; click to launch a shooting star; double-click or press `R` to reset; use `Arrow` keys to steer; hold `Ctrl`/`Alt` + wheel to zoom.
   - **`Roar` (`/?theme=roar`):** Deep emerald-obsidian (`#051311`) twin-tiger stage using responsive desktop and portrait mobile artwork, rotating fine gold sunburst halo behind the wordmark, drifting teal cloud mist, tumbling hibiscus and marigold petals, rising embers, click-to-scatter gold echo ring + spark burst, and transparent navbar with solid white logo badges.
   - **`Jungle` (`/?theme=jungle`):** Photorealistic old-growth dawn rainforest stage using responsive progressive desktop and portrait mobile photography with depth-parallax motion, drifting layered morning mist, soft crepuscular light shafts, sunlit moisture motes, sparse natural fireflies, click-to-rustle dew ripple with tumbling leaves, and transparent navbar with solid white logo badges.
@@ -40,14 +40,14 @@ Measured asset sizes in `public/` on branch `main`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 3,291,568 bytes (3.14 MiB) |
-| `public/index.html` | 14,615 bytes |
-| `public/css/styles.css` | 40,563 bytes |
+| Total `public/` bundle size | 3,290,287 bytes (3.14 MiB) |
+| `public/index.html` | 14,406 bytes |
+| `public/css/styles.css` | 39,578 bytes |
 | `public/js/app.js` | 11,241 bytes |
 | `public/js/galaxy.js` | 31,829 bytes |
 | `public/js/roar.js` | 18,550 bytes |
 | `public/js/jungle.js` | 18,598 bytes |
-| `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 976,271 bytes |
+| `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 976,184 bytes |
 | `public/assets/jungle/jungle-desktop.jpg` | 211,409 bytes |
 | `public/assets/jungle/jungle-mobile.jpg` | 233,344 bytes |
 | `public/assets/roar/roar-desktop.jpg` | 409,544 bytes |

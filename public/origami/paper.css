@@ -147,8 +147,7 @@ main {
   letter-spacing:.23em; text-transform:uppercase;
   font: 700 clamp(11px,1.5em,18px)/1.4 Arial,sans-serif;
 }
-.edition { justify-content: center; gap: 1.1em; color:var(--red); padding-left:.2em }
-.edition span { font-size:1.5em }
+.edition { justify-content: center; color:var(--red) }
 h1 {
   width: min(56vw,91em);
   margin: 1.7em 0 1em;

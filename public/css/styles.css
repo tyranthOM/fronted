@@ -627,20 +627,6 @@ body[data-theme="roar"] .hero-kicker {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
-.hero-kicker b {
-  color: #ad491a;
-  font-size: 1.3em;
-  transition: color 0.45s ease;
-}
-
-body[data-theme="space"] .hero-kicker b {
-  color: #8cc8eb;
-}
-
-body[data-theme="roar"] .hero-kicker b {
-  color: #eab56b;
-}
-
 .hero-wordmark {
   margin: 0 auto 14px;
 }
@@ -1582,41 +1568,8 @@ body[data-theme="roar"] .theme-option[aria-checked="true"] {
 }
 
 /* =========================================================
-   Classic Heritage Frame & Direct World Links
+   Classic Direct World Links
    ========================================================= */
-
-.classic-ornament {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 0.55s ease;
-  overflow: hidden;
-}
-
-body:not([data-theme="parchment"]) .classic-ornament {
-  opacity: 0;
-}
-
-.ornament-ring {
-  position: absolute;
-  transform: rotate(45deg);
-  border: 1px solid rgba(128, 40, 17, 0.11);
-}
-
-.ornament-ring-outer {
-  width: clamp(320px, 52vmin, 560px);
-  height: clamp(320px, 52vmin, 560px);
-}
-
-.ornament-ring-inner {
-  width: clamp(270px, 44vmin, 470px);
-  height: clamp(270px, 44vmin, 470px);
-  border-color: rgba(175, 98, 46, 0.14);
-}
 
 .classic-worlds {
   display: none;
@@ -1776,10 +1729,6 @@ body[data-theme="jungle"] .jungle-stage {
 body[data-theme="jungle"] .hero-kicker {
   color: #e4edd4;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-body[data-theme="jungle"] .hero-kicker b {
-  color: #d8e4a8;
 }
 
 body[data-theme="jungle"] .hero-wordmark img {
