@@ -433,8 +433,12 @@
     drawShootingStars();
   }
 
+  function isSpaceActive() {
+    return document.body.getAttribute("data-theme") === "space";
+  }
+
   function loop(now) {
-    if (document.hidden || prefersReduced.matches) {
+    if (document.hidden || prefersReduced.matches || !isSpaceActive()) {
       rafId = null;
       return;
     }
@@ -452,6 +456,13 @@
   }
 
   function start() {
+    if (!isSpaceActive()) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      return;
+    }
     if (prefersReduced.matches) {
       drawFrame(elapsed);
       return;
@@ -466,13 +477,15 @@
   function handleResize() {
     resize();
     seed();
-    drawFrame(elapsed);
+    if (isSpaceActive()) {
+      drawFrame(elapsed);
+    }
   }
 
   // Click anywhere on open space to launch a shooting star
   if (heroSection) {
     heroSection.addEventListener("click", (event) => {
-      if (prefersReduced.matches) return;
+      if (prefersReduced.matches || !isSpaceActive()) return;
       if (event.target.closest("a, button")) return;
       const rect = canvas.getBoundingClientRect();
       spawnShootingStar(event.clientX - rect.left, event.clientY - rect.top);
@@ -483,6 +496,19 @@
   seed();
   drawFrame(0);
   start();
+
+  document.addEventListener("festival-theme-change", (event) => {
+    const theme = event.detail && event.detail.theme;
+    if (theme === "space") {
+      start();
+    } else {
+      shootingStars = [];
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+  });
 
   window.addEventListener("resize", handleResize, { passive: true });
   document.addEventListener("visibilitychange", () => {

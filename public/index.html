@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pratishtha 2026 | Theme Reveal Soon</title>
   <meta name="description" content="Pratishtha 2026, the annual festival of Shah and Anchor Kutchhi Engineering College (SAKEC), Mumbai. Theme reveal soon.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffe2a6" id="meta-theme-color">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
-  <script src="/js/galaxy.js" defer></script>
   <script src="/js/app.js" defer></script>
+  <script src="/js/galaxy.js" defer></script>
 </head>
-<body class="page-home" id="top">
+<body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
 
   <nav class="bar" aria-label="Festival navigation">
@@ -27,6 +27,10 @@
     </div>
 
     <div class="actions">
+      <button type="button" class="theme-switch" id="theme-toggle" aria-pressed="false" aria-label="Switch to Space theme">
+        <span id="theme-toggle-label">Space</span>
+      </button>
+
       <a href="/leaderboard" class="icon-action" data-reveal-trigger="leaderboard" aria-label="Leaderboard" title="Leaderboard">
         <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>

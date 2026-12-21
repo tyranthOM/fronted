@@ -185,4 +185,47 @@
       openRevealModal(mappedKey, null);
     }
   }
+
+  // Smooth switch between old warm-parchment pre-theme and Space galaxy theme
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeToggleLabel = document.getElementById("theme-toggle-label");
+  const metaThemeColor = document.getElementById("meta-theme-color");
+
+  if (themeToggleBtn && document.body.hasAttribute("data-theme")) {
+    function applyTheme(nextTheme) {
+      const isSpace = nextTheme === "space";
+      document.body.setAttribute("data-theme", isSpace ? "space" : "parchment");
+      themeToggleBtn.setAttribute("aria-pressed", String(isSpace));
+      themeToggleBtn.setAttribute(
+        "aria-label",
+        isSpace ? "Switch to Classic theme" : "Switch to Space theme"
+      );
+      if (themeToggleLabel) {
+        themeToggleLabel.textContent = isSpace ? "Classic" : "Space";
+      }
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute("content", isSpace ? "#000000" : "#ffe2a6");
+      }
+      document.dispatchEvent(
+        new CustomEvent("festival-theme-change", { detail: { theme: isSpace ? "space" : "parchment" } })
+      );
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramTheme = params.get("theme");
+    applyTheme(paramTheme === "space" ? "space" : "parchment");
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = document.body.getAttribute("data-theme");
+      const next = current === "space" ? "parchment" : "space";
+      applyTheme(next);
+      const url = new URL(window.location.href);
+      if (next === "space") {
+        url.searchParams.set("theme", "space");
+      } else {
+        url.searchParams.delete("theme");
+      }
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    });
+  }
 })();

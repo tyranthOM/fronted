@@ -41,10 +41,15 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: #000000;
+  background: var(--parchment-hero);
   color: var(--ink);
   font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.55s ease, color 0.45s ease;
+}
+
+body[data-theme="space"] {
+  background: #000000;
 }
 
 body.page-legal {
@@ -108,27 +113,87 @@ body.page-legal {
   justify-content: space-between;
   border-bottom: 2px solid var(--border-red);
   box-shadow: inset 0 -4px var(--gold-bar), inset 0 -5px var(--bronze);
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
 }
 
-/* Transparent nav over pitch-black space homepage */
-body.page-home .bar {
+/* Transparent nav in Space mode */
+body[data-theme="space"] .bar {
   background: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
 }
 
-body.page-home .bar .icon-action,
-body.page-home .mobile button {
+body[data-theme="space"] .bar .icon-action,
+body[data-theme="space"] .mobile button {
   color: #ffedc8;
 }
 
-body.page-home .bar .icon-action:hover,
-body.page-home .mobile button:hover {
+body[data-theme="space"] .bar .icon-action:hover,
+body[data-theme="space"] .mobile button:hover {
   color: #ffffff;
 }
 
-body.page-home .brand-logo-link img {
-  filter: drop-shadow(0 0 3px #fff2c9) drop-shadow(0 0 7px #ffe1a7);
+/* Crisp bold logo badges (zero fuzzy glow) */
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 3px;
+  transition: background-color 0.45s ease, padding 0.35s ease, border-color 0.45s ease;
+}
+
+.brand-logo-link img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+body[data-theme="space"] .brand-logo-link {
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+body[data-theme="space"] .brand-logo-link img {
+  height: 38px;
+  filter: contrast(1.12);
+}
+
+/* Theme switch button in top navbar (crisp rectangular, no pills) */
+.bar .theme-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid var(--maroon);
+  background: rgba(255, 245, 223, 0.65);
+  color: var(--maroon);
+  font: 700 11px/1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.bar .theme-switch:hover {
+  background: var(--maroon);
+  color: var(--parchment-soft);
+}
+
+body[data-theme="space"] .bar .theme-switch {
+  background: #000000;
+  border: 1px solid #ffedc8;
+  color: #ffedc8;
+}
+
+body[data-theme="space"] .bar .theme-switch:hover {
+  background: #ffedc8;
+  color: #1c0c08;
 }
 
 .bar a,
@@ -160,21 +225,8 @@ body.page-home .brand-logo-link img {
   gap: 12px;
 }
 
-.brand-logo-link {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.brand-logo-link img {
-  height: 46px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
 .actions {
-  gap: 1.5vw;
+  gap: 1.2vw;
   flex-shrink: 0;
 }
 
@@ -305,7 +357,7 @@ body.page-home .brand-logo-link img {
 }
 
 /* =========================================================
-   Main Body Hero (Revolving Amber-Obsidian Galaxy)
+   Main Body Hero (Warm Parchment <-> Pitch-Black Galaxy)
    ========================================================= */
 
 .hero {
@@ -319,6 +371,12 @@ body.page-home .brand-logo-link img {
   min-height: 100svh;
   margin-top: 0;
   padding: calc(var(--nav-height) + 28px) 24px 112px;
+  background: radial-gradient(ellipse at 50% 42%, #fff0cc 0%, var(--parchment-hero) 58%, #f6c98a 100%);
+  border-bottom: 1px solid rgba(128, 40, 17, 0.35);
+  transition: background-color 0.55s ease, border-color 0.55s ease;
+}
+
+body[data-theme="space"] .hero {
   background: #000000;
   border-bottom: 1px solid rgba(221, 167, 102, 0.35);
 }
@@ -331,6 +389,12 @@ body.page-home .brand-logo-link img {
   display: block;
   z-index: -2;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+body[data-theme="space"] .galaxy-canvas {
+  opacity: 1;
 }
 
 .hero-scrim {
@@ -338,12 +402,18 @@ body.page-home .brand-logo-link img {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
   background: radial-gradient(
     ellipse 38% 32% at 50% 50%,
     rgba(10, 6, 4, 0.56) 0%,
     rgba(8, 5, 3, 0.24) 60%,
     rgba(6, 4, 3, 0) 100%
   );
+}
+
+body[data-theme="space"] .hero-scrim {
+  opacity: 1;
 }
 
 .hero-inner {
@@ -359,16 +429,26 @@ body.page-home .brand-logo-link img {
   justify-content: center;
   gap: 10px;
   margin: 0 0 22px;
-  color: #f4d69e;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  color: #531b10;
   font: 700 clamp(11px, 1vw, 13px)/1.4 var(--font-sans);
   letter-spacing: 0.27em;
   text-transform: uppercase;
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+}
+
+body[data-theme="space"] .hero-kicker {
+  color: #f4d69e;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 .hero-kicker b {
-  color: #eab56b;
+  color: #ad491a;
   font-size: 1.3em;
+  transition: color 0.45s ease;
+}
+
+body[data-theme="space"] .hero-kicker b {
+  color: #eab56b;
 }
 
 .hero-wordmark {
@@ -381,6 +461,11 @@ body.page-home .brand-logo-link img {
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+  filter: contrast(1.08) drop-shadow(0 2px 0 #601d03) drop-shadow(0 6px 10px #72280142);
+  transition: filter 0.45s ease;
+}
+
+body[data-theme="space"] .hero-wordmark img {
   filter: contrast(1.08) drop-shadow(0 3px 0 #3f1306) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.72));
 }
 
@@ -390,10 +475,15 @@ body.page-home .brand-logo-link img {
   justify-content: center;
   gap: 16px;
   margin: 0 0 16px;
-  color: #ffedc8;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+  color: var(--crimson);
   font: 400 clamp(26px, 3.8vw, 44px)/1.15 var(--font-display);
   letter-spacing: -0.01em;
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+}
+
+body[data-theme="space"] .hero-reveal {
+  color: #ffedc8;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
 }
 
 .hero-reveal::before,
@@ -401,8 +491,14 @@ body.page-home .brand-logo-link img {
   content: "";
   width: clamp(22px, 5vw, 56px);
   height: 7px;
-  background: #dda766;
+  background: #932c11;
   clip-path: polygon(0 45%, 84% 45%, 92% 0, 100% 50%, 92% 100%, 84% 55%, 0 55%);
+  transition: background-color 0.45s ease;
+}
+
+body[data-theme="space"] .hero-reveal::before,
+body[data-theme="space"] .hero-reveal::after {
+  background: #dda766;
 }
 
 .hero-reveal::after {
@@ -413,6 +509,11 @@ body.page-home .brand-logo-link img {
   max-width: 44ch;
   margin: 0 auto 28px;
   font: 400 clamp(16px, 1.3vw, 18px)/1.6 var(--font-serif);
+  color: #5a2a17;
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+}
+
+body[data-theme="space"] .hero-note {
   color: #ebd7b6;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
@@ -426,26 +527,43 @@ body.page-home .brand-logo-link img {
 }
 
 .hero-channels a {
-  color: #ffdf9f;
+  color: var(--maroon);
   font: 600 12px/1.4 var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   text-decoration: none;
   padding-bottom: 3px;
+  border-bottom: 1px solid rgba(119, 31, 16, 0.45);
+  transition: color 0.4s ease, border-color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.hero-channels a:hover {
+  color: #481e13;
+  border-bottom-color: #481e13;
+}
+
+body[data-theme="space"] .hero-channels a {
+  color: #ffdf9f;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
   border-bottom: 1px solid rgba(235, 188, 119, 0.62);
 }
 
-.hero-channels a:hover {
+body[data-theme="space"] .hero-channels a:hover {
   color: #fff6e2;
   border-bottom-color: #fff6e2;
 }
 
 /* =========================================================
-   Minimal Four-Fest Strip (website-4 heritage + pitch black)
+   Minimal Four-Fest Strip (Adapts to Parchment & Space)
    ========================================================= */
 
 .pillars-strip {
+  background: #f8dfa9;
+  border-bottom: 5px double var(--bronze);
+  transition: background-color 0.55s ease, border-color 0.55s ease;
+}
+
+body[data-theme="space"] .pillars-strip {
   background: #000000;
   border-bottom: 5px double var(--gold-muted);
 }
@@ -464,14 +582,23 @@ body.page-home .brand-logo-link img {
   padding: 26px 28px;
   background: transparent;
   border: 0;
-  border-left: 1px solid rgba(221, 167, 102, 0.22);
-  color: #ffedc8;
+  border-left: 1px solid rgba(128, 40, 17, 0.2);
+  color: var(--ink);
   cursor: pointer;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.25s ease, color 0.35s ease, border-color 0.45s ease;
+}
+
+body[data-theme="space"] .pillar-item {
+  border-left-color: rgba(221, 167, 102, 0.22);
+  color: #ffedc8;
 }
 
 .pillar-item:last-child {
-  border-right: 1px solid rgba(221, 167, 102, 0.22);
+  border-right: 1px solid rgba(128, 40, 17, 0.2);
+}
+
+body[data-theme="space"] .pillar-item:last-child {
+  border-right-color: rgba(221, 167, 102, 0.22);
 }
 
 .pillar-name {
@@ -481,17 +608,30 @@ body.page-home .brand-logo-link img {
 
 .pillar-arrow {
   font: 400 18px/1 var(--font-sans);
+  color: var(--maroon);
+  transition: transform 0.22s ease, color 0.35s ease;
+}
+
+body[data-theme="space"] .pillar-arrow {
   color: var(--gold-trim);
-  transition: transform 0.22s ease, color 0.22s ease;
 }
 
 .pillar-item:hover {
+  background: rgba(119, 31, 16, 0.1);
+  color: var(--maroon);
+}
+
+body[data-theme="space"] .pillar-item:hover {
   background: rgba(119, 31, 16, 0.28);
   color: #fff6e0;
 }
 
 .pillar-item:hover .pillar-arrow {
   transform: translateX(4px);
+  color: var(--maroon-dark);
+}
+
+body[data-theme="space"] .pillar-item:hover .pillar-arrow {
   color: #ffdf9f;
 }
 
@@ -732,9 +872,10 @@ body.page-home .brand-logo-link img {
   color: #ffe3af;
   padding: 34px 6% 96px;
   border-top: 5px double var(--gold-muted);
+  transition: background-color 0.55s ease, border-color 0.55s ease;
 }
 
-body.page-home .site-footer {
+body[data-theme="space"] .site-footer {
   background: #080403;
   border-top: 0;
 }
@@ -823,12 +964,27 @@ body.page-home .site-footer {
     height: 36px;
   }
 
+  body[data-theme="space"] .brand-logo-link {
+    padding: 3px;
+  }
+
+  body[data-theme="space"] .brand-logo-link img {
+    height: 30px;
+  }
+
   .bar .icon-action {
     display: none;
   }
 
   .mobile {
     display: block;
+  }
+
+  .bar .theme-switch {
+    height: 38px;
+    font-size: 10px;
+    padding: 0 10px;
+    letter-spacing: 0.08em;
   }
 
   .bar .account {
