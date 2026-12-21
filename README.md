@@ -9,7 +9,7 @@ A minimal, spoiler-free pre-theme-reveal landing page for Pratishtha 2026 built 
   - **`Space` (`/?theme=space`):** Pitch-black (`#000000`) 3D spiral galaxy in cool ice-blue, cyan, silver, and white with crisp optical-glint white/R/G/B stars, hairline ice-blue orbital rings with outer degree ticks, subtle corner registration ticks, shooting stars, and transparent navbar with solid white logo badges. Drag to orbit 360 degrees and tilt with damped inertia; click to launch a shooting star; double-click or press `R` to reset; use `Arrow` keys to steer; hold `Ctrl`/`Alt` + wheel to zoom.
   - **`Jungle` (`/?theme=jungle`):** Photorealistic old-growth dawn rainforest stage using responsive progressive desktop and portrait mobile photography with depth-parallax motion, drifting layered morning mist, soft crepuscular light shafts, sunlit moisture motes, sparse natural fireflies, click-to-rustle dew ripple with tumbling leaves, and transparent navbar with solid white logo badges.
   - **`Origami` (`/origami`, or `/?theme=origami`):** Handcrafted paper-cut hill theatre with an interactive red paper crane that unfolds into a 3D note with fold-a-plane and fold-a-boat animations, animated sailing boat, swallow flock, paper butterflies, water splash ripples, scenery cycle (`Auto cycle`, `Sunrise`, `Daylight`, `Rain`, `Sunset`), pause button, and matching `Origami` theme switcher panel linking back to every theme. Reuses the shared festival logos and font.
-  - **`Spotify` (`/?theme=spotify`):** Dark audio studio skin (`#121212` / `#181818` / `#1db954`) featuring a live 96-bar stereo EQ spectrum visualizer, ambient emerald/teal/lime studio glow, optional Web Audio synth pad chords triggered strictly on Play, 3 spoiler-free reveal cues (`01`-`03`), scrubbable progress bar, mute toggle, click ripples, and responsive mobile player dock.
+  - **`Spotify` (`/?theme=spotify`):** Authentic dark 3-pane Spotify Desktop layout (`#000000` outer gutters, `#121212` elevated panels, `#1db954` emerald accent, zero purple/violet or pill radii): collapsed left icon rail, center home feed with featured banner + live EQ spectrum + filter chips + 2x3 quick-access grid, right Now Playing cover & spoiler-free `Teaser note` card, top Home/Search bar, and full-width bottom transport bar with shuffle, repeat, scrubbable timeline, mute, and live Web Audio volume slider.
   - **Standalone pages (`/pratishtha`, `/reveal`, `/heritage`):** Direct links in the theme dropdown and Classic strip open the three self-contained HTML builds (`pratishtha.html`, `reveal.html`, `heritage.html`) with a scoped inline-capable CSP while `/` and `/origami` remain on the strict `'self'` CSP. Each page loads `/js/ui-glide.js` to render an isolated Shadow DOM `< | [UI] v | >` glide dock with all 8 routes and smooth fade transitions (honoring `prefers-reduced-motion: reduce`).
   - All main-stage canvas loops stop completely when inactive (`0%` rAF in Classic mode), and all themes honor `prefers-reduced-motion: reduce`.
 - **Pre-launch pages & API:** Includes custom SVG favicon, `/privacy`, `/terms`, `/404.html`, `/api/status`, and `/api/health`. Direct visits to locked festival routes (`/sakec`, `/student-council`, `/events`, `/team`, `/gallery`, `/leaderboard`, `/sign-up`, `/announcements`, `/partners`, `/contact`, etc.) open the teaser page with the matching `Theme Reveal Soon` notice.
@@ -41,15 +41,15 @@ Measured asset sizes in `public/` on branch `main`:
 
 | Metric | Measured Value |
 | --- | --- |
-| Total `public/` bundle size | 28,195,910 bytes (26.89 MiB) |
-| `public/index.html` | 19,602 bytes |
-| `public/css/styles.css` | 45,021 bytes |
+| Total `public/` bundle size | 28,227,555 bytes (26.92 MiB) |
+| `public/index.html` | 31,417 bytes |
+| `public/css/styles.css` | 57,786 bytes |
 | `public/css/ui-glide.css` | 6,015 bytes |
 | `public/js/app.js` | 12,191 bytes |
 | `public/js/ui-glide.js` | 13,978 bytes |
 | `public/js/galaxy.js` | 31,829 bytes |
 | `public/js/jungle.js` | 18,598 bytes |
-| `public/js/spotify.js` | 16,113 bytes |
+| `public/js/spotify.js` | 21,582 bytes |
 | `public/origami/` (HTML, CSS, 4 JS, 3 WebP) | 979,791 bytes |
 | `public/pratishtha.html` | 2,761,591 bytes |
 | `public/reveal.html` | 9,741,681 bytes |

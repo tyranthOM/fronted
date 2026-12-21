@@ -9,12 +9,12 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=glide2">
+  <link rel="stylesheet" href="/css/styles.css?v=spdesk2">
   <script src="/js/ui-glide.js?v=glide1" defer></script>
   <script src="/js/app.js?v=glide1" defer></script>
   <script src="/js/galaxy.js?v=showcase1" defer></script>
   <script src="/js/jungle.js?v=showcase1" defer></script>
-  <script src="/js/spotify.js?v=showcase1" defer></script>
+  <script src="/js/spotify.js?v=spdesk1" defer></script>
 </head>
 <body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
@@ -27,6 +27,21 @@
       <a href="/student-council" class="brand-logo-link" data-reveal-trigger="council" aria-label="Student Council">
         <img src="/assets/logo/SC_LOGO_BG_REMOVED.png" alt="Student Council" width="46" height="46">
       </a>
+    </div>
+
+    <div class="sp-topbar-nav" aria-label="Spotify quick navigation">
+      <button type="button" class="sp-home-btn" data-reveal-trigger="home" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5L12 3z"/>
+        </svg>
+      </button>
+      <button type="button" class="sp-search-btn" data-reveal-trigger="events" aria-label="What do you want to discover?">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+        </svg>
+        <span>What do you want to discover?</span>
+      </button>
     </div>
 
     <div class="actions">
@@ -189,7 +204,6 @@
       <div class="jungle-vignette"></div>
       <canvas id="jungle-canvas" class="jungle-canvas"></canvas>
     </div>
-    <canvas id="spotify-canvas" class="spotify-canvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="space-reticle" aria-hidden="true">
       <span class="reticle-corner reticle-tl"></span>
@@ -229,62 +243,235 @@
       <p class="orbit-hint" id="orbit-hint">Drag anywhere to orbit &middot; Double-click to reset</p>
     </div>
 
-    <div class="spotify-dock" id="spotify-dock" aria-label="Preview audio player">
-      <div class="sp-track">
-        <div class="sp-cover" aria-hidden="true"><span id="sp-cover-code">01</span></div>
-        <div class="sp-meta">
-          <strong id="sp-track-title">Theme Reveal Soon</strong>
-          <small id="sp-track-sub">Pratishtha 2026 - Pre-Reveal</small>
-        </div>
-      </div>
+    <div class="sp-app" id="spotify-app" aria-label="Spotify desktop preview layout">
+      <div class="sp-workspace">
+        <aside class="sp-rail" aria-label="Festival library">
+          <button type="button" class="sp-rail-icon" data-reveal-trigger="events" aria-label="Your Library" title="Your Library">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="5" x2="5" y2="19"/>
+              <line x1="10" y1="5" x2="10" y2="19"/>
+              <path d="M15 5l4 14"/>
+            </svg>
+          </button>
+          <button type="button" class="sp-rail-icon sp-rail-plus" data-reveal-trigger="signup" aria-label="Create playlist" title="Theme Reveal Soon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <button type="button" class="sp-rail-tile tile-saved" data-sp-cue="0" aria-label="Pre-reveal cues" title="Pre-reveal cues">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+          <button type="button" class="sp-rail-tile tile-yuva" data-reveal-trigger="yuva" aria-label="Yuva" title="Yuva">YV</button>
+          <button type="button" class="sp-rail-tile tile-aurum" data-reveal-trigger="aurum" aria-label="Aurum" title="Aurum">AU</button>
+          <button type="button" class="sp-rail-tile tile-olympus" data-reveal-trigger="olympus" aria-label="Olympus" title="Olympus">OL</button>
+          <button type="button" class="sp-rail-tile tile-verve" data-reveal-trigger="verve" aria-label="Verve" title="Verve">VR</button>
+          <button type="button" class="sp-rail-tile tile-team" data-reveal-trigger="team" aria-label="Team" title="Team">TM</button>
+          <button type="button" class="sp-rail-tile tile-gallery" data-reveal-trigger="gallery" aria-label="Gallery" title="Gallery">GL</button>
+        </aside>
 
-      <div class="sp-center">
-        <div class="sp-controls">
-          <button type="button" class="sp-icon-btn" id="sp-prev-btn" aria-label="Previous cue">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <rect x="4" y="5" width="2.5" height="14"/>
-              <path d="M19 5 8.5 12 19 19V5z"/>
-            </svg>
-          </button>
-          <button type="button" class="sp-play-btn" id="sp-play-btn" aria-label="Play preview" aria-pressed="false">
-            <svg class="sp-icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M7 4v16l13-8L7 4z"/>
-            </svg>
-            <svg class="sp-icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="4" width="4" height="16"/>
-              <rect x="14" y="4" width="4" height="16"/>
-            </svg>
-          </button>
-          <button type="button" class="sp-icon-btn" id="sp-next-btn" aria-label="Next cue">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M5 5l10.5 7L5 19V5z"/>
-              <rect x="17.5" y="5" width="2.5" height="14"/>
-            </svg>
-          </button>
-        </div>
+        <section class="sp-feed" aria-label="Featured pre-reveal feed">
+          <div class="sp-featured">
+            <div class="sp-featured-head">
+              <span class="sp-mini-badge" aria-hidden="true">S</span>
+              <span class="sp-featured-kicker">SAKEC | 2026 &middot; Official Pre-Reveal</span>
+            </div>
 
-        <div class="sp-timeline">
-          <span id="sp-time-cur">0:00</span>
-          <div class="sp-progress" id="sp-progress-bar" role="slider" aria-label="Cue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-            <div class="sp-progress-fill" id="sp-progress-fill"></div>
+            <div class="sp-banner-art">
+              <canvas id="spotify-canvas" class="spotify-canvas" aria-hidden="true"></canvas>
+              <div class="sp-banner-content">
+                <img src="/assets/logo/pratishtha-gold.png" alt="Pratishtha" width="979" height="180">
+                <p>Theme Reveal Soon</p>
+              </div>
+            </div>
+
+            <div class="sp-featured-body">
+              <div class="sp-featured-copy">
+                <strong>THEME REVEAL SOON</strong>
+                <span>Events, schedules, and registrations open with the reveal.</span>
+              </div>
+              <div class="sp-featured-actions">
+                <button type="button" class="sp-cta-btn" id="sp-hero-play-btn" aria-pressed="false">
+                  <span id="sp-hero-play-label">Play teaser</span>
+                </button>
+                <div class="sp-featured-links">
+                  <a href="https://www.instagram.com/pratishtha_sakecfest/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                  <a href="https://whatsapp.com/channel/0029Vant5jpD38COvx6OuR3w" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                  <a href="https://www.youtube.com/@PRATISHTHATheSAKECFest" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </div>
+              </div>
+            </div>
           </div>
-          <span id="sp-time-dur">0:32</span>
-        </div>
+
+          <div class="sp-chips" role="tablist" aria-label="Browse feed">
+            <button type="button" class="sp-chip is-active" role="tab" aria-selected="true" data-sp-filter="all">All</button>
+            <button type="button" class="sp-chip" role="tab" aria-selected="false" data-sp-filter="cues">Cues</button>
+            <button type="button" class="sp-chip" role="tab" aria-selected="false" data-sp-filter="events">Events</button>
+            <button type="button" class="sp-chip" role="tab" aria-selected="false" data-reveal-trigger="announcements">Updates</button>
+          </div>
+
+          <div class="sp-grid" id="sp-grid">
+            <button type="button" class="sp-card is-current" data-sp-cue="0" data-sp-kind="cues">
+              <span class="sp-card-art tile-cue-0" aria-hidden="true">01</span>
+              <span class="sp-card-title">Theme Reveal Soon</span>
+            </button>
+            <button type="button" class="sp-card" data-sp-cue="1" data-sp-kind="cues">
+              <span class="sp-card-art tile-cue-1" aria-hidden="true">02</span>
+              <span class="sp-card-title">Festival Pulse</span>
+            </button>
+            <button type="button" class="sp-card" data-sp-cue="2" data-sp-kind="cues">
+              <span class="sp-card-art tile-cue-2" aria-hidden="true">03</span>
+              <span class="sp-card-title">Main Stage Cue</span>
+            </button>
+            <button type="button" class="sp-card" data-reveal-trigger="yuva" data-sp-kind="events">
+              <span class="sp-card-art tile-yuva" aria-hidden="true">YV</span>
+              <span class="sp-card-title">Yuva</span>
+            </button>
+            <button type="button" class="sp-card" data-reveal-trigger="aurum" data-sp-kind="events">
+              <span class="sp-card-art tile-aurum" aria-hidden="true">AU</span>
+              <span class="sp-card-title">Aurum</span>
+            </button>
+            <button type="button" class="sp-card" data-reveal-trigger="olympus" data-sp-kind="events">
+              <span class="sp-card-art tile-olympus" aria-hidden="true">OL</span>
+              <span class="sp-card-title">Olympus</span>
+            </button>
+          </div>
+        </section>
+
+        <aside class="sp-now" id="sp-now-pane" aria-label="Now playing view">
+          <div class="sp-now-head">
+            <strong id="sp-session-label">Pre-Reveal Session</strong>
+            <span id="sp-cue-count">01 / 03</span>
+          </div>
+
+          <div class="sp-cover-large" id="sp-cover-large" data-cue="0" aria-hidden="true">
+            <div class="sp-cover-stripes"></div>
+            <img src="/assets/logo/pratishtha-gold.png" alt="" width="979" height="180">
+            <div class="sp-cover-footer">
+              <span id="sp-large-code">01</span>
+              <div class="sp-cover-bars">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-now-meta">
+            <div class="sp-now-copy">
+              <strong id="sp-now-title">Theme Reveal Soon</strong>
+              <small id="sp-now-sub">Pratishtha 2026, SAKEC</small>
+            </div>
+            <button type="button" class="sp-plus-btn" id="sp-save-btn" data-reveal-trigger="signup" aria-label="Save cue" title="Theme Reveal Soon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="sp-teaser-card" id="sp-teaser-card" data-cue="0">
+            <p class="sp-teaser-label">Teaser note</p>
+            <p class="sp-teaser-text" id="sp-teaser-text">Events, schedules, and registrations open with the reveal.</p>
+          </div>
+        </aside>
       </div>
 
-      <div class="sp-right">
-        <button type="button" class="sp-icon-btn sp-mute-btn" id="sp-mute-btn" aria-label="Mute audio" aria-pressed="false">
-          <svg class="sp-icon-vol" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
-          </svg>
-          <svg class="sp-icon-muted" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-            <line x1="22" y1="9" x2="16" y2="15"/>
-            <line x1="16" y1="9" x2="22" y2="15"/>
-          </svg>
-        </button>
+      <div class="sp-player" id="spotify-dock" aria-label="Preview audio player">
+        <div class="sp-track">
+          <div class="sp-cover" id="sp-mini-cover" aria-hidden="true"><span id="sp-cover-code">01</span></div>
+          <div class="sp-meta">
+            <strong id="sp-track-title">Theme Reveal Soon</strong>
+            <small id="sp-track-sub">Pratishtha 2026 - Pre-Reveal</small>
+          </div>
+          <button type="button" class="sp-plus-btn sp-mini-plus" data-reveal-trigger="signup" aria-label="Follow reveal" title="Theme Reveal Soon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sp-center">
+          <div class="sp-controls">
+            <button type="button" class="sp-icon-btn" id="sp-shuffle-btn" aria-label="Toggle shuffle" aria-pressed="false" title="Shuffle">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5"/>
+                <path d="M4 20 21 3"/>
+                <path d="M21 16v5h-5"/>
+                <path d="M15 15l6 6"/>
+                <path d="M4 4l5 5"/>
+              </svg>
+            </button>
+            <button type="button" class="sp-icon-btn" id="sp-prev-btn" aria-label="Previous cue" title="Previous cue">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="5" width="2.5" height="14"/>
+                <path d="M19 5 8.5 12 19 19V5z"/>
+              </svg>
+            </button>
+            <button type="button" class="sp-play-btn" id="sp-play-btn" aria-label="Play preview" aria-pressed="false">
+              <svg class="sp-icon-play" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M7 4v16l13-8L7 4z"/>
+              </svg>
+              <svg class="sp-icon-pause" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+            </button>
+            <button type="button" class="sp-icon-btn" id="sp-next-btn" aria-label="Next cue" title="Next cue">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M5 5l10.5 7L5 19V5z"/>
+                <rect x="17.5" y="5" width="2.5" height="14"/>
+              </svg>
+            </button>
+            <button type="button" class="sp-icon-btn" id="sp-repeat-btn" aria-label="Toggle repeat" aria-pressed="false" title="Repeat">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m17 2 4 4-4 4"/>
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                <path d="m7 22-4-4 4-4"/>
+                <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="sp-timeline">
+            <span id="sp-time-cur">0:00</span>
+            <div class="sp-progress" id="sp-progress-bar" role="slider" aria-label="Cue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="sp-progress-fill" id="sp-progress-fill"></div>
+            </div>
+            <span id="sp-time-dur">0:32</span>
+          </div>
+        </div>
+
+        <div class="sp-right">
+          <button type="button" class="sp-icon-btn sp-util-btn" id="sp-focus-note-btn" aria-label="Show teaser note" title="Teaser note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="11" rx="2"/>
+              <path d="M5 10a7 7 0 0 0 14 0"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </button>
+          <button type="button" class="sp-icon-btn sp-util-btn" id="sp-queue-btn" aria-label="Show cues" title="Cues">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="14" y2="17"/>
+            </svg>
+          </button>
+          <button type="button" class="sp-icon-btn sp-mute-btn" id="sp-mute-btn" aria-label="Mute audio" aria-pressed="false" title="Mute">
+            <svg class="sp-icon-vol" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+            </svg>
+            <svg class="sp-icon-muted" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+          <input type="range" class="sp-volume" id="sp-volume" min="0" max="100" value="65" aria-label="Volume">
+        </div>
       </div>
     </div>
   </main>
