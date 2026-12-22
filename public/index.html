@@ -9,11 +9,10 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/YatraOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=clean1">
-  <script src="/js/ui-glide.js?v=clean1" defer></script>
-  <script src="/js/app.js?v=clean1" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=v6">
+  <script src="/js/ui-glide.js?v=v6" defer></script>
+  <script src="/js/app.js?v=v6" defer></script>
   <script src="/js/galaxy.js?v=showcase1" defer></script>
-  <script src="/js/jungle.js?v=showcase1" defer></script>
 </head>
 <body class="page-home" data-theme="parchment" id="top">
   <a class="skip-link" href="#main-stage">Skip to main content</a>
@@ -62,13 +61,6 @@
             <span class="theme-option-copy">
               <strong>Space</strong>
               <small>3D spiral galaxy</small>
-            </span>
-          </button>
-          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="jungle">
-            <span class="theme-swatch swatch-jungle" aria-hidden="true"></span>
-            <span class="theme-option-copy">
-              <strong>Jungle</strong>
-              <small>Rainforest canopy</small>
             </span>
           </button>
           <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="origami">
@@ -173,14 +165,6 @@
 
   <main id="main-stage" class="hero">
     <canvas id="galaxy-canvas" class="galaxy-canvas" aria-hidden="true"></canvas>
-    <div class="jungle-stage" aria-hidden="true">
-      <picture class="jungle-artwork" id="jungle-artwork">
-        <source media="(max-aspect-ratio: 4/5)" srcset="/assets/jungle/jungle-mobile.jpg">
-        <img class="jungle-bg-img" src="/assets/jungle/jungle-desktop.jpg" alt="" decoding="async">
-      </picture>
-      <div class="jungle-vignette"></div>
-      <canvas id="jungle-canvas" class="jungle-canvas"></canvas>
-    </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="space-reticle" aria-hidden="true">
       <span class="reticle-corner reticle-tl"></span>
@@ -209,7 +193,6 @@
 
       <div class="classic-worlds" aria-label="Explore preview themes">
         <button type="button" data-theme-option="space">Space</button>
-        <button type="button" data-theme-option="jungle">Jungle</button>
         <button type="button" data-theme-option="origami">Origami</button>
         <button type="button" data-theme-option="pratishtha">Pratishtha</button>
         <button type="button" data-theme-option="reveal">Reveal</button>

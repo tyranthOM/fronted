@@ -42,10 +42,6 @@
   background: #000000;
 }
 
-.glide-veil[data-tone="jungle"] {
-  background: #05170e;
-}
-
 .glide-veil[data-tone="origami"] {
   background: #f5dfc0;
 }
@@ -241,10 +237,6 @@
 
 .swatch-space {
   background: linear-gradient(135deg, #000000 45%, #8cc8eb);
-}
-
-.swatch-jungle {
-  background: linear-gradient(135deg, #05170e 40%, #8ea868);
 }
 
 .swatch-origami {

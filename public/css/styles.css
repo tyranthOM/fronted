@@ -1195,7 +1195,7 @@ body[data-theme="space"] .footer-meta small {
 }
 
 /* =========================================================
-   4-Theme Picker Dropdown (Classic / Space / Jungle / Origami)
+   3-Theme Picker Dropdown (Classic / Space / Origami)
    ========================================================= */
 
 .theme-picker {
@@ -1252,16 +1252,6 @@ body[data-theme="space"] .bar .glide-stepper:hover {
   color: #07131c;
 }
 
-body[data-theme="jungle"] .bar .glide-stepper {
-  background: rgba(5, 23, 14, 0.78);
-  border-color: rgba(206, 224, 174, 0.78);
-  color: #eef3e6;
-}
-
-body[data-theme="jungle"] .bar .glide-stepper:hover {
-  background: #dce6c4;
-  color: #07190f;
-}
 
 
 .bar .theme-switch {
@@ -1302,8 +1292,7 @@ body[data-theme="jungle"] .bar .glide-stepper:hover {
   background: rgba(128, 40, 17, 0.22);
 }
 
-body[data-theme="space"] .theme-menu-divider,
-body[data-theme="jungle"] .theme-menu-divider {
+body[data-theme="space"] .theme-menu-divider {
   background: rgba(255, 255, 255, 0.14);
 }
 
@@ -1351,9 +1340,6 @@ body[data-theme="parchment"] .bar .theme-option:hover {
   background: linear-gradient(135deg, #000000 45%, #8cc8eb);
 }
 
-.swatch-jungle {
-  background: linear-gradient(135deg, #05170e 40%, #8ea868);
-}
 
 .swatch-origami {
   background: linear-gradient(135deg, #ffedce 45%, #d62b1a);
@@ -1395,41 +1381,25 @@ body[data-theme="space"] .theme-menu {
   border-color: rgba(180, 206, 224, 0.35);
 }
 
-body[data-theme="jungle"] .theme-menu {
-  background: #071910;
-  border-color: rgba(168, 198, 134, 0.36);
-}
 
 
-body[data-theme="space"] .theme-option,
-body[data-theme="jungle"] .theme-option {
+body[data-theme="space"] .theme-option {
   color: #f4ece0;
 }
 
 
 
-body[data-theme="jungle"] .theme-option {
-  color: #eef3e6;
-}
 
-body[data-theme="jungle"] .theme-option-copy small {
-  color: #aec49a;
-}
 
 body[data-theme="space"] .theme-option-copy small {
   color: #9ec0d6;
 }
 
-body[data-theme="space"] .theme-option:hover,
-body[data-theme="jungle"] .theme-option:hover:hover {
+body[data-theme="space"] .theme-option:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 
 
-body[data-theme="jungle"] .theme-option[aria-checked="true"] {
-  background: rgba(142, 168, 104, 0.16);
-  border-color: rgba(168, 198, 134, 0.45);
-}
 
 body[data-theme="space"] .theme-option[aria-checked="true"] {
   background: rgba(140, 200, 235, 0.14);
@@ -1471,237 +1441,6 @@ body[data-theme="parchment"] .classic-worlds {
   border-bottom-color: #3f130a;
 }
 
-/* =========================================================
-   Jungle Mode (Photorealistic Rainforest Stage & Live Atmosphere)
-   ========================================================= */
-
-body[data-theme="jungle"] {
-  background: #05170e;
-}
-
-body[data-theme="jungle"] :is(a, button):focus-visible {
-  outline-color: #d8e4a8;
-}
-
-body[data-theme="jungle"] .bar::before {
-  opacity: 0;
-}
-
-body[data-theme="jungle"] .bar .icon-action,
-body[data-theme="jungle"] .mobile button {
-  color: #eef3e6;
-}
-
-body[data-theme="jungle"] .bar .icon-action:hover,
-body[data-theme="jungle"] .mobile button:hover {
-  color: #d8e4a8;
-}
-
-body[data-theme="jungle"] .brand-logo-link {
-  background: #ffffff;
-  padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-}
-
-body[data-theme="jungle"] .brand-logo-link img {
-  height: 36px;
-  filter: contrast(1.12);
-}
-
-body[data-theme="jungle"] .bar .theme-switch {
-  background: rgba(5, 23, 14, 0.78);
-  border: 1px solid rgba(206, 224, 174, 0.78);
-  color: #eef3e6;
-}
-
-body[data-theme="jungle"] .bar .theme-switch:hover {
-  background: #dce6c4;
-  color: #07190f;
-}
-
-body[data-theme="jungle"] .hero {
-  background: #05170e;
-  border-bottom: 1px solid rgba(168, 198, 134, 0.24);
-  cursor: crosshair;
-  touch-action: pan-y;
-  user-select: none;
-}
-
-body[data-theme="jungle"] .hero::before {
-  opacity: 0;
-}
-
-.jungle-stage {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  background: #05170e;
-  transition: opacity 0.65s ease, visibility 0s linear 0.65s;
-}
-
-body[data-theme="jungle"] .jungle-stage {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.65s ease, visibility 0s linear 0s;
-}
-
-.jungle-artwork {
-  position: absolute;
-  inset: -4%;
-  display: block;
-  transform: translate3d(0, 0, 0) scale(1.04);
-  will-change: transform;
-}
-
-.jungle-bg-img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center center;
-  filter: contrast(1.05) saturate(0.96);
-}
-
-.jungle-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(4, 16, 10, 0.56) 0%,
-      rgba(4, 16, 10, 0.14) 18%,
-      rgba(4, 16, 10, 0.08) 50%,
-      rgba(4, 16, 10, 0.54) 100%
-    ),
-    radial-gradient(
-      ellipse 44% 38% at 50% 48%,
-      rgba(4, 16, 10, 0.42) 0%,
-      rgba(4, 16, 10, 0.16) 56%,
-      rgba(4, 16, 10, 0) 100%
-    );
-}
-
-.jungle-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-}
-
-body[data-theme="jungle"] .hero-kicker {
-  color: #e4edd4;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-body[data-theme="jungle"] .hero-wordmark img {
-  filter: contrast(1.1) drop-shadow(0 3px 0 #1a2c0a) drop-shadow(0 14px 30px rgba(0, 0, 0, 0.85));
-}
-
-body[data-theme="jungle"] .hero-reveal {
-  color: #f4f7ee;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
-}
-
-body[data-theme="jungle"] .hero-reveal::before,
-body[data-theme="jungle"] .hero-reveal::after {
-  background: #c7d99e;
-}
-
-body[data-theme="jungle"] .hero-note {
-  color: #dce6ce;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-body[data-theme="jungle"] .hero-channels a {
-  color: #e6eed6;
-  border-bottom-color: rgba(206, 224, 174, 0.54);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-}
-
-body[data-theme="jungle"] .hero-channels a:hover {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
-}
-
-@media (max-aspect-ratio: 4/5) {
-  body[data-theme="jungle"] .hero {
-    align-items: flex-start;
-    padding-top: calc(var(--nav-height) + clamp(36px, 11svh, 96px));
-    padding-bottom: clamp(190px, 32svh, 310px);
-  }
-
-  body[data-theme="jungle"] .jungle-bg-img {
-    object-position: center bottom;
-  }
-
-  body[data-theme="jungle"] .jungle-vignette {
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(4, 16, 10, 0.58) 0%,
-        rgba(4, 16, 10, 0.16) 24%,
-        rgba(4, 16, 10, 0.08) 72%,
-        rgba(4, 16, 10, 0.62) 100%
-      );
-  }
-}
-
-body[data-theme="jungle"] .pillars-strip {
-  background: #05150d;
-  border-bottom: 1px solid rgba(168, 198, 134, 0.24);
-}
-
-body[data-theme="jungle"] .pillar-item {
-  border-left-color: rgba(168, 198, 134, 0.18);
-  border-right-color: rgba(168, 198, 134, 0.18);
-  color: #eef3e6;
-}
-
-body[data-theme="jungle"] .pillar-arrow {
-  color: #c7d99e;
-}
-
-body[data-theme="jungle"] .pillar-item:hover {
-  background: rgba(199, 217, 158, 0.09);
-  color: #ffffff;
-}
-
-body[data-theme="jungle"] .pillar-item:hover .pillar-arrow {
-  color: #e9f2cc;
-}
-
-body[data-theme="jungle"] .site-footer {
-  background: #030e08;
-  color: #e4edd8;
-  border-top: 0;
-}
-
-body[data-theme="jungle"] .footer-brand,
-body[data-theme="jungle"] .site-footer nav a {
-  color: #e4edd8;
-}
-
-body[data-theme="jungle"] .footer-brand:hover,
-body[data-theme="jungle"] .site-footer nav a:hover,
-body[data-theme="jungle"] .site-footer nav a[aria-current="page"] {
-  color: #c7d99e;
-}
-
-body[data-theme="jungle"] .footer-meta {
-  border-top-color: #21402d;
-}
-
-body[data-theme="jungle"] .footer-meta small {
-  color: #b4c8a6;
-}
-
 /* Keep galaxy canvas hidden outside Space mode */
 body:not([data-theme="space"]) .galaxy-canvas {
   opacity: 0;
@@ -1715,18 +1454,6 @@ body[data-theme="space"] .galaxy-canvas {
 }
 
 @media (max-width: 767px) {
-  body[data-theme="jungle"] .brand-logo-link {
-    padding: 3px;
-  }
-
-  body[data-theme="jungle"] .brand-logo-link img {
-    height: 28px;
-  }
-
-  body[data-theme="jungle"] .pillar-item {
-    border-bottom-color: rgba(168, 198, 134, 0.18);
-  }
-
   .theme-menu {
     min-width: 192px;
   }
